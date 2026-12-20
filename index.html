@@ -7,73 +7,18 @@
   <link rel="icon" type="image/jpeg" href="resources/images/avatar_archivist.jpg">
   <title>ARCHIVIST // Repository</title>
   <script src="resources/scripts/theme-init.js?v=2"></script>
-  <script>
-    (() => {
-      const font = new URLSearchParams(location.search).get('font');
-      const useCinzel = font === 'cinzel' || font === 'a';
-      document.documentElement.classList.add(useCinzel ? 'fonts-cinzel' : 'fonts-trajan');
-      const files = useCinzel
-        ? ['cinzel-decorative-bold.woff2', 'cinzel-bold.woff2', 'cinzel-semibold.woff2', 'eb-garamond-regular.woff2', 'eb-garamond-medium.woff2', 'source-han-serif-cn-medium.woff2', 'source-han-serif-cn-heavy.woff2']
-        : ['trajan-pro-bold.woff2', 'trajan-pro-regular.woff2', 'perpetua-regular.woff2', 'dfkai-sb-regular.woff2', 'source-han-serif-cn-heavy.woff2'];
-      files.forEach((name) => {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.href = 'resources/fonts/' + name;
-        link.as = 'font';
-        link.type = 'font/woff2';
-        link.crossOrigin = 'anonymous';
-        document.head.appendChild(link);
-      });
-    })();
-  </script>
+  <link rel="preload" href="resources/fonts/trajan-pro-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/trajan-pro-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/perpetua-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/dfkai-sb-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/source-han-serif-cn-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/source-han-serif-cn-heavy.woff2" as="font" type="font/woff2" crossorigin>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* 两套字体可切换（?font=cinzel 或 ?font=trajan，默认 trajan；见 README）：
-       Cinzel 版：Cinzel Decorative / Cinzel + EB Garamond + 思源宋体
-       Trajan 版：Trajan Pro + Perpetua + 思源宋体标题 / 华康标楷体正文
-       两套都使用思源宋体 Medium（真 500）与 Heavy（真 900），
-       中文只有这两个字重，所以含中文的元素不要用 600-800，否则会算法加粗。 */
-    @font-face {
-      font-family: 'Cinzel Decorative';
-      src: url('resources/fonts/cinzel-decorative-bold.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Cinzel';
-      src: url('resources/fonts/cinzel-semibold.woff2') format('woff2');
-      font-weight: 600;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'Cinzel';
-      src: url('resources/fonts/cinzel-bold.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'EB Garamond';
-      src: url('resources/fonts/eb-garamond-regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: 'EB Garamond';
-      src: url('resources/fonts/eb-garamond-medium.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
-
+    /* 定稿字体：Trajan Pro（标题）、Perpetua（正文与数字）、
+       思源宋体 Medium（真 500）与 Heavy（真 900）、华康标楷体 DFKai-SB（中文正文）。
+       中文只有 500 与 900 两个字重，所以含中文的元素不要用 600-800，否则会算法加粗。 */
     @font-face {
       font-family: 'Source Han Serif CN';
       src: url('resources/fonts/source-han-serif-cn-medium.woff2') format('woff2');
@@ -123,20 +68,7 @@
     }
 
     :root {
-      /* 拉丁小字与编号：Cinzel 碑刻体，中文回落到思源宋体 */
-      --mono: 'Cinzel', 'Source Han Serif CN', Georgia, serif;
-      /* 编号与计数小字 */
-      --bender: 'Cinzel', 'Source Han Serif CN', Georgia, serif;
-      /* 拉丁展示字体只用在开头 hero 的 ARCHIVIST 与 REPOSITORY 上 */
-      --display: 'Cinzel Decorative', 'Cinzel', 'Source Han Serif CN', Georgia, serif;
-      /* 标题：拉丁用 Cinzel，中文走思源宋体 Heavy */
-      --title: 'Cinzel', 'Source Han Serif CN', Georgia, serif;
-      /* 正文：拉丁用 EB Garamond，中文用思源宋体 Medium */
-      --sans-cn: 'EB Garamond', 'Source Han Serif CN', Georgia, serif;
-    }
-
-    html.fonts-trajan {
-      /* 一版：标题 Trajan Pro，正文和数字 Perpetua；中文标题思源宋体，正文华康标楷体（DFKai-SB） */
+      /* 标题 Trajan Pro，正文与数字 Perpetua；中文标题思源宋体，正文华康标楷体（DFKai-SB） */
       --mono: 'Perpetua', 'DFKai-SB', 'KaiTi', Georgia, serif;
       --bender: 'Perpetua', 'DFKai-SB', 'KaiTi', Georgia, serif;
       --display: 'Trajan Pro', 'Source Han Serif CN', Georgia, serif;
@@ -950,19 +882,18 @@
       letter-spacing: 0.1em;
     }
 
-    /* 标题正文：从视口右侧虚化滑入落位，序号 .no 不参与位移。
-       --t 由 scroll-engine 每帧写入（标题进入视口底部 → 0，升到半屏 → 1）
-       路程用 40vw，速度约 1.3 倍滚动 */
+    /* 标题正文：固定在原位，只从模糊变清晰；不做水平位移。
+       --t 由 scroll-engine 写入（标题进入视口底部 → 0，升到半屏 → 1）。
+       最大模糊 8px，并去掉透明度动画。 */
     .series-title {
       display: inline-block;
-      transform: translate3d(calc((1 - var(--t, 1)) * 40vw), 0, 0);
-      filter: blur(calc((1 - var(--t, 1)) * 16px));
-      opacity: calc(0.1 + var(--t, 1) * 0.9);
-      will-change: transform, filter;
+      filter: blur(calc((1 - var(--t, 1)) * 8px));
+      opacity: 1;
+      will-change: filter;
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .series-title { transform: none; filter: none; opacity: 1; }
+      .series-title { filter: none; }
     }
 
     .series-count {
@@ -2380,6 +2311,42 @@
     .hud-total { color: var(--muted); opacity: 1; }
     .hud-top::after { content: "页"; margin-left: 3px; }
     .hud-bar { display: none; }
+
+    /* ------------------------------------------------------------
+       尽可能减少动效：取消视差位移、入场滑动/错峰渐显、数字滚动、翻页滑动、幕布转场
+       只保留标题在原位的模糊 → 清晰。
+       ------------------------------------------------------------ */
+    .module .series-head,
+    .module .card-grid,
+    .module .download-tools,
+    .module .archive-footer,
+    .module:first-child .hero > *,
+    .module:first-child .hero h1,
+    .module[data-ak-idx]::after { transform: none !important; }
+
+    .module .series-head,
+    .module .card-grid,
+    .module .download-tools,
+    .module .download-pager,
+    .module .archive-footer,
+    .module .hero > * {
+      opacity: 1 !important;
+      translate: none !important;
+      transition: none !important;
+    }
+
+    .module:first-child .hero { opacity: 1 !important; }
+    .status-dot { animation: none !important; }
+    .module-hud, .hud-track, .entry-card { transition: none !important; }
+    .entry-card:hover, .entry-card:focus-visible { transform: none !important; }
+    .entry-card:hover .card-enter span { transform: none !important; }
+    .download-page-button:hover:not(:disabled) { transform: none !important; }
+
+    .download-grid--next .download-card:not(.is-filtered):not(.is-page-hidden),
+    .download-grid--prev .download-card:not(.is-filtered):not(.is-page-hidden) { animation: none !important; }
+
+    .boot { transition: none !important; }
+    .curtain { display: none !important; }
   </style>
 </head>
 <body>
@@ -2392,7 +2359,7 @@
 
 <nav class="ak-spine" id="ak-spine" aria-label="模块位置指示"></nav>
 
-<script src="resources/scripts/hero-effects.js?v=2"></script>
+<script src="resources/scripts/hero-effects.js?v=3"></script>
 
 <div class="boot" id="boot" role="status" aria-label="档案载入中">
   <div class="boot-side">
@@ -2462,7 +2429,7 @@
   <section class="module" aria-label="档案简介">
     <header class="hero">
     <div class="kicker">Archivist Repository // 档案文明留档处</div>
-    <h1><span class="h1-main" data-decrypt="ARCHIVIST">ARCHIVIST</span><span class="h1-sub" data-decrypt="REPOSITORY">REPOSITORY</span></h1>
+    <h1><span class="h1-main">ARCHIVIST</span><span class="h1-sub">REPOSITORY</span></h1>
     <p class="hero-sub">
       档案文明留档处：ABANDON、RETAIN、GROUP、TRADE、REVIEW 五系的网页可玩版本与随档下载，以及相关外部入口。
     </p>
@@ -2746,16 +2713,14 @@
 </div>
 
 <script src="resources/scripts/vendor/lenis.min.js"></script>
-<script src="resources/scripts/scroll-engine.js?v=4"></script>
+<script src="resources/scripts/scroll-engine.js?v=5"></script>
 
-<script src="resources/scripts/text-type.js?v=1"></script>
-<script src="resources/scripts/boot.js?v=4"></script>
+<script src="resources/scripts/boot.js?v=5"></script>
 
 <script src="resources/scripts/theme.js?v=2"></script>
 <script src="resources/scripts/modules.js?v=3"></script>
 <script src="resources/scripts/sound-toggle.js"></script>
 <script src="resources/scripts/music-lifecycle.js"></script>
-   <script src="resources/scripts/decrypt-text.js?v=2"></script>
    <script src="resources/scripts/mobile-carousel.js?v=2"></script>
    <script src="resources/scripts/home.js"></script>
    <script src="resources/scripts/downloads.js?v=2"></script>

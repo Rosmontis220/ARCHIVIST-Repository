@@ -26,22 +26,9 @@
       return;
     }
 
-    /* 进度文字走打字机：每换一个阶段就退格重打，
-       正在打一半时直接停手转退格，不把过期的那段补完。
-       打字机不可用时（脚本没加载上）退回普通赋值，功能不受影响。 */
-    let typeMachine = null;
-    if (window.createTextType) {
-      typeMachine = window.createTextType(stateEl, {
-        typingSpeed: 10,
-        deletingSpeed: 5,
-        variableSpeed: { min: 5, max: 12 },
-        mistakes: 0.25,
-        typeEffect: 'fade'
-      });
-    }
+    /* 进度文字直接更新，不再播打字机 / 错字纠正动效 */
     const setState = (text) => {
-      if (typeMachine) typeMachine.setText(text);
-      else stateEl.textContent = text;
+      stateEl.textContent = text;
     };
 
     /* 流程：进度跑完 → 停在加载页等点击 → 点击后才播幕布动画进入首页。
@@ -104,15 +91,10 @@
     }
 
     window.setTimeout(markReady, 12000); /* 只兜底进度，不代替点击 */
-    const PRELOAD_FILES = document.documentElement.classList.contains('fonts-trajan') ? [
+    const PRELOAD_FILES = [
       'resources/fonts/trajan-pro-bold.woff2', 'resources/fonts/trajan-pro-regular.woff2',
       'resources/fonts/perpetua-regular.woff2', 'resources/fonts/dfkai-sb-regular.woff2',
-      'resources/fonts/source-han-serif-cn-heavy.woff2'
-    ] : [
-      'resources/fonts/cinzel-decorative-bold.woff2', 'resources/fonts/cinzel-bold.woff2',
-      'resources/fonts/cinzel-semibold.woff2', 'resources/fonts/eb-garamond-regular.woff2',
-      'resources/fonts/eb-garamond-medium.woff2', 'resources/fonts/source-han-serif-cn-medium.woff2',
-      'resources/fonts/source-han-serif-cn-heavy.woff2'
+      'resources/fonts/source-han-serif-cn-medium.woff2', 'resources/fonts/source-han-serif-cn-heavy.woff2'
     ];
     const totalFiles = PRELOAD_FILES.length;
     let doneFiles = 0;

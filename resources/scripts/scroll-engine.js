@@ -1,6 +1,6 @@
 /* 留档处首页滚动引擎
    - Lenis 负责平滑滚动（本地 vendored，不依赖外部 CDN）
-   - 每个模块写入 --p（视差进度）与首屏 --hp，CSS 用它们驱动分层位移
+   - 每个模块写入 --t（标题固定原位、由模糊变清晰的进度）；不做视差位移
    - 底部居中页码按数字上下滚动的方式更新（从 0 起算，00–07）
    - 对外暴露 window.__archiveScroll，供导航 / 目录 / 页脚复用 */
 (() => {
@@ -109,13 +109,6 @@
     if (!measured) return;
 
     const sy = window.scrollY;
-    const hero = mods[0];
-    const heroHeight = Math.max(1, hero.offsetHeight);
-    const heroProgress = Math.max(0, Math.min(1, sy / heroHeight));
-
-    /* 首屏淡出进度 */
-    hero.style.setProperty('--hp', heroProgress.toFixed(4));
-
     /* 先批量读取，再批量写入，避免样式无效化引起重复布局 */
     const rects = mods.map((m) => m.getBoundingClientRect());
     let index = 0;
@@ -132,20 +125,10 @@
 
     for (let i = 1; i < mods.length; i += 1) {
       const rect = rects[i];
-      const half = (vh + rect.height) / 2;
-      const p = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - vh / 2) / half));
-      if (Math.abs((mods[i].__p || 0) - p) > 0.002) {
-        mods[i].__p = p;
-        mods[i].style.setProperty('--p', p.toFixed(4));
-      }
-
-      /* 标题进度：标题从视口底部走到半屏高度完成落位，0 → 1。
-         区间保持半屏，靠缩短横向路程来降速 */
+      /* 标题进度：标题在固定位置从模糊变清晰，0 → 1（到半屏高度完全清晰） */
       const titleTop = rect.top + headOffsets[i];
       let t = Math.max(0, Math.min(1, (vh - titleTop) / (vh * 0.5)));
-      /* 落位锁定：标题滑到最终位置（顶到左侧）之后就钉住，
-         向上回滚时不再退回右侧、也不再重新虚化。
-         还没滑到位的标题仍按滚动位置实时计算，行为不变。 */
+      /* 完全清晰后保持清晰，向上回滚时不再重新虚化。 */
       if (t >= 1) mods[i].__tLocked = true;
       if (mods[i].__tLocked) t = 1;
       const prevT = mods[i].__t;

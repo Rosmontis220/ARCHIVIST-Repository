@@ -42,14 +42,14 @@
 - 实现：`.page` 上一个 `repeating-linear-gradient(to bottom, …)`，不依赖任何外部素材，`file://` 本地预览与线上表现一致，也不会撑出超大合成层
 - 主题变量：`--ak-rule`（线色）与 `--ak-rule-gap`（行距）。暗色 `rgba(111, 168, 192, 0.10)`（蓝灰），亮色 `rgba(184, 50, 58, 0.11)`（暗红，配米色纸底最接近传统信纸）
 - **整页共用一层**，不是逐模块画。早期版本把 48px 网格挂在每个 `.module::before` 上，每个模块各画各的、瓦片原点互不相同，模块交界处必然错位断开；换成纯横线后断线会更扎眼，所以改成整页一张纸，原点只有一处，交界处天然连续
-- 纸面随内容一起滚（等同真实的一张纸），纵深由内容层自身的视差提供（标题 −14px / 卡片 −26px / 页脚 −40px），文字浮在纸上
+- 纸面随内容一起滚（等同真实的一张纸）；视差位移已关闭，只有分区标题在原位由模糊变清晰
 - 打印时通过 `@media print` 关掉底纹
 
 ## 账册式条目
 
 列表和控件不再使用方框卡片：`.entry-card` 去掉底色、边框、切角与悬停高亮框，用点划墨线分隔；分区序号去掉方框，改成 `No.01` 前缀；筛选、搜索和分页分别改成底线页签、底线输入和居中箭头。这里只调整版式形态，沿用原有 `--ef-yellow` / `--line` / `--muted` 色板，不改颜色。
 
-右上角的终端信息块换成圆形馆藏章，hero 右侧的 REF / DATE / MOD / STA 参数列换成带点线的「馆藏登记」（档案号 / 入档日 / 卷册）。`hero-clock.js` 已停用删除。页码从右下角的大号里程计移到页底正中，显示「第 00 / 07 页」，并从 0 起算。
+右上角的终端信息块换成圆形馆藏章，hero 右侧的 REF / DATE / MOD / STA 参数列换成带点线的「馆藏登记」（档案号 / 入档日 / 卷册，卷册显示 07 / 07）。`hero-clock.js` 已停用删除。页码从右下角的大号里程计移到页底正中，显示「第 00 / 07 页」，并从 0 起算。首屏标题的随机乱码、加载页打字机错字、视差位移、入场滑动/错峰渐显、数字滚动、翻页滑动与幕布转场均已移除；分区标题固定在原位，只按滚动进度从模糊变清晰（最大 8px，不再水平位移或改变透明度）。
 
 ## 卡片字号与断点
 
@@ -83,7 +83,7 @@ ARCHIVIST-Repository/
 │   ├── review-web/, trade-web/  # Godot 网页版（.html/.js/.wasm/.pck 整目录）
 │   └── download/              # 随档文件（zip / pdf）
 └── resources/
-    ├── fonts/                 # 11 份自托管 woff2：Cinzel / Trajan 两套字体，见下
+    ├── fonts/                 # 6 份自托管 woff2：Trajan Pro / Perpetua / 思源宋体 / 华康标楷体，见下
     ├── music/                 # Soul Sanctum（暗）/ Whispering Vaults（亮），随主题换曲
     ├── sfx/                   # UI 音效（legacy 目录 + sources.json）
     ├── images/                # avatar_archivist.jpg（头像）
@@ -95,13 +95,12 @@ ARCHIVIST-Repository/
 | 脚本 | 作用 | 状态 |
 | --- | --- | --- |
 | `lenis.min.js`（vendor） | 平滑滚动 | 原样沿用 |
-| `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、底部居中 Word 式页码（0 起算） | **已改** |
-| `boot.js` | 加载页进度条、点击入场、幕布动画 | **已改**：预加载列表只剩字体 |
+| `scroll-engine.js` | 滚动、分区标题固定原位模糊→清晰、底部居中 Word 式页码（0 起算） | **已改**：视差、数字滚动均已关闭 |
+| `boot.js` | 加载页进度条、点击入场 | **已改**：预加载列表只剩字体；打字机错字与幕布动画已移除 |
 | `theme-init.js` | 首屏前确定主题，防闪烁 | **已改**：默认改为**亮色**（无存储时） |
 | `theme.js` | 双主题（暗/亮）+ 主题曲联动 | **已改**：移除 SF 黑红主题，曲目按站内两首 |
 | `modules.js` | 侧边栏目录、移动端面板、键盘导航、会话位置记忆 | 存储键 `sf-*` → `ar-*` |
-| `decrypt-text.js` | hero 标题逐字解密 | 原样沿用 |
-| `hero-effects.js` | hero 右侧的馆藏登记 | **已改**：档案号 / 入档日 / 卷册（模块数自动算），取代原终端参数列 |
+| `hero-effects.js` | hero 右侧的馆藏登记 | **已改**：档案号 / 入档日 / 卷册（07 / 07），取代原终端参数列 |
 | `home.js` | 站内 `a.entry-card` 自动走 viewer 外壳 | 原样沿用 |
 | `mobile-carousel.js` | 移动端卡片横向轮播 | 原样沿用 |
 | `sound-toggle.js` / `music-lifecycle.js` / `sfx-home.js` / `sfx.js` | 音效与音乐生命周期 | 存储键改名，其余原样 |
@@ -109,7 +108,7 @@ ARCHIVIST-Repository/
 | `viewer.js` | viewer 外壳逻辑 | **已改**：白名单 `archive/**/*.html`；游戏页（`-web/`）跳过返回按钮注入 |
 | `downloads.js` | DOWNLOAD 模块筛选/搜索/分页 | **已挂回**：配合 `download-tools` 标记，移动端轮播接管 |
 
-已从 SF 删除的组件：`postal-picker.js`、`postal-console/`（邮路终端专属）、`resources/localized/`（SF 汉化页）、`archive-manifest.json`、`CNAME`。
+已从 SF 删除或停用的组件：`postal-picker.js`、`postal-console/`（邮路终端专属）、`resources/localized/`（SF 汉化页）、`archive-manifest.json`、`CNAME`、`decrypt-text.js`、`text-type.js`、`hero-clock.js`。
 
 ## 加卡片
 
@@ -132,11 +131,11 @@ ARCHIVIST-Repository/
 
 ## 字体
 
-`resources/fonts/` 共 11 份自托管 woff2（合计约 479 KB），保留两套可切换字体，默认显示 Trajan 版：
+`resources/fonts/` 共 6 份自托管 woff2（合计约 386 KB），定稿使用 Trajan 版：
 
-- **`?font=trajan`（默认，用户选的那版）**：`Trajan Pro`（Regular / Bold）做英文标题，`Perpetua` 做英文正文和数字；中文标题用 `Source Han Serif CN Heavy`，中文正文用华康标楷体 `DFKai-SB`（`kaiu.ttf` 的子集）
-- **`?font=cinzel`（最初的 Cinzel 版）**：`Cinzel Decorative` / `Cinzel` 做标题与编号小字，`EB Garamond` 做英文正文，中文用 `Source Han Serif CN Medium` / `Heavy`
-- 首屏内联脚本读取 `?font=`，给 `<html>` 加 `fonts-trajan` 或 `fonts-cinzel` 并用对应的预加载列表；`boot.js` 的预加载列表随字体集切换
+- **英文标题**：`Trajan Pro`（Regular / Bold）；**英文正文与数字**：`Perpetua`
+- **中文标题**：`Source Han Serif CN Heavy`；**中文正文**：华康标楷体 `DFKai-SB`（系统 `kaiu.ttf` 的子集）
+- `index.html` 与 `boot.js` 的预加载列表只列这 6 份字体；已移除 `?font=` 切换与 Cinzel / EB Garamond 备选字体
 - 两个中文字重都按当前 799 字符集从完整思源宋体重新裁切（Medium 139 KB、Heavy 142 KB）；`DFKai-SB` 用带 hinting 的子集（84 KB），**不能去 hinting**，否则复合字形会掉笔画
 - `viewer.html` 的加载提示与 `archive-return.js` 返回按钮仍用古典衬线
 - 旧 SF 站的 `Novecento Wide`、`Bender`、`Source Han Sans CN Medium` 不再引用

@@ -34,8 +34,8 @@
         var dateStr = now.getFullYear() + '-'
           + String(now.getMonth() + 1).padStart(2, '0') + '-'
           + String(now.getDate()).padStart(2, '0');
-        var modCount = mods.length;
-        var modStr = String(modCount).padStart(2, '0') + ' / ' + String(modCount).padStart(2, '0');
+        var volCount = Math.max(0, mods.length - 1);
+        var modStr = String(volCount).padStart(2, '0') + ' / ' + String(volCount).padStart(2, '0');
         var col = document.createElement('div');
         col.className = 'hero-marginalia';
         col.setAttribute('aria-hidden', 'true');
