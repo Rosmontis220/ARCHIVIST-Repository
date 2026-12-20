@@ -37,14 +37,14 @@
         var modCount = mods.length;
         var modStr = String(modCount).padStart(2, '0') + ' / ' + String(modCount).padStart(2, '0');
         var col = document.createElement('div');
-        col.className = 'hero-tech-col';
+        col.className = 'hero-marginalia';
         col.setAttribute('aria-hidden', 'true');
         col.innerHTML =
-          '<div class="htc-bar"></div>' +
-          '<div class="htc-row"><span class="htc-key">REF</span><span class="htc-val">AR-OS-001</span></div>' +
-          '<div class="htc-row"><span class="htc-key">DATE</span><span class="htc-val">' + dateStr + '</span></div>' +
-          '<div class="htc-row"><span class="htc-key">MOD</span><span class="htc-val">' + modStr + '</span></div>' +
-          '<div class="htc-row"><span class="htc-key">STA</span><span class="htc-val">ACTIVE</span></div>';
+          '<div class="hm-title">馆藏登记</div>' +
+          '<div class="hm-row"><span class="hm-key">档案号</span><span class="hm-dots"></span><span class="hm-val">AR-OS-001</span></div>' +
+          '<div class="hm-row"><span class="hm-key">入档日</span><span class="hm-dots"></span><span class="hm-val">' + dateStr + '</span></div>' +
+          '<div class="hm-row"><span class="hm-key">卷册</span><span class="hm-dots"></span><span class="hm-val">' + modStr + '</span></div>' +
+          '<div class="hm-sign">档案文明留档处</div>';
         hero.style.position = 'relative';
         hero.appendChild(col);
       }

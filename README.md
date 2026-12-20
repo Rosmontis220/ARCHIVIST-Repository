@@ -49,6 +49,8 @@
 
 列表和控件不再使用方框卡片：`.entry-card` 去掉底色、边框、切角与悬停高亮框，用点划墨线分隔；分区序号去掉方框，改成 `No.01` 前缀；筛选、搜索和分页分别改成底线页签、底线输入和居中箭头。这里只调整版式形态，沿用原有 `--ef-yellow` / `--line` / `--muted` 色板，不改颜色。
 
+右上角的终端信息块换成圆形馆藏章，hero 右侧的 REF / DATE / MOD / STA 参数列换成带点线的「馆藏登记」（档案号 / 入档日 / 卷册）。`hero-clock.js` 已停用删除。页码从右下角的大号里程计移到页底正中，显示「第 01 / 08 页」，并从 1 起算。
+
 ## 卡片字号与断点
 
 卡片窄到放不下常规字号时收紧内部标题。
@@ -93,13 +95,13 @@ ARCHIVIST-Repository/
 | 脚本 | 作用 | 状态 |
 | --- | --- | --- |
 | `lenis.min.js`（vendor） | 平滑滚动 | 原样沿用 |
-| `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、模块 HUD 里程计 | 原样沿用 |
+| `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、底部居中 Word 式页码（1 起算） | **已改** |
 | `boot.js` | 加载页进度条、点击入场、幕布动画 | **已改**：预加载列表只剩字体 |
 | `theme-init.js` | 首屏前确定主题，防闪烁 | **已改**：默认改为**亮色**（无存储时） |
 | `theme.js` | 双主题（暗/亮）+ 主题曲联动 | **已改**：移除 SF 黑红主题，曲目按站内两首 |
 | `modules.js` | 侧边栏目录、移动端面板、键盘导航、会话位置记忆 | 存储键 `sf-*` → `ar-*` |
 | `decrypt-text.js` | hero 标题逐字解密 | 原样沿用 |
-| `hero-clock.js` / `hero-effects.js` | 角落 HUD 时钟 / hero 右侧参数列 | **已改**：REF 改 `AR-OS-001`，MOD 数量按模块数自动算 |
+| `hero-effects.js` | hero 右侧的馆藏登记 | **已改**：档案号 / 入档日 / 卷册（模块数自动算），取代原终端参数列 |
 | `home.js` | 站内 `a.entry-card` 自动走 viewer 外壳 | 原样沿用 |
 | `mobile-carousel.js` | 移动端卡片横向轮播 | 原样沿用 |
 | `sound-toggle.js` / `music-lifecycle.js` / `sfx-home.js` / `sfx.js` | 音效与音乐生命周期 | 存储键改名，其余原样 |
@@ -125,7 +127,7 @@ ARCHIVIST-Repository/
 - 站内静态页放 `archive/` 下，`home.js` 会把 `archive/` 开头的链接改写进 `viewer.html?path=...`
 - Godot 网页版整个目录丢进 `archive/xxx-web/`，同时记得：① 给游戏壳打 `onExit` 补丁；② GDScript 退出经 JS 桥导航（见上节）
 - 纯下载文件（非 `.html`）不会被改写，直接给 `<a download>` 即可（WITNESS 的 APK、`download/` 下所有文件都这样）
-- `series-count`（如 `3 RECORDS`）手写；编号 `.no` 与目录、HUD 里程计由 `modules.js` 按模块顺序自动算
+- `series-count`（如 `3 RECORDS`）手写；编号 `.no` 与目录由 `modules.js` 按模块顺序自动算，底部页码由 `scroll-engine.js` 按 1 起算
 - DOWNLOAD 模块用 `download-tools` 那一套标记（筛选按钮 `data-download-filter`、卡片 `data-download-type` / `data-download-search`），`downloads.js` 接管搜索/分页/空态
 
 ## 字体

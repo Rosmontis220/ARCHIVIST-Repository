@@ -1919,52 +1919,6 @@
     }
 
     
-    .hero-tech-col {
-      position: absolute;
-      right: 0;
-      top: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 5px;
-      padding-top: 2px;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .htc-bar {
-      width: 40px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--ef-yellow));
-      opacity: 0.28;
-      margin-bottom: 3px;
-    }
-
-    .htc-row {
-      display: flex;
-      align-items: baseline;
-      gap: 7px;
-    }
-
-    .htc-key {
-      font: 400 8px/1.4 var(--mono);
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      opacity: 0.42;
-      text-transform: uppercase;
-    }
-
-    .htc-val {
-      font: 400 9px/1.4 var(--bender);
-      letter-spacing: 0.1em;
-      color: var(--ef-yellow);
-      opacity: 0.48;
-    }
-
-    @media (max-width: 860px) {
-      .hero-tech-col { display: none; }
-    }
-
     /* 邮路终端：整张卡片即按钮，版本号就写在标题里，直接敲数字切换 */
     .postal-card { width: 100%; cursor: pointer; }
     .postal-card .card-title .postal-version {
@@ -2205,22 +2159,189 @@
       letter-spacing: .02em;
       text-transform: none;
     }
+
+    /* ------------------------------------------------------------
+       右上角：终端信息块换成一枚圆形的档案留档章
+       ------------------------------------------------------------ */
+    .ak-hud-corner {
+      top: 22px;
+      right: 26px;
+      width: 82px;
+      height: 82px;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      border: 1.5px solid var(--ef-yellow);
+      border-radius: 50%;
+      color: var(--ef-yellow);
+      opacity: .68;
+      transform: rotate(-7deg);
+      font-family: var(--title);
+      text-align: center;
+    }
+
+    .ak-hud-corner::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      opacity: .58;
+    }
+
+    .ak-stamp-cn {
+      display: block;
+      font: 700 12px/1.25 var(--title);
+      letter-spacing: .1em;
+      text-indent: .1em;
+    }
+
+    .ak-stamp-mark {
+      display: block;
+      font-size: 5px;
+      line-height: 1;
+      opacity: .7;
+    }
+
+    /* ------------------------------------------------------------
+       hero 右侧：终端参数列换成手写的馆藏登记
+       ------------------------------------------------------------ */
+    .hero::after { display: none; }
+
+    .hero-marginalia {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(230px, 24vw);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      color: var(--muted);
+      text-align: right;
+      pointer-events: none;
+      user-select: none;
+      transform: rotate(-1.2deg);
+      opacity: .9;
+    }
+
+    .hero-marginalia::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--line);
+    }
+
+    .hm-title {
+      margin-bottom: 2px;
+      color: var(--ef-yellow);
+      font: 700 17px/1.4 var(--title);
+      letter-spacing: .18em;
+    }
+
+    .hm-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font: 500 10px/1.5 var(--bender);
+      letter-spacing: .1em;
+      white-space: nowrap;
+    }
+
+    .hm-key {
+      font: 500 12px/1.4 var(--sans-cn);
+      letter-spacing: .08em;
+    }
+
+    .hm-dots {
+      flex: 1;
+      min-width: 14px;
+      border-bottom: 1px dotted var(--line);
+      transform: translateY(-3px);
+    }
+
+    .hm-val {
+      color: var(--text);
+      font-family: var(--bender);
+      letter-spacing: .1em;
+    }
+
+    .hm-sign {
+      margin-top: 2px;
+      color: var(--ef-yellow);
+      font: 500 11px/1.4 var(--sans-cn);
+      letter-spacing: .16em;
+      opacity: .82;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-marginalia { display: none; }
+    }
+
+    /* ------------------------------------------------------------
+       页码：从右下角的大号里程计改为居中的 Word 式页脚
+       ------------------------------------------------------------ */
+    .module-hud {
+      left: 50%;
+      right: auto;
+      bottom: 16px;
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: center;
+      gap: 5px;
+      transform: translate(-50%, 12px);
+    }
+
+    body.is-entered .module-hud,
+    body.is-booted .module-hud { transform: translateX(-50%); }
+
+    .module-hud::before {
+      content: "第";
+      order: 1;
+      color: var(--muted);
+      font: 500 11px/1 var(--sans-cn);
+      letter-spacing: .08em;
+    }
+
+    .hud-reels {
+      order: 2;
+      height: 1em;
+      gap: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1;
+      letter-spacing: .02em;
+    }
+
+    .hud-top {
+      order: 3;
+      gap: 0;
+      color: var(--muted);
+      font: 500 11px/1 var(--sans-cn);
+      letter-spacing: .08em;
+      text-transform: none;
+    }
+
+    .hud-name { display: none; }
+    .hud-total { color: var(--muted); opacity: 1; }
+    .hud-top::after { content: "页"; margin-left: 3px; }
+    .hud-bar { display: none; }
   </style>
 </head>
 <body>
 
 <div class="ak-hud-corner" aria-hidden="true">
-  <span class="ak-hud-line">ARCHIVIST</span>
-  <span class="ak-hud-sep"></span>
-  <span class="ak-hud-tag">ARCHIVE CIVILIZATION · REC</span>
-  <span class="ak-hud-tag" id="ak-hud-clock"></span>
+  <span class="ak-stamp-cn">档案文明</span>
+  <span class="ak-stamp-mark">◆</span>
+  <span class="ak-stamp-cn">留档处</span>
 </div>
 
 <nav class="ak-spine" id="ak-spine" aria-label="模块位置指示"></nav>
 
-<script src="resources/scripts/hero-clock.js"></script>
-
-<script src="resources/scripts/hero-effects.js"></script>
+<script src="resources/scripts/hero-effects.js?v=2"></script>
 
 <div class="boot" id="boot" role="status" aria-label="档案载入中">
   <div class="boot-side">
@@ -2574,7 +2695,7 @@
 </div>
 
 <script src="resources/scripts/vendor/lenis.min.js"></script>
-<script src="resources/scripts/scroll-engine.js?v=2"></script>
+<script src="resources/scripts/scroll-engine.js?v=3"></script>
 
 <script src="resources/scripts/text-type.js?v=1"></script>
 <script src="resources/scripts/boot.js?v=3"></script>
