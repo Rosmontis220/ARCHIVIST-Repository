@@ -104,7 +104,11 @@
     }
 
     window.setTimeout(markReady, 12000); /* 只兜底进度，不代替点击 */
-    const PRELOAD_FILES = [
+    const PRELOAD_FILES = document.documentElement.classList.contains('fonts-trajan') ? [
+      'resources/fonts/trajan-pro-bold.woff2', 'resources/fonts/trajan-pro-regular.woff2',
+      'resources/fonts/perpetua-regular.woff2', 'resources/fonts/dfkai-sb-regular.woff2',
+      'resources/fonts/source-han-serif-cn-heavy.woff2'
+    ] : [
       'resources/fonts/cinzel-decorative-bold.woff2', 'resources/fonts/cinzel-bold.woff2',
       'resources/fonts/cinzel-semibold.woff2', 'resources/fonts/eb-garamond-regular.woff2',
       'resources/fonts/eb-garamond-medium.woff2', 'resources/fonts/source-han-serif-cn-medium.woff2',

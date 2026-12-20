@@ -1,7 +1,7 @@
 /* 留档处首页滚动引擎
    - Lenis 负责平滑滚动（本地 vendored，不依赖外部 CDN）
    - 每个模块写入 --p（视差进度）与首屏 --hp，CSS 用它们驱动分层位移
-   - 底部居中页码按数字上下滚动的方式更新（1 起算）
+   - 底部居中页码按数字上下滚动的方式更新（从 0 起算，00–07）
    - 对外暴露 window.__archiveScroll，供导航 / 目录 / 页脚复用 */
 (() => {
   'use strict';
@@ -33,7 +33,7 @@
     });
     reels.tens = document.querySelector('.hud-track[data-reel="tens"]');
     reels.units = document.querySelector('.hud-track[data-reel="units"]');
-    if (hudTotal) hudTotal.textContent = '/ ' + String(mods.length).padStart(2, '0');
+    if (hudTotal) hudTotal.textContent = '/ ' + String(LAST).padStart(2, '0');
   }
 
   const setDigit = (track, value) => {
@@ -95,9 +95,8 @@
   function setIndex(next) {
     if (next === activeIndex) return;
     activeIndex = next;
-    const pageNumber = next + 1;
-    setDigit(reels.tens, Math.floor(pageNumber / 10));
-    setDigit(reels.units, pageNumber % 10);
+    setDigit(reels.tens, Math.floor(next / 10));
+    setDigit(reels.units, next % 10);
     if (hudName) hudName.textContent = mods[next].getAttribute('aria-label') || '';
     document.querySelectorAll('.ak-spine-dot').forEach((dot, i) => {
       dot.classList.toggle('is-current', i === next);

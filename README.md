@@ -49,7 +49,7 @@
 
 列表和控件不再使用方框卡片：`.entry-card` 去掉底色、边框、切角与悬停高亮框，用点划墨线分隔；分区序号去掉方框，改成 `No.01` 前缀；筛选、搜索和分页分别改成底线页签、底线输入和居中箭头。这里只调整版式形态，沿用原有 `--ef-yellow` / `--line` / `--muted` 色板，不改颜色。
 
-右上角的终端信息块换成圆形馆藏章，hero 右侧的 REF / DATE / MOD / STA 参数列换成带点线的「馆藏登记」（档案号 / 入档日 / 卷册）。`hero-clock.js` 已停用删除。页码从右下角的大号里程计移到页底正中，显示「第 01 / 08 页」，并从 1 起算。
+右上角的终端信息块换成圆形馆藏章，hero 右侧的 REF / DATE / MOD / STA 参数列换成带点线的「馆藏登记」（档案号 / 入档日 / 卷册）。`hero-clock.js` 已停用删除。页码从右下角的大号里程计移到页底正中，显示「第 00 / 07 页」，并从 0 起算。
 
 ## 卡片字号与断点
 
@@ -83,7 +83,7 @@ ARCHIVIST-Repository/
 │   ├── review-web/, trade-web/  # Godot 网页版（.html/.js/.wasm/.pck 整目录）
 │   └── download/              # 随档文件（zip / pdf）
 └── resources/
-    ├── fonts/                 # 7 份自托管 woff2：Cinzel / EB Garamond / 思源宋体，见下
+    ├── fonts/                 # 11 份自托管 woff2：Cinzel / Trajan 两套字体，见下
     ├── music/                 # Soul Sanctum（暗）/ Whispering Vaults（亮），随主题换曲
     ├── sfx/                   # UI 音效（legacy 目录 + sources.json）
     ├── images/                # avatar_archivist.jpg（头像）
@@ -95,7 +95,7 @@ ARCHIVIST-Repository/
 | 脚本 | 作用 | 状态 |
 | --- | --- | --- |
 | `lenis.min.js`（vendor） | 平滑滚动 | 原样沿用 |
-| `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、底部居中 Word 式页码（1 起算） | **已改** |
+| `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、底部居中 Word 式页码（0 起算） | **已改** |
 | `boot.js` | 加载页进度条、点击入场、幕布动画 | **已改**：预加载列表只剩字体 |
 | `theme-init.js` | 首屏前确定主题，防闪烁 | **已改**：默认改为**亮色**（无存储时） |
 | `theme.js` | 双主题（暗/亮）+ 主题曲联动 | **已改**：移除 SF 黑红主题，曲目按站内两首 |
@@ -127,18 +127,18 @@ ARCHIVIST-Repository/
 - 站内静态页放 `archive/` 下，`home.js` 会把 `archive/` 开头的链接改写进 `viewer.html?path=...`
 - Godot 网页版整个目录丢进 `archive/xxx-web/`，同时记得：① 给游戏壳打 `onExit` 补丁；② GDScript 退出经 JS 桥导航（见上节）
 - 纯下载文件（非 `.html`）不会被改写，直接给 `<a download>` 即可（WITNESS 的 APK、`download/` 下所有文件都这样）
-- `series-count`（如 `3 RECORDS`）手写；编号 `.no` 与目录由 `modules.js` 按模块顺序自动算，底部页码由 `scroll-engine.js` 按 1 起算
+- `series-count`（如 `3 RECORDS`）手写；编号 `.no` 与目录由 `modules.js` 按模块顺序自动算，底部页码由 `scroll-engine.js` 按 0 起算
 - DOWNLOAD 模块用 `download-tools` 那一套标记（筛选按钮 `data-download-filter`、卡片 `data-download-type` / `data-download-search`），`downloads.js` 接管搜索/分页/空态
 
 ## 字体
 
-`resources/fonts/` 共七份自托管 woff2（合计约 353 KB），整体从明日方舟式无衬线改为空洞骑士式古典衬线：
+`resources/fonts/` 共 11 份自托管 woff2（合计约 479 KB），保留两套可切换字体，默认显示 Trajan 版：
 
-- **展示 / 标题**：`Cinzel Decorative`（hero 的 ARCHIVIST / REPOSITORY）、`Cinzel`（分区标题、卡片标题、编号与目录小字）。图拉真式碑刻衬线，是 Hollow Knight 标题字 Trajan 的开源近似（SIL OFL 1.1，取自 Fontsource 5.3.1）
-- **拉丁正文**：`EB Garamond`（400 / 500）。旧式衬线，接近 Hollow Knight 对话字 Perpetua
-- **中文**：正文用 `Noto Serif SC Medium`（按本站字符集由 Google Fonts `text=` 裁成 771 字形），标题沿用 `Source Han Serif CN Heavy`（此前的 655 字形子集）
-- 文件：`cinzel-decorative-bold.woff2` 15 KB、`cinzel-bold.woff2` 15 KB、`cinzel-semibold.woff2` 15 KB、`eb-garamond-regular.woff2` 24 KB、`eb-garamond-medium.woff2` 25 KB、`source-han-serif-cn-medium.woff2` 139 KB、`source-han-serif-cn-heavy.woff2` 128 KB
-- 上述字体均为 SIL OFL 1.1；`viewer.html` 的加载提示与 `archive-return.js` 返回按钮也换成了古典衬线
+- **`?font=trajan`（默认，用户选的那版）**：`Trajan Pro`（Regular / Bold）做英文标题，`Perpetua` 做英文正文和数字；中文标题用 `Source Han Serif CN Heavy`，中文正文用华康标楷体 `DFKai-SB`（`kaiu.ttf` 的子集）
+- **`?font=cinzel`（最初的 Cinzel 版）**：`Cinzel Decorative` / `Cinzel` 做标题与编号小字，`EB Garamond` 做英文正文，中文用 `Source Han Serif CN Medium` / `Heavy`
+- 首屏内联脚本读取 `?font=`，给 `<html>` 加 `fonts-trajan` 或 `fonts-cinzel` 并用对应的预加载列表；`boot.js` 的预加载列表随字体集切换
+- 两个中文字重都按当前 799 字符集从完整思源宋体重新裁切（Medium 139 KB、Heavy 142 KB）；`DFKai-SB` 用带 hinting 的子集（84 KB），**不能去 hinting**，否则复合字形会掉笔画
+- `viewer.html` 的加载提示与 `archive-return.js` 返回按钮仍用古典衬线
 - 旧 SF 站的 `Novecento Wide`、`Bender`、`Source Han Sans CN Medium` 不再引用
 - emoji（🌙☀🔇等）和少量符号不在字体里，按预期走系统字体回退
 - **文案继续增加新字后要重跑子集化**，否则新字回退系统字体；脚本在 `_tmp/`（collect_charset.py + pyftsubset）
