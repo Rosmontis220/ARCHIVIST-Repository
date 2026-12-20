@@ -5,41 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ARCHIVIST REPOSITORY：档案文明留档处——ABANDON / RETAIN / GROUP / TRADE / REVIEW 五系的网页可玩版本、随档下载与外部入口。">
   <link rel="icon" type="image/jpeg" href="resources/images/avatar_archivist.jpg">
-  <link rel="preload" href="resources/fonts/novecento-wide-bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="resources/fonts/bender.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="resources/fonts/source-han-sans-cn-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/cinzel-decorative-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/cinzel-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/cinzel-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/eb-garamond-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/eb-garamond-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="resources/fonts/source-han-serif-cn-medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="resources/fonts/source-han-serif-cn-heavy.woff2" as="font" type="font/woff2" crossorigin>
   <title>ARCHIVIST // Repository</title>
   <script src="resources/scripts/theme-init.js?v=2"></script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    /* 字体四份，全部是子集化 woff2（见 resources/fonts/ 与 README）：
-       Novecento Wide 拉丁展示（明日方舟主拉丁字体）
-       Bender 编号与计数小字（明日方舟基建字体）
-       思源黑体 CN Medium 中文正文（真 500）
+    /* 字体七份，全部是子集化 woff2（见 resources/fonts/ 与 README）：
+       Cinzel Decorative / Cinzel 拉丁标题与编号小字（图拉真式碑刻衬线，空洞骑士氛围）
+       EB Garamond 拉丁正文（旧式衬线）
+       思源宋体 CN Medium 中文正文（真 500）
        思源宋体 CN Heavy 中文标题（真 900）
        中文只有 500 与 900 两个字重，所以含中文的元素不要用 600-800，
        否则浏览器会算法加粗，得到假粗。 */
     @font-face {
-      font-family: 'Novecento Wide';
-      src: url('resources/fonts/novecento-wide-bold.woff2') format('woff2');
+      font-family: 'Cinzel Decorative';
+      src: url('resources/fonts/cinzel-decorative-bold.woff2') format('woff2');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
     }
 
     @font-face {
-      font-family: 'Bender';
-      src: url('resources/fonts/bender.woff2') format('woff2');
+      font-family: 'Cinzel';
+      src: url('resources/fonts/cinzel-semibold.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Cinzel';
+      src: url('resources/fonts/cinzel-bold.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'EB Garamond';
+      src: url('resources/fonts/eb-garamond-regular.woff2') format('woff2');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
     }
 
     @font-face {
-      font-family: 'Source Han Sans CN';
-      src: url('resources/fonts/source-han-sans-cn-medium.woff2') format('woff2');
+      font-family: 'EB Garamond';
+      src: url('resources/fonts/eb-garamond-medium.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Source Han Serif CN';
+      src: url('resources/fonts/source-han-serif-cn-medium.woff2') format('woff2');
       font-weight: 500;
       font-style: normal;
       font-display: swap;
@@ -54,17 +81,16 @@
     }
 
     :root {
-      /* 终端等宽：保留 Consolas，中文回落到思源黑体 */
-      --mono: 'Consolas', 'Source Han Sans CN', 'SFMono-Regular', Menlo, monospace;
+      /* 拉丁小字与编号：Cinzel 碑刻体，中文回落到思源宋体 */
+      --mono: 'Cinzel', 'Source Han Serif CN', Georgia, serif;
       /* 编号与计数小字 */
-      --bender: 'Bender', 'Source Han Sans CN', Consolas, monospace;
+      --bender: 'Cinzel', 'Source Han Serif CN', Georgia, serif;
       /* 拉丁展示字体只用在开头 hero 的 ARCHIVIST 与 REPOSITORY 上 */
-      --display: 'Novecento Wide', 'Source Han Serif CN', 'Source Han Sans CN', sans-serif;
-      /* 大小写敏感的标题：Novecento 是全大写展示字体，会把 readme.zip 写成 README.ZIP，
-         所以卡片标题（含文件名与 v1/v2）改用宋体优先，中文走 Heavy、拉丁走宋体自带拉丁 */
-      --title: 'Source Han Serif CN', 'Source Han Sans CN', serif;
-      /* 中文正文 */
-      --sans-cn: 'Source Han Sans CN', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+      --display: 'Cinzel Decorative', 'Cinzel', 'Source Han Serif CN', Georgia, serif;
+      /* 标题：拉丁用 Cinzel，中文走思源宋体 Heavy */
+      --title: 'Cinzel', 'Source Han Serif CN', Georgia, serif;
+      /* 正文：拉丁用 EB Garamond，中文用思源宋体 Medium */
+      --sans-cn: 'EB Garamond', 'Source Han Serif CN', Georgia, serif;
     }
 
     html {
@@ -1504,6 +1530,8 @@
       }
 
       .hero h1 { font-size: clamp(40px, 13vw, 68px); }
+      .hero .kicker { font-size: 10px; letter-spacing: .14em; gap: 8px; }
+      .hero .kicker::before { width: 18px; }
     }
 
     @media (max-width: 520px) {
@@ -2355,7 +2383,7 @@
 <script src="resources/scripts/scroll-engine.js?v=2"></script>
 
 <script src="resources/scripts/text-type.js?v=1"></script>
-<script src="resources/scripts/boot.js?v=2"></script>
+<script src="resources/scripts/boot.js?v=3"></script>
 
 <script src="resources/scripts/theme.js?v=2"></script>
 <script src="resources/scripts/modules.js?v=3"></script>

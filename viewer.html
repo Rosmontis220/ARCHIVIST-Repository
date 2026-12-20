@@ -8,6 +8,9 @@
     html,body{width:100%;height:100%;margin:0;background:#08090b;overflow:hidden}
     #archive-frame{display:block;width:100%;height:100%;border:0;background:#08090b}
 
+    @font-face{font-family:'EB Garamond';src:url('resources/fonts/eb-garamond-medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+    @font-face{font-family:'Source Han Serif CN';src:url('resources/fonts/source-han-serif-cn-medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+
     /* 像素风加载指示器（8bitcn diamond 变体）：
        8 个 4x4 方块沿菱形排布，淡入淡出依次错开 0.1s，形成旋转点阵。
        挂在 iframe 之上：iframe 加载存档网页期间是真实异步等待，
@@ -17,8 +20,8 @@
       display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
       background:#08090b;
       color:#6FA8C0;
-      font:400 11px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-      letter-spacing:.18em;
+      font:500 12px/1.6 'EB Garamond','Source Han Serif CN',Georgia,serif;
+      letter-spacing:.14em;
       transition:opacity .28s ease;
     }
     .viewer-loading.is-hidden{opacity:0;pointer-events:none}

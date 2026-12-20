@@ -105,8 +105,10 @@
 
     window.setTimeout(markReady, 12000); /* 只兜底进度，不代替点击 */
     const PRELOAD_FILES = [
-      'resources/fonts/novecento-wide-bold.woff2', 'resources/fonts/bender.woff2',
-      'resources/fonts/source-han-sans-cn-medium.woff2', 'resources/fonts/source-han-serif-cn-heavy.woff2'
+      'resources/fonts/cinzel-decorative-bold.woff2', 'resources/fonts/cinzel-bold.woff2',
+      'resources/fonts/cinzel-semibold.woff2', 'resources/fonts/eb-garamond-regular.woff2',
+      'resources/fonts/eb-garamond-medium.woff2', 'resources/fonts/source-han-serif-cn-medium.woff2',
+      'resources/fonts/source-han-serif-cn-heavy.woff2'
     ];
     const totalFiles = PRELOAD_FILES.length;
     let doneFiles = 0;
@@ -178,4 +180,3 @@
     };
     window.requestAnimationFrame(tick);
   })();
-

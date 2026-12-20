@@ -77,7 +77,7 @@ ARCHIVIST-Repository/
 │   ├── review-web/, trade-web/  # Godot 网页版（.html/.js/.wasm/.pck 整目录）
 │   └── download/              # 随档文件（zip / pdf）
 └── resources/
-    ├── fonts/                 # 4 份子集化 woff2（本站用字 655 字形，见下）
+    ├── fonts/                 # 7 份自托管 woff2：Cinzel / EB Garamond / 思源宋体，见下
     ├── music/                 # Soul Sanctum（暗）/ Whispering Vaults（亮），随主题换曲
     ├── sfx/                   # UI 音效（legacy 目录 + sources.json）
     ├── images/                # avatar_archivist.jpg（头像）
@@ -126,11 +126,15 @@ ARCHIVIST-Repository/
 
 ## 字体
 
-`resources/fonts/` 四份 woff2 已按本站实际用字重新子集化（`charset.txt` = index/viewer/404 + 全部脚本的字符并集 + ASCII）：
+`resources/fonts/` 共七份自托管 woff2（合计约 353 KB），整体从明日方舟式无衬线改为空洞骑士式古典衬线：
 
-- `source-han-sans-cn-medium.woff2` 174 → 92 KB，`source-han-serif-cn-heavy.woff2` 220 → 125 KB（各 655 字形）
-- 只保留 `tnum`（数字等宽）与 `ccmp` 特性，去 hinting
-- emoji（🌙☀🔇等）不在字体里，按预期走系统 emoji 回退
+- **展示 / 标题**：`Cinzel Decorative`（hero 的 ARCHIVIST / REPOSITORY）、`Cinzel`（分区标题、卡片标题、编号与目录小字）。图拉真式碑刻衬线，是 Hollow Knight 标题字 Trajan 的开源近似（SIL OFL 1.1，取自 Fontsource 5.3.1）
+- **拉丁正文**：`EB Garamond`（400 / 500）。旧式衬线，接近 Hollow Knight 对话字 Perpetua
+- **中文**：正文用 `Noto Serif SC Medium`（按本站字符集由 Google Fonts `text=` 裁成 771 字形），标题沿用 `Source Han Serif CN Heavy`（此前的 655 字形子集）
+- 文件：`cinzel-decorative-bold.woff2` 15 KB、`cinzel-bold.woff2` 15 KB、`cinzel-semibold.woff2` 15 KB、`eb-garamond-regular.woff2` 24 KB、`eb-garamond-medium.woff2` 25 KB、`source-han-serif-cn-medium.woff2` 139 KB、`source-han-serif-cn-heavy.woff2` 128 KB
+- 上述字体均为 SIL OFL 1.1；`viewer.html` 的加载提示与 `archive-return.js` 返回按钮也换成了古典衬线
+- 旧 SF 站的 `Novecento Wide`、`Bender`、`Source Han Sans CN Medium` 不再引用
+- emoji（🌙☀🔇等）和少量符号不在字体里，按预期走系统字体回退
 - **文案继续增加新字后要重跑子集化**，否则新字回退系统字体；脚本在 `_tmp/`（collect_charset.py + pyftsubset）
 
 ## 待办
