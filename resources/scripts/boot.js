@@ -26,9 +26,22 @@
       return;
     }
 
-    /* 进度文字直接更新，不再播打字机 / 错字纠正动效 */
+    /* 进度文字走打字机：每换一个阶段就退格重打，
+       正在打一半时直接停手转退格，不把过期的那段补完。
+       打字机不可用时（脚本没加载上）退回普通赋值，功能不受影响。 */
+    let typeMachine = null;
+    if (window.createTextType) {
+      typeMachine = window.createTextType(stateEl, {
+        typingSpeed: 10,
+        deletingSpeed: 5,
+        variableSpeed: { min: 5, max: 12 },
+        mistakes: 0.25,
+        typeEffect: 'fade'
+      });
+    }
     const setState = (text) => {
-      stateEl.textContent = text;
+      if (typeMachine) typeMachine.setText(text);
+      else stateEl.textContent = text;
     };
 
     /* 流程：进度跑完 → 停在加载页等点击 → 点击后才播幕布动画进入首页。

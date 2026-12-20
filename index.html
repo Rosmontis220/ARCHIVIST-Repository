@@ -2311,42 +2311,6 @@
     .hud-total { color: var(--muted); opacity: 1; }
     .hud-top::after { content: "页"; margin-left: 3px; }
     .hud-bar { display: none; }
-
-    /* ------------------------------------------------------------
-       尽可能减少动效：取消视差位移、入场滑动/错峰渐显、数字滚动、翻页滑动、幕布转场
-       只保留标题在原位的模糊 → 清晰。
-       ------------------------------------------------------------ */
-    .module .series-head,
-    .module .card-grid,
-    .module .download-tools,
-    .module .archive-footer,
-    .module:first-child .hero > *,
-    .module:first-child .hero h1,
-    .module[data-ak-idx]::after { transform: none !important; }
-
-    .module .series-head,
-    .module .card-grid,
-    .module .download-tools,
-    .module .download-pager,
-    .module .archive-footer,
-    .module .hero > * {
-      opacity: 1 !important;
-      translate: none !important;
-      transition: none !important;
-    }
-
-    .module:first-child .hero { opacity: 1 !important; }
-    .status-dot { animation: none !important; }
-    .module-hud, .hud-track, .entry-card { transition: none !important; }
-    .entry-card:hover, .entry-card:focus-visible { transform: none !important; }
-    .entry-card:hover .card-enter span { transform: none !important; }
-    .download-page-button:hover:not(:disabled) { transform: none !important; }
-
-    .download-grid--next .download-card:not(.is-filtered):not(.is-page-hidden),
-    .download-grid--prev .download-card:not(.is-filtered):not(.is-page-hidden) { animation: none !important; }
-
-    .boot { transition: none !important; }
-    .curtain { display: none !important; }
   </style>
 </head>
 <body>
@@ -2713,9 +2677,10 @@
 </div>
 
 <script src="resources/scripts/vendor/lenis.min.js"></script>
-<script src="resources/scripts/scroll-engine.js?v=5"></script>
+<script src="resources/scripts/scroll-engine.js?v=6"></script>
 
-<script src="resources/scripts/boot.js?v=5"></script>
+<script src="resources/scripts/text-type.js?v=1"></script>
+<script src="resources/scripts/boot.js?v=6"></script>
 
 <script src="resources/scripts/theme.js?v=2"></script>
 <script src="resources/scripts/modules.js?v=3"></script>
