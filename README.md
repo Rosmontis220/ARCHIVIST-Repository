@@ -14,6 +14,23 @@
 | 06 | DOWNLOAD | 5 RECORDS | WEST_EDGE 备份包 + 3 份 PDF + Terminal Cataloguing MC 模组 jar（1.20.1，筛选/搜索/分页见下） |
 | 07 | MISC | 8 LINKS | XIKM 相关入口（B 站 / 抖音 / XIKM 解谜文档 / 迷雾论坛 / QQ 群）+ XYEBBS 档案文明账号 + 小游戏三部曲解谜 + 友链（archive.rosmontis220.top） |
 
+## 侧边栏目录图标
+
+左侧目录的 8 个线性图标由 `resources/scripts/modules.js` 的 `TOC_ICONS` 按模块 `aria-label` 匹配，不再按位置照搬 SILVERFISH_0-Archive：
+
+| 模块 | 图标 |
+| --- | --- |
+| 档案简介 | 档案盒 |
+| ABANDON | 离门箭头（遗弃 / 离开） |
+| RETAIN | 书签（留存） |
+| GROUP | 三只推箱方块 |
+| TRADE | 两张交叠卡牌 |
+| REVIEW | 带勾选的复核卷宗 |
+| DOWNLOAD | 下载托盘箭头 |
+| MISC | 外链方框箭头 |
+
+新增或改名模块时修改 `TOC_ICONS` 的对应键；未登记的模块使用通用圆点。
+
 - 首页：加载页 → 幕布入场 → hero（ARCHIVIST / REPOSITORY 解密效果）→ 模块滚动
 - viewer.html：`?path=archive/xxx/index.html` 打开归档页面；普通归档页注入「← BACK TO REPOSITORY // 返回存档索引」浮动按钮与点击音效
 - 游戏页（路径含 `-web/`）不注入返回按钮：**游戏内退出键直接回首页**（见下）

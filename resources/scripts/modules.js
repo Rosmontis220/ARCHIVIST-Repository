@@ -21,18 +21,18 @@
     const mobileQuery = window.matchMedia('(max-width: 860px)');
     const isMobile = () => mobileQuery.matches;
 
-    const TOC_ICONS = [
-      '<rect x="5.6" y="5.6" width="12.8" height="12.8" transform="rotate(45 12 12)"/><circle cx="12" cy="12" r="2"/>',
-      '<path d="M7 3.5h6.5L18 8v12.5H7z"/><path d="M13.5 3.5V8H18"/><path d="M9.8 12h5.4M9.8 15.5h5.4"/>',
-      '<path d="M3.5 17.5h17"/><circle cx="12" cy="11" r="4"/><path d="M12 3v2.2M5.6 5.9l1.6 1.6M18.4 5.9l-1.6 1.6"/>',
-      '<circle cx="12" cy="12" r="8"/><path d="M12 4v2.4M12 17.6V20M4 12h2.4M17.6 12H20"/><circle cx="12" cy="12" r="2.4"/>',
-      '<rect x="3.4" y="6.2" width="17.2" height="11.6" rx="1"/><path d="M3.9 6.9 12 12.4l8.1-5.5"/>',
-      '<circle cx="12" cy="12" r="8"/><path d="M4 12h16"/><path d="M12 4c2.6 2.4 2.6 13.6 0 16M12 4c-2.6 2.4-2.6 13.6 0 16"/>',
-      '<path d="M12 3.8v9.4"/><path d="M8.2 9.4l3.8 3.8 3.8-3.8"/><path d="M4.8 19.2h14.4"/>',
-      '<path d="M10.2 13.8a3.6 3.6 0 0 1 0-5.1l2-2a3.6 3.6 0 0 1 5.1 5.1l-.9.9"/><path d="M13.8 10.2a3.6 3.6 0 0 1 0 5.1l-2 2a3.6 3.6 0 0 1-5.1-5.1l.9-.9"/>',
-      '<g transform="scale(1.5)"><path fill="currentColor" stroke="none" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></g>'
-    ];
-    const makeTocIcon = (idx) => {
+    /* 目录图标按模块语义对应（不再按位置套用 SF 站的图标） */
+    const TOC_ICONS = {
+      '档案简介': '<path d="M4 8.2v10.1A1.7 1.7 0 0 0 5.7 20h12.6a1.7 1.7 0 0 0 1.7-1.7V8.2"/><path d="M3 4.2h18v4H3z"/><path d="M9.4 12.2h5.2"/>',
+      'ABANDON': '<path d="M13 4H6.8A1.8 1.8 0 0 0 5 5.8v12.4A1.8 1.8 0 0 0 6.8 20H13"/><path d="M10.2 12h9.3"/><path d="m16.3 8.8 3.2 3.2-3.2 3.2"/>',
+      'RETAIN': '<path d="M6.4 4.4h11.2v15.3L12 16.2l-5.6 3.5z"/><path d="M9.3 8.2h5.4"/>',
+      'GROUP': '<rect x="4" y="13.1" width="6.5" height="6.5" rx="1.1"/><rect x="13.5" y="13.1" width="6.5" height="6.5" rx="1.1"/><rect x="8.75" y="4.4" width="6.5" height="6.5" rx="1.1"/>',
+      'TRADE': '<rect x="4.2" y="6.9" width="9.8" height="13.4" rx="1.5" transform="rotate(-12 9.1 13.6)"/><rect x="10" y="3.7" width="9.8" height="13.4" rx="1.5" transform="rotate(10 14.9 10.4)"/><path d="M14.9 7.2 16.6 9.3 14.9 11.4 13.2 9.3z"/>',
+      'REVIEW': '<path d="M6.6 3.8h7.2L18 7.9v11.2a1.1 1.1 0 0 1-1.1 1.1H6.6a1.1 1.1 0 0 1-1.1-1.1v-14.2a1.1 1.1 0 0 1 1.1-1.1Z"/><path d="M13.8 3.8v4.1H18"/><path d="m8.8 13.7 1.9 1.9 3.9-4.3"/>',
+      'DOWNLOAD': '<path d="M12 3.8v10.4"/><path d="m7.8 10 4.2 4.2 4.2-4.2"/><path d="M4.5 15.8v3a1.4 1.4 0 0 0 1.4 1.4h12.2a1.4 1.4 0 0 0 1.4-1.4v-3"/>',
+      'MISC': '<path d="M13.7 4.5h6v6"/><path d="M19.7 4.5 11 13.2"/><path d="M10 5.5H6.4a1.9 1.9 0 0 0-1.9 1.9v10.2a1.9 1.9 0 0 0 1.9 1.9h10.2a1.9 1.9 0 0 0 1.9-1.9V14"/>'
+    };
+    const makeTocIcon = (name) => {
       const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
       svg.setAttribute('class', 'toc-icon');
       svg.setAttribute('viewBox', '0 0 24 24');
@@ -42,7 +42,7 @@
       svg.setAttribute('stroke-linecap', 'round');
       svg.setAttribute('stroke-linejoin', 'round');
       svg.setAttribute('aria-hidden', 'true');
-      svg.innerHTML = TOC_ICONS[idx] || '';
+      svg.innerHTML = TOC_ICONS[name] || '<circle cx="12" cy="12" r="2.4"/>';
       return svg;
     };
 
@@ -71,7 +71,7 @@
         btn.className = 'nav-toc-item';
         btn.title = name;
         btn.setAttribute('aria-label', name);
-        btn.appendChild(makeTocIcon(idx));
+        btn.appendChild(makeTocIcon(name));
         const wrap = document.createElement('span');
         wrap.className = 'toc-label';
         const no = m.querySelector('.series-name .no');
