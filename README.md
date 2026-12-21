@@ -11,12 +11,13 @@
 | 03 | GROUP | 1 RECORD | 撤销版 v0（单文件 HTML，含底部撤销工具条） |
 | 04 | TRADE | 1 RECORD | Godot 网页版（`archive/trade-web/`） |
 | 05 | REVIEW | 1 RECORD | Godot 网页版（`archive/review-web/`） |
-| 06 | DOWNLOAD | 5 RECORDS | WEST_EDGE 备份包 + 3 份 PDF + Terminal Cataloguing MC 模组 jar（1.20.1，筛选/搜索/分页见下） |
-| 07 | MISC | 8 LINKS | XIKM 相关入口（B 站 / 抖音 / XIKM 解谜文档 / 迷雾论坛 / QQ 群）+ XYEBBS 档案文明账号 + 小游戏三部曲解谜 + 友链（archive.rosmontis220.top） |
+| 06 | DEV-03 | 1 RECORD | 档案文明 · 开发部官方站（三语交互镜像，`archive/dev-03-archive/index.offline.html`） |
+| 07 | DOWNLOAD | 5 RECORDS | WEST_EDGE 备份包 + 3 份 PDF + Terminal Cataloguing MC 模组 jar（1.20.1，筛选/搜索/分页见下） |
+| 08 | MISC | 8 LINKS | XIKM 相关入口（B 站 / 抖音 / XIKM 解谜文档 / 迷雾论坛 / QQ 群）+ XYEBBS 档案文明账号 + 小游戏三部曲解谜 + 友链（archive.rosmontis220.top） |
 
 ## 侧边栏目录图标
 
-左侧目录的 8 个线性图标由 `resources/scripts/modules.js` 的 `TOC_ICONS` 按模块 `aria-label` 匹配，不再按位置照搬 SILVERFISH_0-Archive：
+左侧目录的 9 个线性图标由 `resources/scripts/modules.js` 的 `TOC_ICONS` 按模块 `aria-label` 匹配，不再按位置照搬 SILVERFISH_0-Archive：
 
 | 模块 | 图标 |
 | --- | --- |
@@ -26,12 +27,13 @@
 | GROUP | 三只推箱方块 |
 | TRADE | 两张交叠卡牌 |
 | REVIEW | 带勾选的复核卷宗 |
+| DEV-03 | 带 A 字的三色徽记 |
 | DOWNLOAD | 下载托盘箭头 |
 | MISC | 外链方框箭头 |
 
 新增或改名模块时修改 `TOC_ICONS` 的对应键；未登记的模块使用通用圆点。
 
-- 首页：加载页 → 幕布入场 → hero（ARCHIVIST / REPOSITORY 解密效果）→ 模块滚动
+- 首页：加载页 → 幕布入场 → hero（ARCHIVIST / REPOSITORY，直接显示完整标题）→ 模块滚动
 - viewer.html：`?path=archive/xxx/index.html` 打开归档页面；普通归档页注入「← BACK TO REPOSITORY // 返回存档索引」浮动按钮与点击音效
 - 游戏页（路径含 `-web/`）不注入返回按钮：**游戏内退出键直接回首页**（见下）
 
@@ -49,7 +51,7 @@
 
 列表和控件不再使用方框卡片：`.entry-card` 去掉底色、边框、切角与悬停高亮框，用点划墨线分隔；分区序号去掉方框，改成 `No.01` 前缀；筛选、搜索和分页分别改成底线页签、底线输入和居中箭头。这里只调整版式形态，沿用原有 `--ef-yellow` / `--line` / `--muted` 色板，不改颜色。
 
-右上角的终端信息块换成圆形馆藏章，hero 右侧的 REF / DATE / MOD / STA 参数列换成带点线的「馆藏登记」（档案号 / 入档日 / 卷册，卷册显示 07 / 07）。`hero-clock.js` 已停用删除。页码从右下角的大号里程计移到页底正中，显示「第 00 / 07 页」，并从 0 起算。首屏标题的随机乱码已移除（直接显示完整标题）；视差位移、入场滑动/错峰渐显、数字滚动、翻页滑动、幕布转场和加载页打字机均保留。分区标题固定在原位，只按滚动进度从模糊变清晰（最大 8px，不再水平位移或改变透明度）。
+右上角的终端信息块换成圆形馆藏章，hero 右侧的 REF / DATE / MOD / STA 参数列换成带点线的「馆藏登记」（档案号 / 入档日 / 卷册，卷册显示 08 / 08）。`hero-clock.js` 已停用删除。页码从右下角的大号里程计移到页底正中，显示「第 00 / 08 页」，并从 0 起算。首屏标题的随机乱码已移除（直接显示完整标题）；视差位移、入场滑动/错峰渐显、数字滚动、翻页滑动、幕布转场和加载页打字机均保留。分区标题固定在原位，只按滚动进度从模糊变清晰（最大 8px，不再水平位移或改变透明度）。
 
 ## 卡片字号与断点
 
@@ -71,7 +73,7 @@
 
 ```text
 ARCHIVIST-Repository/
-├── index.html                 # 首页（hero + 7 个模块）
+├── index.html                 # 首页（hero + 8 个模块）
 ├── viewer.html                # 归档网页 iframe 外壳
 ├── 404.html                   # 统一回首页
 ├── .nojekyll
@@ -81,6 +83,7 @@ ARCHIVIST-Repository/
 │   ├── retain/                # THRESHOLD：index.html + merge_state.js
 │   ├── group/                 # GROUP 撤销版单文件
 │   ├── review-web/, trade-web/  # Godot 网页版（.html/.js/.wasm/.pck 整目录）
+│   ├── dev-03-archive/        # 档案文明 · 开发部官方站镜像（入口 index.offline.html）
 │   └── download/              # 随档文件（zip / pdf）
 └── resources/
     ├── fonts/                 # 6 份自托管 woff2：Trajan Pro / Perpetua / 思源宋体 / 华康标楷体，见下
@@ -101,7 +104,7 @@ ARCHIVIST-Repository/
 | `theme.js` | 双主题（暗/亮）+ 主题曲联动 | **已改**：移除 SF 黑红主题，曲目按站内两首 |
 | `modules.js` | 侧边栏目录、移动端面板、键盘导航、会话位置记忆 | 存储键 `sf-*` → `ar-*` |
 | `text-type.js` | 加载页进度文字的 TextType 打字机效果 | 原样沿用 |
-| `hero-effects.js` | hero 右侧的馆藏登记 | **已改**：档案号 / 入档日 / 卷册（07 / 07），取代原终端参数列 |
+| `hero-effects.js` | hero 右侧的馆藏登记 | **已改**：档案号 / 入档日 / 卷册（按模块数自动算，现为 08 / 08），取代原终端参数列 |
 | `home.js` | 站内 `a.entry-card` 自动走 viewer 外壳 | 原样沿用 |
 | `mobile-carousel.js` | 移动端卡片横向轮播 | 原样沿用 |
 | `sound-toggle.js` / `music-lifecycle.js` / `sfx-home.js` / `sfx.js` | 音效与音乐生命周期 | 存储键改名，其余原样 |
