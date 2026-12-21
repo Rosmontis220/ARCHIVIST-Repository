@@ -11,7 +11,7 @@
 | 03 | GROUP | 1 RECORD | 撤销版 v0（单文件 HTML，含底部撤销工具条） |
 | 04 | TRADE | 1 RECORD | Godot 网页版（`archive/trade-web/`） |
 | 05 | REVIEW | 1 RECORD | Godot 网页版（`archive/review-web/`） |
-| 06 | DEV-03 | 1 RECORD | 档案文明 · 开发部官方站（三语交互镜像，`archive/dev-03-archive/index.offline.html`） |
+| 06 | DEV-03 | 1 RECORD | 档案文明 · 开发部官方站（三语交互镜像，`archive/dev-03-archive/index.offline.html`）；首页卡片附派别核验代号 `phanes` |
 | 07 | DOWNLOAD | 5 RECORDS | WEST_EDGE 备份包 + 3 份 PDF + Terminal Cataloguing MC 模组 jar（1.20.1，筛选/搜索/分页见下） |
 | 08 | MISC | 8 LINKS | XIKM 相关入口（B 站 / 抖音 / XIKM 解谜文档 / 迷雾论坛 / QQ 群）+ XYEBBS 档案文明账号 + 小游戏三部曲解谜 + 友链（archive.rosmontis220.top） |
 
@@ -135,12 +135,12 @@ ARCHIVIST-Repository/
 
 ## 字体
 
-`resources/fonts/` 共 6 份自托管 woff2（合计约 386 KB），定稿使用 Trajan 版：
+`resources/fonts/` 共 6 份自托管 woff2（合计约 388 KB），定稿使用 Trajan 版：
 
 - **英文标题**：`Trajan Pro`（Regular / Bold）；**英文正文与数字**：`Perpetua`
 - **中文标题**：`Source Han Serif CN Heavy`；**中文正文**：华康标楷体 `DFKai-SB`（系统 `kaiu.ttf` 的子集）
 - `index.html` 与 `boot.js` 的预加载列表只列这 6 份字体；已移除 `?font=` 切换与 Cinzel / EB Garamond 备选字体
-- 两个中文字重都按当前 799 字符集从完整思源宋体重新裁切（Medium 139 KB、Heavy 142 KB）；`DFKai-SB` 用带 hinting 的子集（84 KB），**不能去 hinting**，否则复合字形会掉笔画
+- 两个中文字重都按当前 801 字符集从完整思源宋体重新裁切（Medium 139 KB、Heavy 142 KB）；`DFKai-SB` 用带 hinting 的子集（84 KB），**不能去 hinting**，否则复合字形会掉笔画
 - `viewer.html` 的加载提示与 `archive-return.js` 返回按钮仍用古典衬线
 - 旧 SF 站的 `Novecento Wide`、`Bender`、`Source Han Sans CN Medium` 不再引用
 - emoji（🌙☀🔇等）和少量符号不在字体里，按预期走系统字体回退
