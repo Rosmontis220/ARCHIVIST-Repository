@@ -19,4 +19,5 @@
 - `download/` —— 随档文件（WEST_EDGE 备份包、3 份 PDF 文档）
 - `review-web/` —— REVIEW 网页版（54.6MB）
 - `trade-web/` —— TRADE 网页版（44.1MB）
-- `dev-03-archive/` —— 档案文明 · 开发部官方站镜像（三语交互静态站，入口 `index.offline.html`；字体已本地化）
+- `dev-03-archive/` —— 档案文明 · 开发部官方站镜像（原版，三语交互静态站，入口 `index.offline.html`；字体已本地化）
+- `dev-03-archive-optimized/` —— DEV-03 优化版镜像（统一 rAF、隐藏频道停绘、DPR 1.5；字体已本地化）

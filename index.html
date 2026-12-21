@@ -2312,6 +2312,20 @@
     .hud-top::after { content: "页"; margin-left: 3px; }
     .hud-bar { display: none; }
     .dev03-clue { display: inline-block; color: var(--ef-yellow); font-weight: 500; letter-spacing: 0.06em; }
+    .dev03-card { cursor: pointer; }
+    .dev03-card .card-enter { padding-right: 90px; }
+    .dev03-version-control { position: absolute; right: 8px; bottom: 9px; display: flex; align-items: center; gap: 8px; color: var(--muted); font: 500 10px/1 var(--sans-cn); letter-spacing: 0.08em; white-space: nowrap; }
+    .dev03-version-label { min-width: 3em; text-align: right; }
+    .dev03-version-switch { appearance: none; position: relative; width: 42px; height: 24px; flex: 0 0 42px; padding: 0; border: 1px solid rgba(90,90,90,.42); border-radius: 2px; background: linear-gradient(90deg, var(--ef-yellow) 0 50%, var(--bg-page) 50% 100%); box-shadow: 0 1px 4px rgba(0,0,0,.16); overflow: hidden; cursor: pointer; transition: border-color .22s ease, filter .22s ease; }
+    .dev03-version-switch span { position: absolute; left: 0; top: 0; width: 50%; height: 100%; background: #fff; box-shadow: 0 0 0 1px rgba(90,90,90,.30), 0 1px 3px rgba(0,0,0,.18); transition: transform .22s ease; }
+    .dev03-version-switch span { transform: translateX(100%); }
+    .dev03-version-switch[aria-checked="false"] span { transform: translateX(0); }
+    .dev03-version-switch:hover, .dev03-version-switch:focus-visible { border-color: rgba(70,70,70,.68); filter: brightness(1.04); outline: none; }
+    @media (max-width: 520px) {
+      .dev03-version-control { gap: 6px; letter-spacing: .04em; }
+      .dev03-version-switch { width: 38px; height: 22px; flex-basis: 38px; }
+      .dev03-card .card-enter { padding-right: 80px; }
+    }
   </style>
 </head>
 <body>
@@ -2530,16 +2544,20 @@
       <span class="series-count">1 RECORD</span>
     </div>
     <div class="card-grid">
-      <a href="archive/dev-03-archive/index.offline.html" class="entry-card">
+      <div class="entry-card dev03-card" id="dev03-card" role="link" tabindex="0" aria-labelledby="dev03-card-title" aria-describedby="dev03-card-desc">
         <div class="card-kicker">DEV-03 // OFFICIAL SITE</div>
-        <h3 class="card-title">档案文明 · 开发部</h3>
-        <p class="card-desc">
+        <h3 class="card-title" id="dev03-card-title">档案文明 · 开发部</h3>
+        <p class="card-desc" id="dev03-card-desc">
           四维总部 × 地球唯一分部・中国香港部<br>
           三语官方动态系统 · 离线镜像<br>
           <span class="dev03-clue">派别核验代号：phanes</span>
         </p>
         <div class="card-enter">Open Record <span>→</span></div>
-      </a>
+        <div class="dev03-version-control">
+          <span class="dev03-version-label" id="dev03-version-label" aria-live="polite">优化版</span>
+          <button class="dev03-version-switch" id="dev03-version-switch" type="button" role="switch" aria-checked="true" aria-label="当前为优化版，点击切换到原版" title="当前：优化版（点击切换为原版）"><span aria-hidden="true"></span></button>
+        </div>
+      </div>
     </div>
     </div>
   </section>
@@ -2711,5 +2729,6 @@
    <script src="resources/scripts/mobile-carousel.js?v=2"></script>
    <script src="resources/scripts/home.js"></script>
    <script src="resources/scripts/downloads.js?v=2"></script>
+   <script src="resources/scripts/dev03-version.js?v=1"></script>
 </body>
 </html>
