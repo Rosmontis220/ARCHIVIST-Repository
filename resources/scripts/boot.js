@@ -66,8 +66,8 @@
       armEntry();
     }
 
-    /* 点击后：加载页自身作为纸页绕左脊掀起（不另加幕布）→ 翻到一半时
-       发 archive:ready，让首页在纸页下面雾化入场 → 翻完移除加载页。 */
+    /* 点击后：书脊不动，纸页沿书脊折线掀起（桌面绕右缘向左、移动端绕下缘向上，
+       不另加幕布）→ 翻到一半时发 archive:ready，让首页在纸页下面雾化入场 → 翻完移除加载页。 */
     function exitToArchive() {
       if (exiting) return;
       exiting = true;

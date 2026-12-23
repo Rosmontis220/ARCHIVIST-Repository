@@ -2391,8 +2391,68 @@
       box-shadow: 0 0 0 4px var(--ef-dim);
     }
 
-    /* 5. 加载页：整页是一张横线信纸 + 雾中圣像 + 细墨线进度 + 浮尘 + 圆形留档章 */
+    /* 5. 加载页：左（移动端上）侧是一条书脊，与目录栏同宽同位，写站名；
+       书脊右侧（下方）是横线信纸页：雾中圣像、细墨线进度、浮尘。 */
     .boot {
+      background: transparent; /* 书脊与纸页各自带底，翻页时下面直接透出首页 */
+    }
+
+    .boot-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--line);
+      /* 不透明：盖住下面同位的目录栏，避免两层图标叠在一起；
+         底纹模仿目录栏半透明灰叠在信纸上的效果 */
+      background:
+        linear-gradient(rgba(128, 128, 128, 0.05), rgba(128, 128, 128, 0.05)),
+        repeating-linear-gradient(
+          to bottom,
+          var(--ak-rule) 0,
+          var(--ak-rule) 1px,
+          transparent 1px,
+          transparent var(--ak-rule-gap)
+        ),
+        var(--bg-page);
+      z-index: 2;
+    }
+
+    .boot-spine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -1px;
+      height: 100%;
+      width: 3px;
+      background:
+        radial-gradient(circle, var(--ef-yellow) 1px, transparent 1px) 0 25% / 3px 3px no-repeat,
+        radial-gradient(circle, var(--ef-yellow) 1px, transparent 1px) 0 50% / 3px 3px no-repeat,
+        radial-gradient(circle, var(--ef-yellow) 1px, transparent 1px) 0 75% / 3px 3px no-repeat;
+      opacity: .4;
+      pointer-events: none;
+    }
+
+    .boot-spine-name {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      font: 500 13px/1 var(--title);
+      letter-spacing: .34em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .boot-page {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 84px;
+      overflow: hidden;
       background:
         radial-gradient(ellipse at 58% 46%, var(--ef-dim), transparent 58%),
         repeating-linear-gradient(
@@ -2403,15 +2463,14 @@
           transparent var(--ak-rule-gap)
         ),
         var(--bg-page);
-      transition: opacity 0.9s ease;
-      /* 转场时加载页自身就是那张被翻起的纸：绕左脊旋转 */
+      /* 翻页时这一页绕书脊折线转：桌面绕左缘，移动端绕上缘（见媒体查询） */
       transform-origin: left center;
       transform: perspective(2000px) rotateY(0deg);
       backface-visibility: hidden;
       will-change: transform;
     }
 
-    .boot::after {
+    .boot-page::after {
       content: "";
       position: absolute;
       inset: -6%;
@@ -2497,10 +2556,10 @@
       50% { opacity: 1; }
     }
 
-    /* 6. 翻页：翻的是启动页本身，不再新叠一张幕布
-       加载页整张（横线纸、圣像、进度、留档标记）绕左侧书脊 3D 掀起，
-       露出下面已经就位的首页；书脊内侧压折痕阴影，外侧落投影。 */
-    .boot.is-turning {
+    /* 6. 翻页：沿书脊折线翻——桌面绕书脊右缘向左掀，移动端绕书脊下缘向上掀。
+       书脊固定不动，只翻书脊右侧/下方的纸页，露出下面已经就位的首页；
+       折线内侧压折痕阴影，外侧落投影。 */
+    .boot.is-turning .boot-page {
       animation: page-turn 1.52s both;
       box-shadow: inset 34px 0 56px -28px rgba(0, 0, 0, 0.34), 18px 0 46px rgba(0, 0, 0, 0.16);
       pointer-events: none;
@@ -2525,6 +2584,60 @@
       100% {
         transform: perspective(2000px) rotateY(-108deg);
         opacity: 0;
+      }
+    }
+
+    /* 移动端：书脊改到顶部横栏，纸页在下方绕书脊下缘向上掀（rotateX 正向，底边先抬起） */
+    @keyframes page-turn-up {
+      0% {
+        transform: perspective(2000px) rotateX(0deg);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.3, 0.1, 0.4, 1);
+      }
+      12% {
+        transform: perspective(2000px) rotateX(6deg);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+      }
+      86% {
+        transform: perspective(2000px) rotateX(96deg);
+        opacity: 1;
+        animation-timing-function: ease-out;
+      }
+      100% {
+        transform: perspective(2000px) rotateX(108deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .boot-spine {
+        right: 0;
+        bottom: auto;
+        width: auto;
+        height: 64px;
+        justify-content: flex-start;
+        padding: 0 18px;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--bg-page);
+        background: color-mix(in srgb, var(--bg-page) 95%, #808080);
+      }
+      .boot-spine::after { display: none; }
+      .boot-spine-name {
+        writing-mode: horizontal-tb;
+        font-size: 12px;
+        letter-spacing: .26em;
+      }
+      .boot-page {
+        left: 0;
+        top: 64px;
+        transform-origin: center top;
+        transform: perspective(2000px) rotateX(0deg);
+      }
+      .boot.is-turning .boot-page {
+        animation-name: page-turn-up;
+        box-shadow: inset 0 34px 56px -28px rgba(0, 0, 0, 0.30), 0 16px 40px rgba(0, 0, 0, 0.16);
       }
     }
 
@@ -2566,11 +2679,11 @@
     }
 
     @media print {
-      .page::after, .boot::after { display: none; }
+      .page::after, .boot-page::after { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .boot::after, .page::after { animation: none; }
+      .boot-page::after, .page::after { animation: none; }
     }
 
     /* 9. 移动端：目录抽屉与轮播卡片同样放缓，去掉现代 UI 的脆快感 */
@@ -2596,14 +2709,17 @@
 <script src="resources/scripts/hero-effects.js?v=3"></script>
 
 <div class="boot" id="boot" role="status" aria-label="档案载入中">
-  <div class="boot-side">
-    <p class="boot-logo"><span class="boot-mark" aria-hidden="true">◈</span>ARCHIVIST</p>
-    <img class="boot-bgimg" id="boot-bgimg" src="resources/images/avatar_archivist.jpg" alt="" aria-hidden="true">
-    <p class="boot-slogan">Archivist Repository // 档案文明留档处</p>
+  <div class="boot-spine" aria-hidden="true"><span class="boot-spine-name">档案文明留档处</span></div>
+  <div class="boot-page">
+    <div class="boot-side">
+      <p class="boot-logo"><span class="boot-mark" aria-hidden="true">◈</span>ARCHIVIST</p>
+      <img class="boot-bgimg" id="boot-bgimg" src="resources/images/avatar_archivist.jpg" alt="" aria-hidden="true">
+      <p class="boot-slogan">Archivist Repository // 档案文明留档处</p>
+    </div>
+    <div class="boot-track-v" aria-hidden="true"><span id="boot-fill-v"></span></div>
+    <div class="boot-track-h" aria-hidden="true"><span id="boot-fill"></span></div>
+    <p class="boot-status" aria-live="polite"><b id="boot-pct">0%</b><span id="boot-state">UNSEALING // 启封中</span></p>
   </div>
-  <div class="boot-track-v" aria-hidden="true"><span id="boot-fill-v"></span></div>
-  <div class="boot-track-h" aria-hidden="true"><span id="boot-fill"></span></div>
-  <p class="boot-status" aria-live="polite"><b id="boot-pct">0%</b><span id="boot-state">UNSEALING // 启封中</span></p>
 </div>
 
 <audio id="archive-music" src="resources/music/Whispering Vaults.mp3" loop preload="auto" style="position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none;" aria-hidden="true"></audio>
