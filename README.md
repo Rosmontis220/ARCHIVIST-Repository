@@ -183,12 +183,12 @@ ARCHIVIST-Repository/
 
 ## 字体
 
-`resources/fonts/` 共 6 份自托管 woff2（合计约 390 KB），定稿使用 Trajan 版：
+`resources/fonts/` 共 6 份自托管 woff2（合计约 433 KB），定稿使用 Trajan 版：
 
 - **英文标题**：`Trajan Pro`（Regular / Bold）；**英文正文与数字**：`Perpetua`
 - **中文标题**：`Source Han Serif CN Heavy`；**中文正文**：华康标楷体 `DFKai-SB`（系统 `kaiu.ttf` 的子集）
 - `index.html` 与 `boot.js` 的预加载列表只列这 6 份字体；已移除 `?font=` 切换与 Cinzel / EB Garamond 备选字体
-- 两个中文字重都按当前 803 字符集从完整思源宋体重新裁切（Medium 140 KB、Heavy 143 KB）；`DFKai-SB` 用带 hinting 的子集（84 KB），**不能去 hinting**，否则复合字形会掉笔画
+- 两个中文字重都按当前 899 字符集从完整思源宋体重新裁切（Medium 158 KB、Heavy 162 KB）；`DFKai-SB` 用带 hinting 的子集（92 KB），**不能去 hinting**，否则复合字形会掉笔画
 - `viewer.html` 的加载提示与 `archive-return.js` 返回按钮仍用古典衬线
 - 旧 SF 站的 `Novecento Wide`、`Bender`、`Source Han Sans CN Medium` 不再引用
 - emoji（🌙☀🔇等）和少量符号不在字体里，按预期走系统字体回退
