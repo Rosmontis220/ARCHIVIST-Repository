@@ -544,27 +544,6 @@
       overflow: hidden;
     }
 
-    .curtain {
-      position: fixed;
-      inset: 0;
-      z-index: 700;
-      background: var(--ef-yellow);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .curtain.active {
-      visibility: visible;
-      animation: curtain-wipe 1.1s cubic-bezier(0.77, 0, 0.18, 1) forwards;
-    }
-
-    @keyframes curtain-wipe {
-      0% { transform: translateX(-100%); }
-      38% { transform: translateX(0); }
-      58% { transform: translateX(0); }
-      100% { transform: translateX(100%); }
-    }
-
     .boot-bgimg {
       position: absolute;
       top: 50%;
@@ -1532,7 +1511,7 @@
 
     @media print {
       html, body { height: auto; overflow: visible; }
-      .nav-system, .module-hud, .ak-spine, .boot, .curtain { display: none !important; }
+      .nav-system, .module-hud, .ak-spine, .boot { display: none !important; }
       .page {
         margin-left: 0;
         height: auto;
@@ -2425,6 +2404,11 @@
         ),
         var(--bg-page);
       transition: opacity 0.9s ease;
+      /* 转场时加载页自身就是那张被翻起的纸：绕左脊旋转 */
+      transform-origin: left center;
+      transform: perspective(2000px) rotateY(0deg);
+      backface-visibility: hidden;
+      will-change: transform;
     }
 
     .boot::after {
@@ -2513,53 +2497,13 @@
       50% { opacity: 1; }
     }
 
-    /* 6. 幕布：黄色横向横扫 → 翻过一页盖着馆藏章的信纸（翻书转场）
-       掀起的这一页与 .page 同款横线纸，中央压一枚淡色圆形留档章；
-       绕左侧书脊掀起，向右露出首页，像翻开账册的扉页。 */
-    .curtain {
-      background:
-        linear-gradient(90deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0) 14%, rgba(255, 255, 255, 0.05) 62%, rgba(0, 0, 0, 0.10) 100%),
-        repeating-linear-gradient(
-          to bottom,
-          var(--ak-rule) 0,
-          var(--ak-rule) 1px,
-          transparent 1px,
-          transparent var(--ak-rule-gap)
-        ),
-        var(--bg-page);
-      transform-origin: left center;
-      transform: perspective(2000px) rotateY(0deg);
-      backface-visibility: hidden;
-      box-shadow: 18px 0 46px rgba(0, 0, 0, 0.16);
-      opacity: 1;
-    }
-
-    .curtain::before {
-      content: "档案文明\A留档处";
-      white-space: pre;
-      text-align: center;
-      position: absolute;
-      left: 50%;
-      top: 46%;
-      width: clamp(148px, 17vw, 214px);
-      aspect-ratio: 1;
-      transform: translate(-50%, -50%) rotate(-7deg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--ef-yellow);
-      border-radius: 50%;
-      box-shadow: inset 0 0 0 5px var(--bg-page), inset 0 0 0 6px var(--ef-yellow);
-      color: var(--ef-yellow);
-      font: 700 clamp(18px, 2vw, 27px)/1.35 var(--title);
-      letter-spacing: .14em;
-      text-indent: .14em;
-      opacity: .32;
-    }
-
-    .curtain.active {
-      visibility: visible;
+    /* 6. 翻页：翻的是启动页本身，不再新叠一张幕布
+       加载页整张（横线纸、圣像、进度、留档标记）绕左侧书脊 3D 掀起，
+       露出下面已经就位的首页；书脊内侧压折痕阴影，外侧落投影。 */
+    .boot.is-turning {
       animation: page-turn 1.52s both;
+      box-shadow: inset 34px 0 56px -28px rgba(0, 0, 0, 0.34), 18px 0 46px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
     }
 
     @keyframes page-turn {
@@ -2661,8 +2605,6 @@
   <div class="boot-track-h" aria-hidden="true"><span id="boot-fill"></span></div>
   <p class="boot-status" aria-live="polite"><b id="boot-pct">0%</b><span id="boot-state">UNSEALING // 启封中</span></p>
 </div>
-
-<div class="curtain" id="curtain" aria-hidden="true"></div>
 
 <audio id="archive-music" src="resources/music/Whispering Vaults.mp3" loop preload="auto" style="position: fixed; width: 1px; height: 1px; opacity: 0; pointer-events: none;" aria-hidden="true"></audio>
 
@@ -3031,7 +2973,7 @@
 <script src="resources/scripts/scroll-engine.js?v=7"></script>
 
 <script src="resources/scripts/text-type.js?v=2"></script>
-<script src="resources/scripts/boot.js?v=7"></script>
+<script src="resources/scripts/boot.js?v=8"></script>
 
 <script src="resources/scripts/theme.js?v=3"></script>
 <script src="resources/scripts/modules.js?v=4"></script>

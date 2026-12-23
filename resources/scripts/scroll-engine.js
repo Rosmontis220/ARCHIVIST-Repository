@@ -57,9 +57,8 @@
   const lenis = (() => {
     if (motionQuery.matches || typeof window.Lenis !== 'function') return null;
     const instance = new window.Lenis({
-      /* 滚动节奏放慢、缓入缓出：像浮在纸面上滑行，不再是快速咬合的现代滚动 */
-      duration: 1.32,
-      easing: (t) => 0.5 - 0.5 * Math.cos(Math.PI * t),
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
       syncTouch: false,
       touchMultiplier: 1.7,
@@ -220,7 +219,7 @@
     /* 移动端顶部有固定导航，落点让出 64px，避免标题被盖住 */
     const offset = mobileQuery.matches && index > 0 ? -64 : 0;
     if (lenis) {
-      lenis.scrollTo(target + offset, { duration: immediate ? 0 : 1.32, immediate: !!immediate });
+      lenis.scrollTo(target + offset, { duration: immediate ? 0 : 1.15, immediate: !!immediate });
     } else {
       window.scrollTo({ top: target + offset, behavior: immediate || motionQuery.matches ? 'auto' : 'smooth' });
     }

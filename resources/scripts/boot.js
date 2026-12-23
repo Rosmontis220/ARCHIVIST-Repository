@@ -5,8 +5,7 @@
     const pctEl = document.getElementById('boot-pct');
     const stateEl = document.getElementById('boot-state');
     const bgimg = document.getElementById('boot-bgimg');
-    const curtain = document.getElementById('curtain');
-    if (!boot || !fill || !fillV || !pctEl || !stateEl || !bgimg || !curtain) return;
+    if (!boot || !fill || !fillV || !pctEl || !stateEl || !bgimg) return;
     let entered = false;
     let fromHistory = false;
     let returning = false;
@@ -67,21 +66,21 @@
       armEntry();
     }
 
-    /* 点击后：翻书页盖住 → 摘遮罩 → 发 archive:ready（首页在纸页下入场）
-       → 纸页绕左脊掀开露出首页 → 移除纸页。 */
+    /* 点击后：加载页自身作为纸页绕左脊掀起（不另加幕布）→ 翻到一半时
+       发 archive:ready，让首页在纸页下面雾化入场 → 翻完移除加载页。 */
     function exitToArchive() {
       if (exiting) return;
       exiting = true;
       boot.removeEventListener('pointerdown', activate);
       window.removeEventListener('keydown', onKeyDown);
-      curtain.classList.add('active');
-      window.setTimeout(() => removeNode(boot), 260);
+      boot.classList.add('is-turning');
+      const reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
       window.setTimeout(() => {
         if (done) return;
         done = true;
         window.dispatchEvent(new Event('archive:ready'));
-      }, 320);
-      window.setTimeout(() => removeNode(curtain), 1750);
+      }, reduced ? 60 : 320);
+      window.setTimeout(() => removeNode(boot), reduced ? 140 : 1620);
     }
 
     function activate(event) {
