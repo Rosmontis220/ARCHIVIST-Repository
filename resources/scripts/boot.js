@@ -76,6 +76,9 @@
       window.removeEventListener('keydown', onKeyDown);
       boot.classList.add('is-turning');
       const reduced = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+      if (!reduced && window.__bootPageCurl) {
+        try { window.__bootPageCurl(boot); } catch (e) { /* 失败时继续用旧 page-turn 回退 */ }
+      }
       window.setTimeout(() => {
         if (done) return;
         done = true;

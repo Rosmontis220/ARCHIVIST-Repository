@@ -2565,7 +2565,7 @@
        折线内侧压折痕阴影，外侧落投影。
        书脊板本身不等翻完：翻页一开始就沿书脊方向滑出（桌面左移、移动端上移），
        露出下面同宽同位的目录栏——翻页进行时，左侧这条已经是目录了。 */
-    .boot.is-turning .boot-page {
+    .boot.is-turning > .boot-page {
       animation: page-turn 1.52s both;
       box-shadow: inset 34px 0 56px -28px rgba(0, 0, 0, 0.34), 18px 0 46px rgba(0, 0, 0, 0.16);
       pointer-events: none;
@@ -2650,7 +2650,7 @@
         transform-origin: center top;
         transform: perspective(2000px) rotateX(0deg);
       }
-      .boot.is-turning .boot-page {
+      .boot.is-turning > .boot-page {
         animation-name: page-turn-up;
         box-shadow: inset 0 34px 56px -28px rgba(0, 0, 0, 0.30), 0 16px 40px rgba(0, 0, 0, 0.16);
       }
@@ -2856,6 +2856,60 @@
 
     .card-grid[data-carousel] > .entry-card {
       transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.5s ease;
+    }
+
+    /* 实验：弧形翻页层。page-curl.js 把加载页裁成 12 条，
+       逐条按圆弧递进旋转；这里只负责层级、背面与纸背底纹。 */
+    .boot-curl {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .boot-curl-strip {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .boot-curl-copy {
+      position: absolute;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    /* 邻条有 6px 重叠，半透明纸晕若叠两次会看到竖条 —— 翻页副本只保留
+       不透明的横线纸底；暖雾晕仅在静止加载页可见。 */
+    .boot-curl-copy .boot-page {
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          var(--ak-rule) 0,
+          var(--ak-rule) 1px,
+          transparent 1px,
+          transparent var(--ak-rule-gap)
+        ),
+        var(--bg-page);
+    }
+
+    .boot-curl-back {
+      position: absolute;
+      transform: translateZ(-0.22px);
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          var(--ak-rule) 0,
+          var(--ak-rule) 1px,
+          transparent 1px,
+          transparent var(--ak-rule-gap)
+        ),
+        var(--bg-page);
     }
   </style>
 </head>
@@ -3254,7 +3308,8 @@
 <script src="resources/scripts/text-type.js?v=2"></script>
 <script src="resources/scripts/hero-blur-text.js?v=1"></script>
 <script src="resources/scripts/ink-bleed-text.js?v=1"></script>
-<script src="resources/scripts/boot.js?v=9"></script>
+<script src="resources/scripts/page-curl.js?v=1"></script>
+<script src="resources/scripts/boot.js?v=10"></script>
 <script src="resources/scripts/paper-lift.js?v=1"></script>
 <script src="resources/scripts/count-up.js?v=1"></script>
 
