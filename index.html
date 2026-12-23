@@ -2715,69 +2715,131 @@
       to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    /* 10. React Bits ShinyText（原生移植）：状态行上缓缓扫过的一道墨光
-       （亮色暗红 / 暗色蓝灰），8s 一轮，其余时间维持原字色 */
-    .status-line .shiny-text {
+    /* 10. InkBleed「墨迹洇开」（替代 ShinyText 的金属光泽）：状态行拆成单字，
+       墨色沿纸纤维从左到右洇开一点（字色向主题墨色偏、边缘带一圈极淡墨晕），
+       随后干掉回到 --muted；10s 一轮，每字错峰 42ms，其余时间安静如常 */
+    .status-line .ink-text {
       display: inline-block;
-      background-image: linear-gradient(100deg, var(--muted) 0%, var(--muted) 40%, var(--ef-yellow) 50%, var(--muted) 60%, var(--muted) 100%);
-      background-size: 200% 100%;
-      background-repeat: no-repeat;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
-      animation: shiny-sweep 8s ease-in-out infinite;
+      white-space: nowrap;
     }
 
-    @keyframes shiny-sweep {
-      0%, 12% { background-position: 0% 0; }
-      58%, 100% { background-position: 100% 0; }
+    .status-line .ink-char {
+      display: inline-block;
+      color: var(--muted);
+    }
+
+    .status-line .ink-text.is-inked .ink-char {
+      animation: ink-bloom 10s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * 42ms);
+    }
+
+    @keyframes ink-bloom {
+      0%, 16%, 100% {
+        color: var(--muted);
+        text-shadow: 0 0 0 transparent;
+      }
+      5%, 8% {
+        color: color-mix(in srgb, var(--ef-yellow) 58%, var(--muted));
+        text-shadow:
+          0 0 0.7px color-mix(in srgb, var(--ef-yellow) 46%, transparent),
+          0 0 5px color-mix(in srgb, var(--ef-yellow) 20%, transparent);
+      }
+      12% {
+        color: color-mix(in srgb, var(--ef-yellow) 22%, var(--muted));
+        text-shadow: 0 0 2px color-mix(in srgb, var(--ef-yellow) 10%, transparent);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .status-line .shiny-text {
+      .status-line .ink-text.is-inked .ink-char {
         animation: none;
-        background-image: none;
-        -webkit-text-fill-color: currentColor;
-        color: var(--muted);
+        color: inherit;
+        text-shadow: none;
       }
     }
 
     @media print {
-      .status-line .shiny-text {
-        background-image: none;
-        -webkit-text-fill-color: currentColor;
+      .status-line .ink-text.is-inked .ink-char {
+        animation: none;
         color: var(--muted);
+        text-shadow: none;
       }
     }
 
-    /* 11. React Bits SpotlightCard（原生移植）：悬停卡片时一圈提灯似的柔光跟着指针，
-       --gx / --gy 由 card-spotlight.js 写入；触屏不生成节点，打印隐藏 */
+    /* 11. TiltedCard「纸页微掀」（原生移植，替代 SpotlightCard 的跟随光斑）：
+       参考 React Bits TiltedCard 的指针倾斜 + 位移投影，去掉 glare 高光。
+       精确指针悬停时卡片像一页被指尖轻按的纸（±1.8° 微倾、抬起 3px），
+       底下透出一张略亮的纸签衬底并落柔和纸影；--pl-* 由 paper-lift.js 写入。
+       触屏 / reduced-motion 不启用，打印隐藏衬底 */
+    html {
+      --lift-paper: rgba(255, 255, 255, 0.07);
+      --lift-edge: rgba(255, 255, 255, 0.09);
+      --lift-shadow: rgba(0, 0, 0, 0.45);
+    }
+
+    html.light {
+      --lift-paper: rgba(255, 253, 247, 0.9);
+      --lift-edge: rgba(44, 36, 30, 0.1);
+      --lift-shadow: rgba(64, 42, 24, 0.18);
+    }
+
     .entry-card { isolation: isolate; }
 
-    .entry-card > .card-glow {
+    .entry-card.is-lifted {
+      transform:
+        perspective(900px)
+        translate3d(0, calc(-2px - var(--pl-lift, 0) * 1px), 0)
+        rotateX(var(--pl-rx, 0deg))
+        rotateY(var(--pl-ry, 0deg));
+      transition: color 0.22s ease, transform 0.05s linear;
+      will-change: transform;
+    }
+
+    .entry-card::after {
+      content: "";
+      display: block;
       position: absolute;
-      inset: -12px -14px;
+      inset: -8px -12px -6px -12px;
+      width: auto;
+      height: auto;
       z-index: -1;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.5s ease;
-      background: radial-gradient(
-        circle 240px at var(--gx, 50%) var(--gy, 50%),
-        color-mix(in srgb, var(--ef-yellow) 14%, transparent) 0%,
-        color-mix(in srgb, var(--ef-yellow) 5%, transparent) 46%,
-        transparent 72%
-      );
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 31px,
+          var(--ak-rule) 31px,
+          var(--ak-rule) 32px
+        ),
+        var(--lift-paper);
+      border: 0;
+      border-top: 1px solid var(--lift-edge);
+      border-radius: 1px;
+      box-shadow: 0 10px 22px -10px var(--lift-shadow);
+      transform:
+        translate3d(calc(var(--pl-sx, 0) * 1px), calc(var(--pl-sy, 0) * 1px), 0)
+        rotate(calc(var(--pl-ry, 0deg) * 0.18));
+      transition: opacity 0.38s ease, transform 0.38s ease;
     }
 
-    .entry-card.is-lit > .card-glow { opacity: 1; }
+    .entry-card.is-lifted::after {
+      opacity: 1;
+      transition: opacity 0.38s ease, transform 0.05s linear;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .entry-card > .card-glow { transition: none; }
+      .entry-card.is-lifted {
+        transform: translateY(-2px);
+        transition: color 0.22s ease;
+        will-change: auto;
+      }
+      .entry-card::after { transition: opacity 0.2s ease; }
     }
 
     @media print {
-      .entry-card > .card-glow { display: none; }
+      .entry-card::after { display: none; }
     }
 
     /* 12. 移动端：目录抽屉与轮播卡片同样放缓，去掉现代 UI 的脆快感 */
@@ -2877,7 +2939,7 @@
     </p>
     <div class="status-line">
       <span class="status-dot" aria-hidden="true"></span>
-      <span class="shiny-text">ARCHIVE_CHANNEL: STANDBY</span>
+      <span class="ink-text" data-ink-text>ARCHIVE_CHANNEL: STANDBY</span>
     </div>
     </header>
   </section>
@@ -3184,8 +3246,9 @@
 
 <script src="resources/scripts/text-type.js?v=2"></script>
 <script src="resources/scripts/hero-blur-text.js?v=1"></script>
+<script src="resources/scripts/ink-bleed-text.js?v=1"></script>
 <script src="resources/scripts/boot.js?v=8"></script>
-<script src="resources/scripts/card-spotlight.js?v=1"></script>
+<script src="resources/scripts/paper-lift.js?v=1"></script>
 <script src="resources/scripts/count-up.js?v=1"></script>
 
 <script src="resources/scripts/theme.js?v=3"></script>

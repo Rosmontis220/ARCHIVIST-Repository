@@ -57,7 +57,7 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 
 ## 空洞骑士 × 档案文明 · 动效
 
-站骨架照搬 SF 站时带入的终端 / 工业动画（终端打字机、黄色横向幕布、REC 脉冲灯、机械落位入场等），已改成**空洞骑士的雾化、缓息、柔光**与**档案文明的翻页、留档章、信纸横线、落印**叠在一起生效；另外从 React Bits 挑了 4 个效果做成**零依赖原生移植**（BlurText / ShinyText / SpotlightCard / CountUp，见下）。改首页 `index.html` 与 `resources/scripts/` 下相关脚本；滚动沿用原版 Lenis（1.15s `easeOutExpo`）；`viewer.html`、`archive/` 归档页保持原样。
+站骨架照搬 SF 站时带入的终端 / 工业动画（终端打字机、黄色横向幕布、REC 脉冲灯、机械落位入场等），已改成**空洞骑士的雾化、缓息、柔光**与**档案文明的翻页、留档章、信纸横线、落印**叠在一起生效；另外从 React Bits 挑了 3 个效果做成**零依赖原生移植**（BlurText / TiltedCard「纸页微掀」 / CountUp），状态行改用自写的 **InkBleed 墨迹洇开**替换原先偏金属光的 ShinyText（见下）。改首页 `index.html` 与 `resources/scripts/` 下相关脚本；滚动沿用原版 Lenis（1.15s `easeOutExpo`）；`viewer.html`、`archive/` 归档页保持原样。
 
 | 位置 | 原来（SF / 终末地工业风） | 现在（空洞骑士 × 档案文明） |
 | --- | --- | --- |
@@ -68,6 +68,8 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 | 加载页氛围 | 无 | 圆形 `◈` 标记呼吸柔光；浮尘层缓慢上浮（`--mote`，暗色蓝灰 / 亮色暗红） |
 | 入场幕布 | 全屏黄色横向 `translateX` 横扫（`curtain-wipe` 1.1s） | 沿书脊翻页（1.52s，不新增幕布/纸页）：书脊固定不动，只翻纸页——桌面绕书脊右缘向左掀（`page-turn`，`rotateY`），移动端绕顶部书脊下缘向上掀（`page-turn-up`，`rotateX`）；整张横线纸带着圣像与进度翻走，折线内侧压折痕阴影、外侧落投影，露出下面的首页；书脊位置正是之后的目录栏，接缝无跳动 |
 | 状态点 | 2s 硬脉冲 + 霓虹外发光 | 5.6s 幽光呼吸（`soul-breathe`，缩放 + 柔光） |
+| 状态文案 | 跟随指针的金属扫光（原 ShinyText，已弃用） | InkBleed 墨迹洇开：逐字错峰从 `--muted` 向主题墨色洇开一点、带极淡墨晕，约 1.6s 干回原色，10s 一轮；不扫光、不变字宽 |
+| 卡片悬停 | 跟随指针的径向光斑（原 SpotlightCard，已弃用） | TiltedCard 纸页微掀：精确指针下随指针 ±1.8° 微倾、抬起 3px，底下透出一张带横线的略亮纸签并落柔和纸影，离开平滑落回 |
 | 首屏入场 | 34px / 26px 上滑 + 淡入，1.05s 快落位 | 首屏子元素仍是 `blur(10px)` + 20px 上浮 + 淡入的定时入场；h1 改走 BlurText 逐字雾散显影（见下） |
 | 模块入场（标题以外） | 定时 transition：模块一入视口就触发 1.35–1.7s 模糊上浮 | **改为随滚动逐段显影**：`scroll-engine.js` 为每个块写 `--r`（顶边刚碰视口底部 → 0，升到视口 80% 高度 → 1），完全显形点离底部 20%；不再出现正文到屏幕中间还发虚、半透明的情况；到 1 后打 `.is-revealed` 撤掉滤镜层 |
 | 分区标题 | 固定在原位模糊→清晰，到半屏高度才完全清晰 | 仍在原位只做模糊→清晰，但显形终点一并提前到视口 80% 高度（与其余内容同一条线，最大模糊 8px） |
@@ -80,15 +82,15 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 
 入场时间线（`boot.js`）：点击 → 加载页加 `.is-turning`，纸页沿书脊折线开始翻（书脊本身不动）→ 320ms 发 `archive:ready`（首页在翻起的纸页下开始雾化入场）→ 1620ms 移除加载页（`prefers-reduced-motion` 下直接跳过翻转：60ms 就绪、140ms 移除）。静态 `prefers-reduced-motion` 仍由全局 1ms 规则降级，浮尘 / 光晕停止动画。
 
-### React Bits 原生移植（无 React / 无构建 / 无外部库）
+### React Bits 原生移植与纸墨效果（无 React / 无构建 / 无外部库）
 
-均为手写原生实现（只借 React Bits 的效果思路与参数），带 `prefers-reduced-motion` 降级，打印态关闭装饰层：
+前两项来自 React Bits 的思路与参数，`InkBleed` 为贴合档案纸自写的替代；均为手写原生实现，带 `prefers-reduced-motion` 降级，打印态关闭装饰层或退回静态文字：
 
 | 效果 | 落点 | 说明 |
 | --- | --- | --- |
 | **BlurText**（`hero-blur-text.js`） | 首屏 h1 `ARCHIVIST / REPOSITORY` | 运行时把 `.h1-main` / `.h1-sub` 拆成字符 span，`archive:ready` 时逐字从 `blur(13px)` + 上浮 + 透明显影落位（1.45s，错峰 34ms，两行间留 5 拍）；h1 不再走整块淡入/模糊；读屏文本挂在 h1 `aria-label`，逐字 span `aria-hidden`；脚本缺席时标题静态照常显示 |
-| **ShinyText** | 首屏状态行 `ARCHIVE_CHANNEL: STANDBY` | 纯 CSS：`background-clip: text` 的暗红 / 蓝灰墨光在 8s 周期里从左扫到右（`shiny-sweep`），其余时间保持 `--muted` 字色；reduced-motion / 打印下退回普通文字 |
-| **SpotlightCard**（`card-spotlight.js`） | 所有 `.entry-card`（含 DEV-03 卡与下载卡） | 仅精确指针设备：鼠标进入卡片时插入 `.card-glow` 并在 rAF 里写 `--gx / --gy`，径向柔光跟随指针（亮色淡红 / 暗色蓝灰，`color-mix`），离开卡片或窗口淡出；触屏不生成节点，`pointer-events: none` 不拦截点击 |
+| **InkBleed「墨迹洇开」**（`ink-bleed-text.js`） | 首屏状态行 `ARCHIVE_CHANNEL: STANDBY` | 替代 ShinyText：运行时拆成单字 span，`archive:ready` 后才起第一轮；每字 10s 周期、错峰 42ms，短暂从 `--muted` 向 `--ef-yellow` 58% 混色偏一点并浮出 `0.7px / 5px` 极淡墨晕，随后干回原色；不加 `background-clip` 扫光、不改变字宽；触屏照常播放，reduced-motion / 打印下为普通静态文字 |
+| **TiltedCard「纸页微掀」**（`paper-lift.js`） | 所有 `.entry-card`（含 DEV-03 卡与下载卡） | 替代 SpotlightCard：仅精确指针设备（触屏不参与）；rAF 平滑写入 `--pl-rx / --pl-ry / --pl-lift / --pl-sx / --pl-sy`，卡片随指针 ±1.8° 微倾，在悬停基础 -2px 上再抬起 1px（合计约 3px），`::after` 透出一张略亮、带 32px 横线的纸签衬底（亮色暖白 / 暗色微亮），纸影随指针反向偏移；**去掉 glare 高光**；离开后平滑落回、衬底淡出；脚本缺席或无悬停时仍是原点划墨线账册样式 |
 | **CountUp**（`count-up.js`） | 各分区右上角计数 `3 RECORDS` / `8 LINKS` 等 | 计数元素越过视口 80% 线（`IntersectionObserver` 底边 `-20%`）时由 0 缓出数到目标值（1.05s，`easeOut`），只播一次；等宽数位防抖，`aria-label` 固定原始文本 |
 
 > 主题持久化说明：`theme-init.js` 现在会给 `<html>` 打上实际主题类（`light` 或 `dark`）。此前 `localStorage['theme-v2'] === 'dark'` 时不加任何类，`theme.js` 的 `current()` 找不到类会回落到 `light`，导致刷新后暗色偏好丢失；已修复，`theme.js` 的无类回退也改为 `dark`（与 CSS 基础变量一致）。SF 站因默认主题就是暗色且 `current()` 回退 `dark`，无此问题。
@@ -141,7 +143,8 @@ ARCHIVIST-Repository/
 | `lenis.min.js`（vendor） | 平滑滚动 | 原样沿用 |
 | `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、标题固定原位模糊→清晰、底部居中 Word 式页码（0 起算） | **已改**：标题与其余内容都按滚动进度显影，完全显形线统一为视口 80% 高度（`--t` / `--r`，80% 处离底部 20%）；Lenis 仍为原版 1.15s `easeOutExpo` |
 | `hero-blur-text.js` | React Bits **BlurText** 原生移植：首屏标题逐字雾散显影 | **新增** |
-| `card-spotlight.js` | React Bits **SpotlightCard** 原生移植：卡片悬停柔光跟随指针 | **新增** |
+| `ink-bleed-text.js` | 自写 **InkBleed 墨迹洇开**：状态行逐字洇墨（替代 ShinyText） | **新增** |
+| `paper-lift.js` | React Bits **TiltedCard** 原生移植·纸页微掀：卡片随指针微倾 + 纸签衬底（替代 SpotlightCard） | **新增** |
 | `count-up.js` | React Bits **CountUp** 原生移植：分区计数从 0 数到目标值 | **新增** |
 | `boot.js` | 加载页进度条、墨迹显影进度文字、点击入场、加载页自身翻页转场 | **已改**：预加载列表只剩字体；档案语气文案 + dissolve 时间线 + 加载页绕左脊掀页时间线 |
 | `theme-init.js` | 首屏前确定主题，防闪烁 | **已改**：默认**亮色**（无存储时）；`light` / `dark` 类都会打上，修复暗色刷新丢失 |
