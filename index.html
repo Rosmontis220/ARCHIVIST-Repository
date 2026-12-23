@@ -862,7 +862,8 @@
     }
 
     /* 标题正文：固定在原位，只从模糊变清晰；不做水平位移。
-       --t 由 scroll-engine 写入（标题进入视口底部 → 0，升到半屏 → 1）。
+       --t 由 scroll-engine 写入（标题进入视口底部 → 0，升到视口 80% 高度 → 1，
+       离底部 20% 时就完全清晰，和其余内容的显影终点一致）。
        最大模糊 8px，并去掉透明度动画。 */
     .series-title {
       display: inline-block;
@@ -2330,30 +2331,34 @@
       50% { opacity: 1; transform: scale(1.08); box-shadow: 0 0 14px var(--ef-dim), 0 0 5px var(--ef-yellow); }
     }
 
-    /* 2. 入场：快速落位滑入 → 雾中缓缓浮起（模糊渐消、长时缓动） */
-    .module .series-head,
-    .module .card-grid,
-    .module .download-tools,
-    .module .download-pager,
-    .module .archive-footer {
-      translate: 0 22px;
-      filter: blur(7px);
-      transition: opacity 1.35s ease, translate 1.6s cubic-bezier(0.22, 0.61, 0.36, 1), filter 1.35s ease;
+    /* 2. 入场：标题以外的内容改为随滚动逐段雾化显影 —— scroll-engine 为每个块写 --r
+       （0 = 顶边刚碰到视口底部，1 = 顶边到达视口 80% 高度，即离底部 20% 处已完全显形）。
+       不再用定时 transition：无论滚多快，读完的位置都落在视口下半区，
+       不会出现正文已经到屏幕中间还在发虚/半透明的情况。 */
+    #page .module .series-head,
+    #page .module .card-grid,
+    #page .module .download-tools,
+    #page .module .download-pager,
+    #page .module .archive-footer {
+      opacity: var(--r, 1);
+      translate: 0 calc((1 - var(--r, 1)) * 22px);
+      filter: blur(calc((1 - var(--r, 1)) * 7px));
+      transition: none;
     }
 
-    .module.is-inview .series-head,
-    .module.is-inview .card-grid,
-    .module.is-inview .download-tools,
-    .module.is-inview .download-pager,
-    .module.is-inview .archive-footer {
-      filter: blur(0);
+    /* 完全显形后撤掉滤镜与位移变量，滚过之后不再保留模糊合成层 */
+    #page .module .series-head.is-revealed,
+    #page .module .card-grid.is-revealed,
+    #page .module .download-tools.is-revealed,
+    #page .module .download-pager.is-revealed,
+    #page .module .archive-footer.is-revealed {
+      opacity: 1;
+      translate: none;
+      filter: none;
     }
 
-    .module.is-inview .card-grid,
-    .module.is-inview .download-tools { transition-delay: 0.18s; }
-    .module.is-inview .download-pager { transition-delay: 0.3s; }
-    .module.is-inview .archive-footer { transition-delay: 0.4s; }
-
+    /* 首屏子元素仍是定时入场（翻页后从雾中浮起）；h1 改由 BlurText 逐字显影，
+       不让整块再重复一次模糊与淡入 */
     .module .hero > * {
       translate: 0 20px;
       filter: blur(10px);
@@ -2365,6 +2370,13 @@
     .module.is-inview .hero > *:nth-child(3) { transition-delay: 0.26s; }
     .module.is-inview .hero > *:nth-child(4) { transition-delay: 0.42s; }
     .module.is-inview .hero > *:nth-child(n + 5) { transition-delay: 0.58s; }
+
+    #page .module .hero > h1 {
+      opacity: 1;
+      translate: none;
+      filter: none;
+      transition: none;
+    }
 
     /* 3. 下载区翻页：左右硬滑 → 墨迹自下浮起 */
     .download-grid--next .download-card:not(.is-filtered):not(.is-page-hidden),
@@ -2686,7 +2698,89 @@
       .boot-page::after, .page::after { animation: none; }
     }
 
-    /* 9. 移动端：目录抽屉与轮播卡片同样放缓，去掉现代 UI 的脆快感 */
+    /* 9. React Bits BlurText（原生移植）：首屏标题逐字从雾中显影。
+       初始态由 .is-playing 驱动，脚本缺席时标题照常静态显示。 */
+    .hero h1 .h1-main,
+    .hero h1 .h1-sub { white-space: nowrap; }
+
+    .hero h1 .blur-text-char { display: inline-block; }
+
+    .hero h1.is-playing .blur-text-char {
+      animation: hero-char-in 1.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 34ms);
+    }
+
+    @keyframes hero-char-in {
+      from { opacity: 0; transform: translateY(0.24em) scale(1.04); filter: blur(13px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* 10. React Bits ShinyText（原生移植）：状态行上缓缓扫过的一道墨光
+       （亮色暗红 / 暗色蓝灰），8s 一轮，其余时间维持原字色 */
+    .status-line .shiny-text {
+      display: inline-block;
+      background-image: linear-gradient(100deg, var(--muted) 0%, var(--muted) 40%, var(--ef-yellow) 50%, var(--muted) 60%, var(--muted) 100%);
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: shiny-sweep 8s ease-in-out infinite;
+    }
+
+    @keyframes shiny-sweep {
+      0%, 12% { background-position: 0% 0; }
+      58%, 100% { background-position: 100% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .status-line .shiny-text {
+        animation: none;
+        background-image: none;
+        -webkit-text-fill-color: currentColor;
+        color: var(--muted);
+      }
+    }
+
+    @media print {
+      .status-line .shiny-text {
+        background-image: none;
+        -webkit-text-fill-color: currentColor;
+        color: var(--muted);
+      }
+    }
+
+    /* 11. React Bits SpotlightCard（原生移植）：悬停卡片时一圈提灯似的柔光跟着指针，
+       --gx / --gy 由 card-spotlight.js 写入；触屏不生成节点，打印隐藏 */
+    .entry-card { isolation: isolate; }
+
+    .entry-card > .card-glow {
+      position: absolute;
+      inset: -12px -14px;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      background: radial-gradient(
+        circle 240px at var(--gx, 50%) var(--gy, 50%),
+        color-mix(in srgb, var(--ef-yellow) 14%, transparent) 0%,
+        color-mix(in srgb, var(--ef-yellow) 5%, transparent) 46%,
+        transparent 72%
+      );
+    }
+
+    .entry-card.is-lit > .card-glow { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .entry-card > .card-glow { transition: none; }
+    }
+
+    @media print {
+      .entry-card > .card-glow { display: none; }
+    }
+
+    /* 12. 移动端：目录抽屉与轮播卡片同样放缓，去掉现代 UI 的脆快感 */
     .nav-panel {
       transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.55s;
     }
@@ -2783,7 +2877,7 @@
     </p>
     <div class="status-line">
       <span class="status-dot" aria-hidden="true"></span>
-      <span>ARCHIVE_CHANNEL: STANDBY</span>
+      <span class="shiny-text">ARCHIVE_CHANNEL: STANDBY</span>
     </div>
     </header>
   </section>
@@ -3086,10 +3180,13 @@
 </div>
 
 <script src="resources/scripts/vendor/lenis.min.js"></script>
-<script src="resources/scripts/scroll-engine.js?v=7"></script>
+<script src="resources/scripts/scroll-engine.js?v=8"></script>
 
 <script src="resources/scripts/text-type.js?v=2"></script>
+<script src="resources/scripts/hero-blur-text.js?v=1"></script>
 <script src="resources/scripts/boot.js?v=8"></script>
+<script src="resources/scripts/card-spotlight.js?v=1"></script>
+<script src="resources/scripts/count-up.js?v=1"></script>
 
 <script src="resources/scripts/theme.js?v=3"></script>
 <script src="resources/scripts/modules.js?v=4"></script>

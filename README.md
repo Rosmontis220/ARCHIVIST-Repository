@@ -57,7 +57,7 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 
 ## 空洞骑士 × 档案文明 · 动效
 
-站骨架照搬 SF 站时带入的终端 / 工业动画（终端打字机、黄色横向幕布、REC 脉冲灯、机械落位入场等），已改成**空洞骑士的雾化、缓息、柔光**与**档案文明的翻页、留档章、信纸横线、落印**叠在一起生效。只改首页 `index.html` 与 2 个首页脚本（`boot.js` / `text-type.js`）；滚动沿用原版 Lenis（1.15s `easeOutExpo`）；`viewer.html`、`archive/` 归档页保持原样。
+站骨架照搬 SF 站时带入的终端 / 工业动画（终端打字机、黄色横向幕布、REC 脉冲灯、机械落位入场等），已改成**空洞骑士的雾化、缓息、柔光**与**档案文明的翻页、留档章、信纸横线、落印**叠在一起生效；另外从 React Bits 挑了 4 个效果做成**零依赖原生移植**（BlurText / ShinyText / SpotlightCard / CountUp，见下）。改首页 `index.html` 与 `resources/scripts/` 下相关脚本；滚动沿用原版 Lenis（1.15s `easeOutExpo`）；`viewer.html`、`archive/` 归档页保持原样。
 
 | 位置 | 原来（SF / 终末地工业风） | 现在（空洞骑士 × 档案文明） |
 | --- | --- | --- |
@@ -68,7 +68,9 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 | 加载页氛围 | 无 | 圆形 `◈` 标记呼吸柔光；浮尘层缓慢上浮（`--mote`，暗色蓝灰 / 亮色暗红） |
 | 入场幕布 | 全屏黄色横向 `translateX` 横扫（`curtain-wipe` 1.1s） | 沿书脊翻页（1.52s，不新增幕布/纸页）：书脊固定不动，只翻纸页——桌面绕书脊右缘向左掀（`page-turn`，`rotateY`），移动端绕顶部书脊下缘向上掀（`page-turn-up`，`rotateX`）；整张横线纸带着圣像与进度翻走，折线内侧压折痕阴影、外侧落投影，露出下面的首页；书脊位置正是之后的目录栏，接缝无跳动 |
 | 状态点 | 2s 硬脉冲 + 霓虹外发光 | 5.6s 幽光呼吸（`soul-breathe`，缩放 + 柔光） |
-| 首屏 / 模块入场 | 34px / 26px 上滑 + 淡入，1.05s 快落位 | `blur(10px / 7px)` + 20–22px 上浮 + 淡入，1.35–1.7s 缓动，错峰 0.12–0.58s；分区标题仍固定在原位模糊→清晰 |
+| 首屏入场 | 34px / 26px 上滑 + 淡入，1.05s 快落位 | 首屏子元素仍是 `blur(10px)` + 20px 上浮 + 淡入的定时入场；h1 改走 BlurText 逐字雾散显影（见下） |
+| 模块入场（标题以外） | 定时 transition：模块一入视口就触发 1.35–1.7s 模糊上浮 | **改为随滚动逐段显影**：`scroll-engine.js` 为每个块写 `--r`（顶边刚碰视口底部 → 0，升到视口 80% 高度 → 1），完全显形点离底部 20%；不再出现正文到屏幕中间还发虚、半透明的情况；到 1 后打 `.is-revealed` 撤掉滤镜层 |
+| 分区标题 | 固定在原位模糊→清晰，到半屏高度才完全清晰 | 仍在原位只做模糊→清晰，但显形终点一并提前到视口 80% 高度（与其余内容同一条线，最大模糊 8px） |
 | 馆藏章 | 直接显示 | 进入时像刚落印：`scale(1.32)`、`blur(5px)`、透明 → 延迟 0.4s 后从淡雾中压到纸上恢复 `opacity .68` |
 | 首页氛围 | 无 | `.page::after` 固定浮尘层（4 组 1px 左右微尘，34s 缓慢上浮），亮 / 暗主题各自取色，打印与 `prefers-reduced-motion` 下关闭 |
 | 下载翻页 | 左右 24px 横滑淡入 0.34s | 自下 14px + `blur(8px)` 浮起 0.85s |
@@ -77,6 +79,17 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 | 移动端 | 目录抽屉 0.34s 急停、卡片 0.35s 缩放 | 目录抽屉 0.55s、轮播卡片 0.6s，同一套缓入缓出曲线 |
 
 入场时间线（`boot.js`）：点击 → 加载页加 `.is-turning`，纸页沿书脊折线开始翻（书脊本身不动）→ 320ms 发 `archive:ready`（首页在翻起的纸页下开始雾化入场）→ 1620ms 移除加载页（`prefers-reduced-motion` 下直接跳过翻转：60ms 就绪、140ms 移除）。静态 `prefers-reduced-motion` 仍由全局 1ms 规则降级，浮尘 / 光晕停止动画。
+
+### React Bits 原生移植（无 React / 无构建 / 无外部库）
+
+均为手写原生实现（只借 React Bits 的效果思路与参数），带 `prefers-reduced-motion` 降级，打印态关闭装饰层：
+
+| 效果 | 落点 | 说明 |
+| --- | --- | --- |
+| **BlurText**（`hero-blur-text.js`） | 首屏 h1 `ARCHIVIST / REPOSITORY` | 运行时把 `.h1-main` / `.h1-sub` 拆成字符 span，`archive:ready` 时逐字从 `blur(13px)` + 上浮 + 透明显影落位（1.45s，错峰 34ms，两行间留 5 拍）；h1 不再走整块淡入/模糊；读屏文本挂在 h1 `aria-label`，逐字 span `aria-hidden`；脚本缺席时标题静态照常显示 |
+| **ShinyText** | 首屏状态行 `ARCHIVE_CHANNEL: STANDBY` | 纯 CSS：`background-clip: text` 的暗红 / 蓝灰墨光在 8s 周期里从左扫到右（`shiny-sweep`），其余时间保持 `--muted` 字色；reduced-motion / 打印下退回普通文字 |
+| **SpotlightCard**（`card-spotlight.js`） | 所有 `.entry-card`（含 DEV-03 卡与下载卡） | 仅精确指针设备：鼠标进入卡片时插入 `.card-glow` 并在 rAF 里写 `--gx / --gy`，径向柔光跟随指针（亮色淡红 / 暗色蓝灰，`color-mix`），离开卡片或窗口淡出；触屏不生成节点，`pointer-events: none` 不拦截点击 |
+| **CountUp**（`count-up.js`） | 各分区右上角计数 `3 RECORDS` / `8 LINKS` 等 | 计数元素越过视口 80% 线（`IntersectionObserver` 底边 `-20%`）时由 0 缓出数到目标值（1.05s，`easeOut`），只播一次；等宽数位防抖，`aria-label` 固定原始文本 |
 
 > 主题持久化说明：`theme-init.js` 现在会给 `<html>` 打上实际主题类（`light` 或 `dark`）。此前 `localStorage['theme-v2'] === 'dark'` 时不加任何类，`theme.js` 的 `current()` 找不到类会回落到 `light`，导致刷新后暗色偏好丢失；已修复，`theme.js` 的无类回退也改为 `dark`（与 CSS 基础变量一致）。SF 站因默认主题就是暗色且 `current()` 回退 `dark`，无此问题。
 
@@ -126,7 +139,10 @@ ARCHIVIST-Repository/
 | 脚本 | 作用 | 状态 |
 | --- | --- | --- |
 | `lenis.min.js`（vendor） | 平滑滚动 | 原样沿用 |
-| `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、标题固定原位模糊→清晰、底部居中 Word 式页码（0 起算） | 未改（Lenis 保持原版 1.15s `easeOutExpo`） |
+| `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、标题固定原位模糊→清晰、底部居中 Word 式页码（0 起算） | **已改**：标题与其余内容都按滚动进度显影，完全显形线统一为视口 80% 高度（`--t` / `--r`，80% 处离底部 20%）；Lenis 仍为原版 1.15s `easeOutExpo` |
+| `hero-blur-text.js` | React Bits **BlurText** 原生移植：首屏标题逐字雾散显影 | **新增** |
+| `card-spotlight.js` | React Bits **SpotlightCard** 原生移植：卡片悬停柔光跟随指针 | **新增** |
+| `count-up.js` | React Bits **CountUp** 原生移植：分区计数从 0 数到目标值 | **新增** |
 | `boot.js` | 加载页进度条、墨迹显影进度文字、点击入场、加载页自身翻页转场 | **已改**：预加载列表只剩字体；档案语气文案 + dissolve 时间线 + 加载页绕左脊掀页时间线 |
 | `theme-init.js` | 首屏前确定主题，防闪烁 | **已改**：默认**亮色**（无存储时）；`light` / `dark` 类都会打上，修复暗色刷新丢失 |
 | `theme.js` | 双主题（暗/亮）+ 主题曲联动 | **已改**：移除 SF 黑红主题，曲目按站内两首 |

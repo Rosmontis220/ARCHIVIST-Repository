@@ -2,6 +2,7 @@
    - Lenis 负责平滑滚动（本地 vendored，不依赖外部 CDN）
    - 每个模块写入 --p（视差进度）与首屏 --hp，CSS 用它们驱动分层位移
    - 标题另写 --t：固定在原位，只从模糊变清晰
+   - 其他内容写 --r：顶边进视口底部为 0，升到视口 80% 高度处为 1（完全显形）
    - 底部居中页码按数字上下滚动的方式更新（从 0 起算，00–08）
    - 对外暴露 window.__archiveScroll，供导航 / 目录 / 页脚复用 */
 (() => {
@@ -53,6 +54,18 @@
   let locked = true;
   let lastScroll = -1;
   let measured = false;
+
+  /* 显影终点：元素顶边到达视口 80% 高度处就算完全显形（离底部 20%）。
+     标题与其余内容用同一个终点，避免读完的正文还在半屏处发虚。 */
+  const REVEAL_END = 0.8;
+  const TITLE_END = 0.8;
+  const REVEAL_SELECTOR = '.series-head, .card-grid, .download-tools, .download-pager, .archive-footer';
+  const revealTargets = mods.map((m) => Array.from(m.querySelectorAll(REVEAL_SELECTOR)).map((el) => ({
+    el,
+    done: el.classList.contains('is-revealed'),
+    armed: false,
+    prev: undefined
+  })));
 
   const lenis = (() => {
     if (motionQuery.matches || typeof window.Lenis !== 'function') return null;
@@ -119,6 +132,28 @@
 
     /* 先批量读取，再批量写入，避免样式无效化引起重复布局 */
     const rects = mods.map((m) => m.getBoundingClientRect());
+
+    /* 同一批读里取到各显影块的当前顶边（含视差位移，和用户看到的画面一致）。
+       整块还在视口下方的，只初始化一次 --r:0，之后不再逐帧读。 */
+    const revealReads = [];
+    const armQueue = [];
+    if (!motionQuery.matches) {
+      for (let i = 1; i < revealTargets.length; i += 1) {
+        const items = revealTargets[i];
+        if (!items.length) continue;
+        const below = rects[i].top > vh + 80;
+        for (let j = 0; j < items.length; j += 1) {
+          const item = items[j];
+          if (item.done) continue;
+          if (below) {
+            if (!item.armed) armQueue.push(item);
+            continue;
+          }
+          revealReads.push({ item, top: item.el.getBoundingClientRect().top });
+        }
+      }
+    }
+
     let index = 0;
     if (!locked) {
       const focusLine = vh * 0.38;
@@ -140,9 +175,10 @@
         mods[i].style.setProperty('--p', p.toFixed(4));
       }
 
-      /* 标题进度：标题固定在原位，由模糊变清晰，0 → 1（到半屏高度完全清晰） */
+      /* 标题进度：标题固定在原位，由模糊变清晰，0 → 1（到视口 80% 高度处完全清晰，
+         即离底部 20% 时已读得清，不再拖到半屏才显形） */
       const titleTop = rect.top + headOffsets[i];
-      let t = Math.max(0, Math.min(1, (vh - titleTop) / (vh * 0.5)));
+      let t = Math.max(0, Math.min(1, (vh - titleTop) / Math.max(1, vh * (1 - TITLE_END))));
       /* 完全清晰后保持清晰，向上回滚时不再重新虚化。 */
       if (t >= 1) mods[i].__tLocked = true;
       if (mods[i].__tLocked) t = 1;
@@ -152,6 +188,31 @@
       if (prevT === undefined || Math.abs(prevT - t) > 0.004 || (t === 1 && prevT !== 1)) {
         mods[i].__t = t;
         mods[i].style.setProperty('--t', t.toFixed(4));
+      }
+    }
+
+    /* 内容显影：smoothstep 缓动后写 --r；到 1 打 .is-revealed 并撤掉变量与滤镜层 */
+    for (let a = 0; a < armQueue.length; a += 1) {
+      const item = armQueue[a];
+      item.armed = true;
+      item.el.style.setProperty('--r', '0');
+    }
+    if (revealReads.length) {
+      const revealSpan = Math.max(1, vh * (1 - REVEAL_END));
+      for (let k = 0; k < revealReads.length; k += 1) {
+        const item = revealReads[k].item;
+        const raw = Math.max(0, Math.min(1, (vh - revealReads[k].top) / revealSpan));
+        if (raw >= 1) {
+          item.done = true;
+          item.el.classList.add('is-revealed');
+          item.el.style.removeProperty('--r');
+        } else {
+          const eased = raw * raw * (3 - 2 * raw);
+          if (item.prev === undefined || Math.abs(item.prev - eased) > 0.004) {
+            item.prev = eased;
+            item.el.style.setProperty('--r', eased.toFixed(4));
+          }
+        }
       }
     }
 
