@@ -2569,12 +2569,23 @@
     }
 
     /* 6. 翻页：沿书脊折线翻——桌面绕书脊右缘向左掀，移动端绕书脊下缘向上掀。
-       书脊固定不动，只翻书脊右侧/下方的纸页，露出下面已经就位的首页；
-       折线内侧压折痕阴影，外侧落投影。 */
+       书脊右侧/下方的纸页翻开，露出下面已经就位的首页；
+       折线内侧压折痕阴影，外侧落投影。
+       书脊板本身不等翻完：翻页一开始就沿书脊方向滑出（桌面左移、移动端上移），
+       露出下面同宽同位的目录栏——翻页进行时，左侧这条已经是目录了。 */
     .boot.is-turning .boot-page {
       animation: page-turn 1.52s both;
       box-shadow: inset 34px 0 56px -28px rgba(0, 0, 0, 0.34), 18px 0 46px rgba(0, 0, 0, 0.16);
       pointer-events: none;
+    }
+
+    .boot-spine {
+      transition: transform 0.62s cubic-bezier(0.4, 0, 0.2, 1) 0.08s;
+      will-change: transform;
+    }
+
+    .boot.is-turning .boot-spine {
+      transform: translateX(-101%);
     }
 
     @keyframes page-turn {
@@ -2651,6 +2662,9 @@
         animation-name: page-turn-up;
         box-shadow: inset 0 34px 56px -28px rgba(0, 0, 0, 0.30), 0 16px 40px rgba(0, 0, 0, 0.16);
       }
+      .boot.is-turning .boot-spine {
+        transform: translateY(-101%);
+      }
     }
 
     /* 7. 进入首页时，右上角馆藏章像刚落印一样从淡雾中压到纸上 */
@@ -2696,6 +2710,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .boot-page::after, .page::after { animation: none; }
+      .boot-spine { transition: none; }
     }
 
     /* 9. React Bits BlurText（原生移植）：首屏标题逐字从雾中显影。
@@ -3247,7 +3262,7 @@
 <script src="resources/scripts/text-type.js?v=2"></script>
 <script src="resources/scripts/hero-blur-text.js?v=1"></script>
 <script src="resources/scripts/ink-bleed-text.js?v=1"></script>
-<script src="resources/scripts/boot.js?v=8"></script>
+<script src="resources/scripts/boot.js?v=9"></script>
 <script src="resources/scripts/paper-lift.js?v=1"></script>
 <script src="resources/scripts/count-up.js?v=1"></script>
 

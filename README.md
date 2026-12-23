@@ -66,7 +66,7 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 | 加载页文案 | TextType 终端打字机：敲错字、退格重打、方块光标闪烁 | TextType 新增 `dissolve`：无错字、无光标、逐字模糊显影；换阶段整段化雾散去再显影（`text-type.js`） |
 | 加载页文案内容 | `CONNECTING / DECRYPTING / RECONSTRUCTING`、`CLICK ANYWHERE` | `UNSEALING // 启封中`、`COLLATING // 校勘中`、`SHELVING // 归架中`、`CLICK TO TURN THE PAGE // 轻触翻页` |
 | 加载页氛围 | 无 | 圆形 `◈` 标记呼吸柔光；浮尘层缓慢上浮（`--mote`，暗色蓝灰 / 亮色暗红） |
-| 入场幕布 | 全屏黄色横向 `translateX` 横扫（`curtain-wipe` 1.1s） | 沿书脊翻页（1.52s，不新增幕布/纸页）：书脊固定不动，只翻纸页——桌面绕书脊右缘向左掀（`page-turn`，`rotateY`），移动端绕顶部书脊下缘向上掀（`page-turn-up`，`rotateX`）；整张横线纸带着圣像与进度翻走，折线内侧压折痕阴影、外侧落投影，露出下面的首页；书脊位置正是之后的目录栏，接缝无跳动 |
+| 入场幕布 | 全屏黄色横向 `translateX` 横扫（`curtain-wipe` 1.1s） | 沿书脊翻页（1.52s，不新增幕布/纸页）：纸页与书脊板同时动——桌面绕书脊右缘向左掀（`page-turn`，`rotateY`），移动端绕顶部书脊下缘向上掀（`page-turn-up`，`rotateX`）；整张横线纸带着圣像与进度翻走，折线内侧压折痕阴影、外侧落投影，露出下面的首页。同时书脊板沿书脊方向滑出（桌面左移 / 移动端上移，`0.62s`，延迟 `0.08s`），直接露出下面同宽同位的目录栏——翻页进行时左侧/顶部已经是目录，不用等翻完移除加载页 |
 | 状态点 | 2s 硬脉冲 + 霓虹外发光 | 5.6s 幽光呼吸（`soul-breathe`，缩放 + 柔光） |
 | 状态文案 | 跟随指针的金属扫光（原 ShinyText，已弃用） | InkBleed 墨迹洇开：逐字错峰从 `--muted` 向主题墨色洇开一点、带极淡墨晕，约 1.6s 干回原色，10s 一轮；不扫光、不变字宽 |
 | 卡片悬停 | 跟随指针的径向光斑（原 SpotlightCard，已弃用） | TiltedCard 纸页微掀：精确指针下随指针 ±1.8° 微倾、抬起 3px，底下透出一张带横线的略亮纸签并落柔和纸影，离开平滑落回 |
@@ -80,7 +80,7 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 | 滚动惯性 | Lenis 1.15s `easeOutExpo` | 保持原实现（1.15s `easeOutExpo`，不放慢） |
 | 移动端 | 目录抽屉 0.34s 急停、卡片 0.35s 缩放 | 目录抽屉 0.55s、轮播卡片 0.6s，同一套缓入缓出曲线 |
 
-入场时间线（`boot.js`）：点击 → 加载页加 `.is-turning`，纸页沿书脊折线开始翻（书脊本身不动）→ 320ms 发 `archive:ready`（首页在翻起的纸页下开始雾化入场）→ 1620ms 移除加载页（`prefers-reduced-motion` 下直接跳过翻转：60ms 就绪、140ms 移除）。静态 `prefers-reduced-motion` 仍由全局 1ms 规则降级，浮尘 / 光晕停止动画。
+入场时间线（`boot.js`）：点击 → 加载页加 `.is-turning`，纸页沿书脊折线开始翻，书脊板同时向左/上滑出换成目录栏（约 0.7s 滑完）→ 320ms 发 `archive:ready`（首页在翻起的纸页下开始雾化入场）→ 1620ms 移除加载页（`prefers-reduced-motion` 下书脊不滑、直接切到目录：60ms 就绪、140ms 移除）。静态 `prefers-reduced-motion` 仍由全局 1ms 规则降级，浮尘 / 光晕停止动画。
 
 ### React Bits 原生移植与纸墨效果（无 React / 无构建 / 无外部库）
 
