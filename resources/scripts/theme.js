@@ -12,7 +12,8 @@
     const icon = document.getElementById('theme-icon');
     const music = document.getElementById('archive-music');
 
-    const current = () => THEMES.find((t) => root.classList.contains(t)) || 'light';
+    // 无类时回退到 CSS 的默认主题（html 基础变量是暗色）
+    const current = () => THEMES.find((t) => root.classList.contains(t)) || 'dark';
 
     const applyTrack = (theme) => {
       const file = TRACKS[theme] || TRACKS.light;

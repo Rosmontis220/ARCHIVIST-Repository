@@ -78,7 +78,7 @@ DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版
 
 入场时间线（`boot.js`）：点击 → 纸页开始掀起 → 260ms 移除加载页 → 320ms 发 `archive:ready`（首页在纸页下开始雾化入场）→ 1750ms 移除纸页。静态 `prefers-reduced-motion` 仍由全局 1ms 规则降级，浮尘 / 光晕停止动画。
 
-> 已知既有问题（本次未改）：`theme-init.js` 在 `localStorage['theme-v2'] === 'dark'` 时不给 `<html>` 加任何类，随后 `theme.js` 的 `current()` 找不到 `dark` / `light` 类会回落到 `light`，导致刷新后暗色偏好丢失（切到暗色后刷新会变回亮色）。
+> 主题持久化说明：`theme-init.js` 现在会给 `<html>` 打上实际主题类（`light` 或 `dark`）。此前 `localStorage['theme-v2'] === 'dark'` 时不加任何类，`theme.js` 的 `current()` 找不到类会回落到 `light`，导致刷新后暗色偏好丢失；已修复，`theme.js` 的无类回退也改为 `dark`（与 CSS 基础变量一致）。SF 站因默认主题就是暗色且 `current()` 回退 `dark`，无此问题。
 
 ## 卡片字号与断点
 
@@ -128,7 +128,7 @@ ARCHIVIST-Repository/
 | `lenis.min.js`（vendor） | 平滑滚动 | 原样沿用 |
 | `scroll-engine.js` | 视差滚动、`--p/--hp` 进度、标题固定原位模糊→清晰、底部居中 Word 式页码（0 起算） | **已改**：Lenis 缓动 1.32s easeInOutSine |
 | `boot.js` | 加载页进度条、墨迹显影进度文字、点击入场、翻书转场 | **已改**：预加载列表只剩字体；档案语气文案 + dissolve 时间线 + 翻书时间线 |
-| `theme-init.js` | 首屏前确定主题，防闪烁 | **已改**：默认改为**亮色**（无存储时）；暗色刷新问题见上 |
+| `theme-init.js` | 首屏前确定主题，防闪烁 | **已改**：默认**亮色**（无存储时）；`light` / `dark` 类都会打上，修复暗色刷新丢失 |
 | `theme.js` | 双主题（暗/亮）+ 主题曲联动 | **已改**：移除 SF 黑红主题，曲目按站内两首 |
 | `modules.js` | 侧边栏目录、移动端面板、键盘导航、会话位置记忆 | 存储键 `sf-*` → `ar-*` |
 | `text-type.js` | 加载页进度文字的 TextType 效果 | **已改**：新增 `dissolve` 化雾换段、`blur` 显影加长、无错字无光标 |
