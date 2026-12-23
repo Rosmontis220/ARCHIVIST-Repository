@@ -26,17 +26,17 @@
       return;
     }
 
-    /* 进度文字走打字机：每换一个阶段就退格重打，
-       正在打一半时直接停手转退格，不把过期的那段补完。
-       打字机不可用时（脚本没加载上）退回普通赋值，功能不受影响。 */
+    /* 进度文字改为墨迹在雾中逐字显影：不敲错字、无方块光标，换阶段时
+       整段淡出虚化再显影新段落（TextType 的 dissolve 模式），替换原来
+       的终端打字机；打字机不可用时退回普通赋值，功能不受影响。 */
     let typeMachine = null;
     if (window.createTextType) {
       typeMachine = window.createTextType(stateEl, {
-        typingSpeed: 10,
-        deletingSpeed: 5,
-        variableSpeed: { min: 5, max: 12 },
-        mistakes: 0.25,
-        typeEffect: 'fade'
+        variableSpeed: { min: 16, max: 30 },
+        mistakes: 0,
+        typeEffect: 'blur',
+        transition: 'dissolve',
+        cursor: false
       });
     }
     const setState = (text) => {
@@ -62,25 +62,26 @@
       pctEl.textContent = '100%';
       fill.style.width = '100%';
       fillV.style.transform = 'scaleY(1)';
-      setState('CLICK ANYWHERE // 点击任意位置进入');
+      setState('CLICK TO TURN THE PAGE // 轻触翻页');
       boot.classList.add('is-ready');
       armEntry();
     }
 
-    /* 点击后：幕布盖住 → 摘遮罩 → 发 archive:ready（首页入场）→ 拉开幕布 */
+    /* 点击后：翻书页盖住 → 摘遮罩 → 发 archive:ready（首页在纸页下入场）
+       → 纸页绕左脊掀开露出首页 → 移除纸页。 */
     function exitToArchive() {
       if (exiting) return;
       exiting = true;
       boot.removeEventListener('pointerdown', activate);
       window.removeEventListener('keydown', onKeyDown);
       curtain.classList.add('active');
-      window.setTimeout(() => removeNode(boot), 560);
+      window.setTimeout(() => removeNode(boot), 260);
       window.setTimeout(() => {
         if (done) return;
         done = true;
         window.dispatchEvent(new Event('archive:ready'));
-      }, 640);
-      window.setTimeout(() => removeNode(curtain), 1200);
+      }, 320);
+      window.setTimeout(() => removeNode(curtain), 1750);
     }
 
     function activate(event) {
@@ -129,21 +130,21 @@
     }, 120);
     window.setTimeout(finishPreload, 9000); // 网络异常时兜底，不让进度条卡死
 
-    const DURATION = 2200;
+    const DURATION = 2600;
     const started = performance.now();
     const stages = [
-      [30, 'CONNECTING // 连接中'],
-      [65, 'DECRYPTING // 解密中'],
-      [92, 'RECONSTRUCTING // 重组中']
+      [30, 'UNSEALING // 启封中'],
+      [65, 'COLLATING // 校勘中'],
+      [92, 'SHELVING // 归架中']
     ];
-    /* 阶段文案要一段一段打出来，所以推进节奏得跟上打字机：
-       pct = 0.45*fileRatio + 0.55*easedTime，预加载一完成 fileRatio 直接到 1，
-       pct 会瞬间越过 30 和 65，DECRYPTING 就从来没出现过。
-       这里改成「一次只进一格 + 每格至少停留 MIN_DWELL」，
-       保证三段文案都露过面，而不是一帧跳到最后一格。
-       注意不额外要求「上一段打完」：按需求，打字到一半就该打断换新，
-       打字机自己会退格重打。 */
-    const MIN_DWELL = 460;
+/* 阶段文案要一段一段显影出来，所以推进节奏得跟上逐字显影：
+   pct = 0.45*fileRatio + 0.55*easedTime，预加载一完成 fileRatio 直接到 1，
+   pct 会瞬间越过 30 和 65，COLLATING 就从来没出现过。
+   这里改成「一次只进一格 + 每格至少停留 MIN_DWELL」，
+   保证三段文案都露过面，而不是一帧跳到最后一格。
+   注意不额外要求「上一段显影完」：换阶段时旧段先淡出虚化，
+   再显影新段（dissolve）。 */
+    const MIN_DWELL = 720;
     let stageIndex = 0;
     let stageSince = started;
     const tick = (now) => {
@@ -160,8 +161,9 @@
       pctEl.textContent = pct + '%';
       fill.style.width = pct + '%';
       fillV.style.transform = 'scaleY(' + progress + ')';
-      bgimg.style.filter = 'blur(' + Math.round((1 - progress) * 18) + 'px)';
-      bgimg.style.opacity = (0.55 + progress * 0.3).toFixed(3);
+      /* 圣像从雾中显影：模糊褪去，同时压成旧档案照片的褐调，避免抢走标题 */
+      bgimg.style.filter = 'blur(' + Math.round((1 - progress) * 20) + 'px) sepia(.32) saturate(.72) brightness(1.05)';
+      bgimg.style.opacity = (0.42 + progress * 0.36).toFixed(3);
       /* 百分比跨到哪一格，就至少要走到那一格；但一次只走一格 */
       const hit = stages.findIndex((s) => pct <= s[0]);
       const wanted = hit === -1 ? stages.length - 1 : hit;

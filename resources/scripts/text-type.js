@@ -1,11 +1,13 @@
-/* TextType 打字机效果（原生实现，不依赖 React / gsap）
+/* TextType 字迹显影（原生实现，不依赖 React / gsap）
    参考 React Bits 的 TextType，只取这个站点用得上的部分：
-   - 逐字符打出文本，尾部跟一个会呼吸的光标
-   - 可选「打错字再自我纠正」的拟真（按键盘相邻键取错字）
+   - 逐字符打出文本，尾部可跟一个呼吸光标（档案文明站已关闭光标）
+   - 可选「打错字再自我纠正」的拟真（按键盘相邻键取错字；站内已关闭）
    - 变速打字 / 变速退格 / 字符入场动画（用 Web Animations API，不需要动画库）
+   - transition: 'dissolve' 时，换文本像墨迹化雾散去：旧段落淡出虚化，
+     再逐字自雾中显影新段落（空洞骑士式，不倒退、不闪断）
    - 被要求换文本时：正在打字就立刻停手转退格；退格过程中若又来新文本，
      退完直接打最新那一段，不会把过期的那段补完
-   无障碍：完整文本放在 .text-type__sr 里供读屏朗读，视觉层整体 aria-hidden，
+无障碍：完整文本放在 .text-type__sr 里供读屏朗读，视觉层整体 aria-hidden，
    否则逐字刷新会被读屏当成流水播报。 */
 (() => {
   'use strict';
@@ -27,8 +29,8 @@
       options: { duration: 140, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' }
     },
     blur: {
-      keyframes: [{ opacity: 0, filter: 'blur(0.2em)' }, { opacity: 1, filter: 'blur(0em)' }],
-      options: { duration: 260, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+      keyframes: [{ opacity: 0, filter: 'blur(0.32em)' }, { opacity: 1, filter: 'blur(0em)' }],
+      options: { duration: 420, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' }
     },
     rise: {
       keyframes: [{ opacity: 0, transform: 'translateY(0.3em)' }, { opacity: 1, transform: 'translateY(0)' }],
@@ -62,6 +64,7 @@
    *   variableSpeed  {min,max} 随机速度区间（毫秒），给了就覆盖 typingSpeed
    *   mistakes       0~1，打错字的概率强度
    *   typeEffect     none | fade | blur | rise，字符入场动画
+   *   transition     backspace | dissolve，换文本方式（默认 backspace 逐字退格）
    *   cursor         是否显示光标
    *   onComplete     一段文本打完之后回调（参数为该段文本）
    */
@@ -74,11 +77,15 @@
       variableSpeed: null,
       mistakes: 0,
       typeEffect: 'fade',
+      transition: 'backspace',
       cursor: true,
       onComplete: null
     }, options || {});
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* dissolve 模式下旧段落淡出虚化的时长，与页面 CSS 的 .text-type 过渡保持一致 */
+    const DISSOLVE_MS = 320;
 
     /* DOM：sr（读屏用全文）+ content（视觉层，逐字 + 光标）
        光标本身也是插入锚点，新字符插在它前面，光标自然跟着走。 */
@@ -293,13 +300,42 @@
     };
 
     const controller = {
-      /** 换一段文字：正在打字就立刻停手转退格，退完打最新的一段 */
+      /** 换一段文字：默认正在打字就立刻停手转退格，退完打最新的一段；
+          dissolve 模式下旧段落先淡出虚化，再逐字显影新段落 */
       setText(text) {
         if (destroyed) return;
         const next = text === null || text === undefined ? '' : String(text);
         /* 同一段忽略：进度每帧都会推一次当前阶段文案，
            若不拦截就会把正在打的这一段反复打断。 */
         if (next === target || next === pending) return;
+
+        if (opts.transition === 'dissolve') {
+          pending = next;
+          if (mode === 'idle' && charEls.length === 0) {
+            target = pending;
+            pending = null;
+            beginTyping();
+            return;
+          }
+          /* 旧段落先化雾散去：作废当前打字链，等 CSS 过渡结束后重建新段 */
+          epoch += 1;
+          const ep = epoch;
+          if (timer) window.clearTimeout(timer);
+          typo = null;
+          paintTypo();
+          mode = 'paused';
+          root.classList.remove('is-typing');
+          root.classList.add('is-dissolving');
+          timer = window.setTimeout(() => {
+            if (destroyed || ep !== epoch) return;
+            root.classList.remove('is-dissolving');
+            target = pending === null ? '' : pending;
+            pending = null;
+            beginTyping();
+          }, DISSOLVE_MS);
+          return;
+        }
+
         pending = next;
         if (mode === 'idle') {
           target = pending;
@@ -315,8 +351,8 @@
       getText() { return target; },
       /** 是否正在打字 */
       isTyping() { return mode === 'typing'; },
-      /** 是否正忙（打字中或退格中）：外部据此判断能不能换下一段 */
-      isBusy() { return mode === 'typing' || mode === 'deleting'; },
+      /** 是否正忙（打字中、退格中或化雾转场中）：外部据此判断能不能换下一段 */
+      isBusy() { return mode === 'typing' || mode === 'deleting' || root.classList.contains('is-dissolving'); },
       destroy() {
         destroyed = true;
         epoch += 1;

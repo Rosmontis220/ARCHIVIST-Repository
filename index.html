@@ -2326,6 +2326,317 @@
       .dev03-version-switch { width: 38px; height: 22px; flex-basis: 38px; }
       .dev03-card .card-enter { padding-right: 80px; }
     }
+
+    /* ============================================================
+       空洞骑士 × 档案文明 · 动效改向
+       站骨架照搬 SF 站，加载页终端打字机、黄色横向幕布、REC 脉冲灯、
+       机械落位入场等仍是终末地 / 方舟的工业语言。这里只改「怎么动」：
+       空洞骑士的雾化、缓息、柔光，与档案文明的横线信纸、馆藏章、
+       翻页和落印叠在一起生效；色板、字体、版式不改。
+       ============================================================ */
+
+    html { --mote: rgba(111, 168, 192, 0.26); }
+    html.light { --mote: rgba(184, 50, 58, 0.16); }
+
+    /* 1. 状态点：终端 REC 灯的 2 秒硬脉冲 → 幽光缓缓呼吸 */
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      box-shadow: 0 0 10px var(--ef-dim);
+      animation: soul-breathe 5.6s ease-in-out infinite;
+    }
+
+    @keyframes soul-breathe {
+      0%, 100% { opacity: .5; transform: scale(.86); box-shadow: 0 0 5px var(--ef-dim); }
+      50% { opacity: 1; transform: scale(1.08); box-shadow: 0 0 14px var(--ef-dim), 0 0 5px var(--ef-yellow); }
+    }
+
+    /* 2. 入场：快速落位滑入 → 雾中缓缓浮起（模糊渐消、长时缓动） */
+    .module .series-head,
+    .module .card-grid,
+    .module .download-tools,
+    .module .download-pager,
+    .module .archive-footer {
+      translate: 0 22px;
+      filter: blur(7px);
+      transition: opacity 1.35s ease, translate 1.6s cubic-bezier(0.22, 0.61, 0.36, 1), filter 1.35s ease;
+    }
+
+    .module.is-inview .series-head,
+    .module.is-inview .card-grid,
+    .module.is-inview .download-tools,
+    .module.is-inview .download-pager,
+    .module.is-inview .archive-footer {
+      filter: blur(0);
+    }
+
+    .module.is-inview .card-grid,
+    .module.is-inview .download-tools { transition-delay: 0.18s; }
+    .module.is-inview .download-pager { transition-delay: 0.3s; }
+    .module.is-inview .archive-footer { transition-delay: 0.4s; }
+
+    .module .hero > * {
+      translate: 0 20px;
+      filter: blur(10px);
+      transition: opacity 1.5s ease, translate 1.7s cubic-bezier(0.22, 0.61, 0.36, 1), filter 1.5s ease;
+    }
+
+    .module.is-inview .hero > * { filter: blur(0); }
+    .module.is-inview .hero > *:nth-child(2) { transition-delay: 0.12s; }
+    .module.is-inview .hero > *:nth-child(3) { transition-delay: 0.26s; }
+    .module.is-inview .hero > *:nth-child(4) { transition-delay: 0.42s; }
+    .module.is-inview .hero > *:nth-child(n + 5) { transition-delay: 0.58s; }
+
+    /* 3. 下载区翻页：左右硬滑 → 墨迹自下浮起 */
+    .download-grid--next .download-card:not(.is-filtered):not(.is-page-hidden),
+    .download-grid--prev .download-card:not(.is-filtered):not(.is-page-hidden) {
+      animation: download-page-in-next 0.85s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    }
+
+    @keyframes download-page-in-next {
+      from { opacity: 0; transform: translateY(14px); filter: blur(8px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    /* 4. 页码滚动与右侧定位点：机械感收敛为慢速柔光 */
+    .hud-track { transition: transform 1.05s cubic-bezier(0.33, 1, 0.68, 1); }
+    .hud-bar span { transition: transform 0.9s cubic-bezier(0.33, 1, 0.68, 1); }
+    .module-hud { transition: opacity 1.1s ease, transform 1.3s cubic-bezier(0.22, 0.61, 0.36, 1); }
+
+    .ak-spine-dot {
+      transition: background 0.55s ease, transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 0.55s ease;
+    }
+    .ak-spine-dot:hover { transform: scale(1.45); }
+    .ak-spine-dot.is-current {
+      transform: scale(1.8);
+      box-shadow: 0 0 0 4px var(--ef-dim);
+    }
+
+    /* 5. 加载页：整页是一张横线信纸 + 雾中圣像 + 细墨线进度 + 浮尘 + 圆形留档章 */
+    .boot {
+      background:
+        radial-gradient(ellipse at 58% 46%, var(--ef-dim), transparent 58%),
+        repeating-linear-gradient(
+          to bottom,
+          var(--ak-rule) 0,
+          var(--ak-rule) 1px,
+          transparent 1px,
+          transparent var(--ak-rule-gap)
+        ),
+        var(--bg-page);
+      transition: opacity 0.9s ease;
+    }
+
+    .boot::after {
+      content: "";
+      position: absolute;
+      inset: -6%;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 14% 24%, var(--mote) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 72% 62%, var(--mote) 0 1.2px, transparent 1.9px),
+        radial-gradient(circle at 38% 84%, var(--mote) 0 .9px, transparent 1.4px),
+        radial-gradient(circle at 88% 18%, var(--mote) 0 1px, transparent 1.5px);
+      background-size: 360px 330px, 470px 410px, 300px 380px, 520px 460px;
+      opacity: .8;
+      animation: dust-drift 26s ease-in-out infinite alternate;
+    }
+
+    .boot-side, .boot-status, .boot-track-v { z-index: 1; }
+
+    .boot-track-v { width: 3px; border-radius: 2px; }
+    .boot-track-v span {
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--ef-dim), var(--ef-yellow) 20%, var(--ef-yellow));
+      box-shadow: 0 0 10px var(--ef-dim);
+    }
+
+    .boot-track-h { height: 2px; border-radius: 2px; }
+    .boot-track-h span { border-radius: 2px; background: var(--ef-yellow); box-shadow: 0 0 10px var(--ef-dim); }
+
+    .boot-side::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: min(460px, 38vw);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, var(--ef-dim), transparent 66%);
+      filter: blur(6px);
+      pointer-events: none;
+      z-index: 0;
+      animation: boot-halo 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes boot-halo {
+      from { transform: translate(-50%, -50%) scale(.94); opacity: .55; }
+      to { transform: translate(-50%, -50%) scale(1.06); opacity: 1; }
+    }
+
+    .boot-bgimg {
+      border-radius: 0;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, .95) 26%, rgba(0, 0, 0, .5) 54%, transparent 78%);
+      mask-image: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, .95) 26%, rgba(0, 0, 0, .5) 54%, transparent 78%);
+      animation: boot-portrait-drift 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes boot-portrait-drift {
+      from { transform: translate(-50%, -50%) scale(1); }
+      to { transform: translate(-51%, -48.5%) scale(1.055); }
+    }
+
+    .boot-mark {
+      border-radius: 50%;
+      animation: seal-glow 6s ease-in-out infinite;
+    }
+
+    @keyframes seal-glow {
+      0%, 100% { box-shadow: 0 0 10px var(--ef-dim); opacity: .82; }
+      50% { box-shadow: 0 0 20px var(--ef-dim); opacity: 1; }
+    }
+
+    /* 状态文案：墨迹在雾中逐字显影（text-type.js 的 dissolve 模式） */
+    .text-type {
+      display: inline-block;
+      transition: opacity 0.32s ease, filter 0.32s ease;
+    }
+
+    .text-type.is-dissolving { opacity: 0; filter: blur(8px); }
+
+    .boot.is-ready .boot-status #boot-state { animation: ready-breathe 4s ease-in-out infinite; }
+    .boot.is-ready .text-type__cursor { animation: none; }
+
+    @keyframes ready-breathe {
+      0%, 100% { opacity: .62; }
+      50% { opacity: 1; }
+    }
+
+    /* 6. 幕布：黄色横向横扫 → 翻过一页盖着馆藏章的信纸（翻书转场）
+       掀起的这一页与 .page 同款横线纸，中央压一枚淡色圆形留档章；
+       绕左侧书脊掀起，向右露出首页，像翻开账册的扉页。 */
+    .curtain {
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.20) 0%, rgba(0, 0, 0, 0) 14%, rgba(255, 255, 255, 0.05) 62%, rgba(0, 0, 0, 0.10) 100%),
+        repeating-linear-gradient(
+          to bottom,
+          var(--ak-rule) 0,
+          var(--ak-rule) 1px,
+          transparent 1px,
+          transparent var(--ak-rule-gap)
+        ),
+        var(--bg-page);
+      transform-origin: left center;
+      transform: perspective(2000px) rotateY(0deg);
+      backface-visibility: hidden;
+      box-shadow: 18px 0 46px rgba(0, 0, 0, 0.16);
+      opacity: 1;
+    }
+
+    .curtain::before {
+      content: "档案文明\A留档处";
+      white-space: pre;
+      text-align: center;
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: clamp(148px, 17vw, 214px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%) rotate(-7deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--ef-yellow);
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 5px var(--bg-page), inset 0 0 0 6px var(--ef-yellow);
+      color: var(--ef-yellow);
+      font: 700 clamp(18px, 2vw, 27px)/1.35 var(--title);
+      letter-spacing: .14em;
+      text-indent: .14em;
+      opacity: .32;
+    }
+
+    .curtain.active {
+      visibility: visible;
+      animation: page-turn 1.52s both;
+    }
+
+    @keyframes page-turn {
+      0% {
+        transform: perspective(2000px) rotateY(0deg);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.3, 0.1, 0.4, 1);
+      }
+      12% {
+        transform: perspective(2000px) rotateY(-6deg);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.45, 0.05, 0.25, 1);
+      }
+      86% {
+        transform: perspective(2000px) rotateY(-96deg);
+        opacity: 1;
+        animation-timing-function: ease-out;
+      }
+      100% {
+        transform: perspective(2000px) rotateY(-108deg);
+        opacity: 0;
+      }
+    }
+
+    /* 7. 进入首页时，右上角馆藏章像刚落印一样从淡雾中压到纸上 */
+    .ak-hud-corner {
+      opacity: 0;
+      transform: rotate(-7deg) scale(1.32);
+      filter: blur(5px);
+      transition: opacity 1.1s ease 0.4s, transform 1.25s cubic-bezier(0.22, 0.61, 0.36, 1) 0.4s, filter 1.1s ease 0.4s;
+    }
+
+    body.is-entered .ak-hud-corner,
+    body.is-booted .ak-hud-corner {
+      opacity: .68;
+      transform: rotate(-7deg) scale(1);
+      filter: blur(0);
+    }
+
+    /* 8. 首页浮尘：空洞骑士洞窟里的浮游孢子 / 档案纸上的尘粒，缓慢上浮 */
+    .page::after {
+      content: "";
+      position: fixed;
+      inset: -6%;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 14% 24%, var(--mote) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 72% 62%, var(--mote) 0 1.2px, transparent 1.9px),
+        radial-gradient(circle at 38% 84%, var(--mote) 0 .9px, transparent 1.4px),
+        radial-gradient(circle at 88% 18%, var(--mote) 0 1px, transparent 1.5px);
+      background-size: 320px 300px, 410px 370px, 280px 340px, 450px 430px;
+      opacity: .75;
+      animation: dust-drift 34s ease-in-out infinite alternate;
+    }
+
+    @keyframes dust-drift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-16px, -34px, 0); }
+    }
+
+    @media print {
+      .page::after, .boot::after { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .boot::after, .page::after { animation: none; }
+    }
+
+    /* 9. 移动端：目录抽屉与轮播卡片同样放缓，去掉现代 UI 的脆快感 */
+    .nav-panel {
+      transition: transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0.55s;
+    }
+
+    .card-grid[data-carousel] > .entry-card {
+      transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.5s ease;
+    }
   </style>
 </head>
 <body>
@@ -2348,7 +2659,7 @@
   </div>
   <div class="boot-track-v" aria-hidden="true"><span id="boot-fill-v"></span></div>
   <div class="boot-track-h" aria-hidden="true"><span id="boot-fill"></span></div>
-  <p class="boot-status" aria-live="polite"><b id="boot-pct">0%</b><span id="boot-state">Updating...</span></p>
+  <p class="boot-status" aria-live="polite"><b id="boot-pct">0%</b><span id="boot-state">UNSEALING // 启封中</span></p>
 </div>
 
 <div class="curtain" id="curtain" aria-hidden="true"></div>
@@ -2717,10 +3028,10 @@
 </div>
 
 <script src="resources/scripts/vendor/lenis.min.js"></script>
-<script src="resources/scripts/scroll-engine.js?v=6"></script>
+<script src="resources/scripts/scroll-engine.js?v=7"></script>
 
-<script src="resources/scripts/text-type.js?v=1"></script>
-<script src="resources/scripts/boot.js?v=6"></script>
+<script src="resources/scripts/text-type.js?v=2"></script>
+<script src="resources/scripts/boot.js?v=7"></script>
 
 <script src="resources/scripts/theme.js?v=2"></script>
 <script src="resources/scripts/modules.js?v=4"></script>
