@@ -2419,17 +2419,9 @@
       align-items: center;
       justify-content: center;
       border-right: 1px solid var(--line);
-      /* 不透明：盖住下面同位的目录栏，避免两层图标叠在一起；
-         底纹模仿目录栏半透明灰叠在信纸上的效果 */
+      /* 不透明、无横纹：盖住下面同位的目录栏，避免两层图标叠在一起 */
       background:
         linear-gradient(rgba(128, 128, 128, 0.05), rgba(128, 128, 128, 0.05)),
-        repeating-linear-gradient(
-          to bottom,
-          var(--ak-rule) 0,
-          var(--ak-rule) 1px,
-          transparent 1px,
-          transparent var(--ak-rule-gap)
-        ),
         var(--bg-page);
       z-index: 2;
     }
