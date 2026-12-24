@@ -101,7 +101,7 @@
   });
 
   card.addEventListener('click', (event) => {
-    if (event.target instanceof Element && event.target.closest('#dev03-version-input, #dev03-version-switch')) return;
+    if (event.target instanceof Element && event.target.closest('#dev03-version, #dev03-version-switch')) return;
     openCard();
   });
 
