@@ -2858,59 +2858,22 @@
       transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.5s ease;
     }
 
-    /* 实验：弧形翻页层。page-curl.js 把加载页裁成 12 条，
-       逐条按圆弧递进旋转；这里只负责层级、背面与纸背底纹。 */
+    /* 实验：捏起右下角翻页。page-curl.js 每帧用折线裁出
+       仍平铺的纸页、翘起的折角背面与落在首页上的折影。 */
     .boot-curl {
       position: absolute;
       z-index: 4;
       pointer-events: none;
     }
 
-    .boot-curl-strip {
+    .boot-curl-shade,
+    .boot-curl-flap {
       position: absolute;
-      top: 0;
-      left: 0;
-      transform-style: preserve-3d;
-      will-change: transform;
+      inset: 0;
     }
 
-    .boot-curl-copy {
-      position: absolute;
-      top: 0;
-      left: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-    }
-
-    /* 邻条有 6px 重叠，半透明纸晕若叠两次会看到竖条 —— 翻页副本只保留
-       不透明的横线纸底；暖雾晕仅在静止加载页可见。 */
-    .boot-curl-copy .boot-page {
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          var(--ak-rule) 0,
-          var(--ak-rule) 1px,
-          transparent 1px,
-          transparent var(--ak-rule-gap)
-        ),
-        var(--bg-page);
-    }
-
-    .boot-curl-back {
-      position: absolute;
-      transform: translateZ(-0.22px);
-      backface-visibility: visible;
-      -webkit-backface-visibility: visible;
-      background:
-        repeating-linear-gradient(
-          to bottom,
-          var(--ak-rule) 0,
-          var(--ak-rule) 1px,
-          transparent 1px,
-          transparent var(--ak-rule-gap)
-        ),
-        var(--bg-page);
-    }
+    .boot-curl-shade { z-index: 1; }
+    .boot-curl-flap { z-index: 2; background-color: var(--bg-page); }
   </style>
 </head>
 <body>
@@ -3308,7 +3271,7 @@
 <script src="resources/scripts/text-type.js?v=2"></script>
 <script src="resources/scripts/hero-blur-text.js?v=1"></script>
 <script src="resources/scripts/ink-bleed-text.js?v=1"></script>
-<script src="resources/scripts/page-curl.js?v=1"></script>
+<script src="resources/scripts/page-curl.js?v=2"></script>
 <script src="resources/scripts/boot.js?v=10"></script>
 <script src="resources/scripts/paper-lift.js?v=1"></script>
 <script src="resources/scripts/count-up.js?v=1"></script>
