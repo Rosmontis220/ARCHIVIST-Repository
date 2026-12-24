@@ -10,7 +10,7 @@
   }
   const sourceUrl = new URL(path, location.href);
   const scriptsRoot = new URL('resources/scripts/', location.href);
-  const returnScript = new URL('archive-return.js', scriptsRoot);
+  const returnScript = new URL('archive-return.js?v=2', scriptsRoot);
   /* 网页版游戏（archive/xxx-web/）：退出键由游戏壳自己的 onExit 接管回首页，
      不注入悬浮返回按钮；其余归档页才注入。 */
   const isGamePage = /^archive\/[\w-]+-web\//i.test(path);
