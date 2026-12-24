@@ -11,11 +11,11 @@
 | 03 | GROUP | 1 RECORD | 撤销版 v0（单文件 HTML，含底部撤销工具条） |
 | 04 | TRADE | 1 RECORD | Godot 网页版（`archive/trade-web/`） |
 | 05 | REVIEW | 1 RECORD | Godot 网页版（`archive/review-web/`） |
-| 06 | DEV-03 | 1 RECORD | 档案文明 · 开发部官方站（三语交互镜像）；首页卡片可切换优化版（默认）/ 原版，并附派别核验代号 `phanes` |
+| 06 | DEV-03 | 1 RECORD | 档案文明 · 开发部官方站（三语交互镜像，含 v2 特殊访客视图）；首页卡片标题内输入版本 1/2（默认 2），右下角开关切换优化版（默认）/ 原版，并附派别核验代号 `phanes` |
 | 07 | DOWNLOAD | 5 RECORDS | WEST_EDGE 备份包 + 3 份 PDF + Terminal Cataloguing MC 模组 jar（1.20.1，筛选/搜索/分页见下） |
 | 08 | MISC | 8 LINKS | XIKM 相关入口（B 站 / 抖音 / XIKM 解谜文档 / 迷雾论坛 / QQ 群）+ XYEBBS 档案文明账号 + 小游戏三部曲解谜 + 友链（archive.rosmontis220.top） |
 
-DEV-03 卡片右下角是仿 SF 站控制台开关样式的「优化版 / 原版」开关：默认选中优化版（`archive/dev-03-archive-optimized/`），关掉后点卡片打开原版（`archive/dev-03-archive/`）。选择存在 localStorage `archive_dev03_optimized`（`1` / `0`），逻辑在 `resources/scripts/dev03-version.js`。
+DEV-03 卡片标题里的 v 输入框沿用邮路终端的样式：直接敲 `1` 或 `2` 切换存档版本（默认 2，失焦/回车提交，空值或错值回到上一个有效版本），保存键 `archive_dev03_version`。右下角保留仿 SF 站控制台开关样式的「优化版 / 原版」开关，保存键 `archive_dev03_optimized`（`1` / `0`）。点击卡片按「版本 × 优化/原版」打开四个镜像之一；逻辑在 `resources/scripts/dev03-version.js`。
 
 ## 侧边栏目录图标
 
@@ -127,6 +127,8 @@ ARCHIVIST-Repository/
 │   ├── review-web/, trade-web/  # Godot 网页版（.html/.js/.wasm/.pck 整目录）
 │   ├── dev-03-archive/        # 档案文明 · 开发部官方站镜像（原版，入口 index.offline.html）
 │   ├── dev-03-archive-optimized/  # DEV-03 优化版镜像（perf.js 统一 rAF，入口 index.offline.html）
+│   ├── dev-03-archive-v2/        # DEV-03 v2 原版镜像（含特殊访客视图）
+│   ├── dev-03-archive-v2-optimized/  # DEV-03 v2 优化版镜像（字体、按钮已本地化）
 │   └── download/              # 随档文件（zip / pdf）
 └── resources/
     ├── fonts/                 # 6 份自托管 woff2：Trajan Pro / Perpetua / 思源宋体 / 华康标楷体，见下
@@ -159,7 +161,7 @@ ARCHIVIST-Repository/
 | `archive-return.js` | viewer 注入的返回入口 | **已改**：文案 `BACK TO REPOSITORY`，悬停色用 `--ef-yellow` |
 | `viewer.js` | viewer 外壳逻辑 | **已改**：白名单 `archive/**/*.html`；游戏页（`-web/`）跳过返回按钮注入 |
 | `downloads.js` | DOWNLOAD 模块筛选/搜索/分页 | **已挂回**：配合 `download-tools` 标记，移动端轮播接管 |
-| `dev03-version.js` | DEV-03 卡片右下角的优化版 / 原版开关 | **新增**：默认优化版，选择存 localStorage |
+| `dev03-version.js` | DEV-03 卡片标题内的版本输入（1/2）+ 右下角优化版 / 原版开关 | **已改**：默认 v2 优化版，两项选择存 localStorage |
 
 已从 SF 删除或停用的组件：`postal-picker.js`、`postal-console/`（邮路终端专属）、`resources/localized/`（SF 汉化页）、`archive-manifest.json`、`CNAME`、`decrypt-text.js`、`hero-clock.js`。
 

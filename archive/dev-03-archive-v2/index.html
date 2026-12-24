@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=e6c393d2-f13f-4894-9583-42decf6f9498
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>檔案文明 · 開發部｜DEV-03 四維總部 × 地球唯一分部・中國香港部</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <meta name="description" content="檔案文明開發部（DEV-03）官方動態系統：總部錨定於四維空間，三維空間跨星球共設 17 個分部，地球唯一分部為中國香港部（3D-01）。支援繁體中文、简体中文與 English 三語本地化。">
+  <link rel="stylesheet" href="css/dev03-fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Fixed-Level Looping Division Symphony (02:43 Cosmic Orchestral Theme — No Volume Slider) -->
+  <audio id="bgm-audio" src="assets/media/division_radio.m4a" loop preload="auto" crossorigin="anonymous"></audio>
+
+  <!-- Sleek Translucent CAD Reticle Cursor (Zero Text Overlap) -->
+  <div id="cad-cursor" aria-hidden="true">
+    <div class="reticle-ring"></div>
+    <div class="reticle-cross-h"></div>
+    <div class="reticle-cross-v"></div>
+    <div class="reticle-dot"></div>
+  </div>
+
+  <!-- ARC Raiders Tri-Color Diagonal Shutter Wipe Transition -->
+  <div id="tri-wipe" aria-hidden="true">
+    <div class="wipe-band wb-green"></div>
+    <div class="wipe-band wb-yellow"></div>
+    <div class="wipe-band wb-red"></div>
+    <div class="wipe-band wb-dark"></div>
+  </div>
+
+  <!-- ======================================================================
+       BOOT HANDSHAKE OVERLAY
+       ====================================================================== -->
+  <div id="boot-gate" role="dialog" aria-modal="true" aria-label="檔案文明開發部接入握手">
+    <div class="boot-grid-bg" aria-hidden="true"></div>
+    <div class="boot-stripes-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="boot-panel">
+      <div class="tri-stripe-h" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="boot-panel-inner">
+        <div class="boot-top-meta">
+          <span data-i18n="bootMetaL">ARCHIVE CIVILISATION // DEV-03 · 4D HQ → HK 3D-01</span>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span data-i18n="bootMetaR">4D HEADQUARTERS · 17 PLANETARY 3D BRANCHES</span>
+            <div class="boot-lang-switch" role="group" aria-label="Language Switcher">
+              <button type="button" class="lang-btn active" data-lang="zh-Hant">繁</button>
+              <button type="button" class="lang-btn" data-lang="zh-Hans">简</button>
+              <button type="button" class="lang-btn" data-lang="en">EN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="boot-chain" aria-label="公開發佈權移交鏈">
+          <div class="boot-dept retired">
+            <span class="icon-mask" style="width:16px;height:16px;--mask:url('../assets/img/alpha/dept_filing.png');"></span>
+            <span data-i18n="bootDept1">ARC-01 歸檔所</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-weight:800;opacity:0.45;">→</span>
+          <div class="boot-dept retired">
+            <span class="icon-mask" style="width:16px;height:16px;--mask:url('../assets/img/alpha/dept_review.png');"></span>
+            <span data-i18n="bootDept2">REV-02 複核室</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-weight:800;">→</span>
+          <div class="boot-dept active">
+            <img src="assets/img/dev03_official_logo_dark.png" alt="DEV-03 Official Logo" style="width:20px;height:20px;object-fit:contain;flex-shrink:0;">
+            <span data-i18n="bootDept3">DEV-03 開發部（四維總部直轄）</span>
+          </div>
+        </div>
+
+        <h1 class="boot-title" data-i18n="bootTitle">檔案文明 · 開發部</h1>
+        <div class="boot-slogan" data-i18n="devSlogan">共赴澄澈地平線，攜手共築新紀元</div>
+
+        <div class="boot-tri-badges">
+          <span style="background:var(--red);color:#fff;">RED · GROUP</span>
+          <span style="background:var(--green);color:#05160d;">GREEN · REVIEW</span>
+          <span style="background:var(--yellow);color:var(--ink-dark);">YELLOW · TRADE</span>
+          <span style="background:var(--ink-dark);color:var(--bone);border:1.5px solid var(--ink-dark);" data-i18n="bootBadge4">→ BLACK · RETURN（忠誠・歸返）</span>
+        </div>
+
+        <p class="boot-desc" data-i18n-html="bootDesc">
+          開發部總部錨定於<strong>四維空間</strong>，於三維空間不同星球佈建共 <strong>17 個分部</strong>；在地球上僅設有唯一一個分部——<strong>中國香港部（3D-01）</strong>。本站已公開<strong>三色合黑 RETURN</strong> 原則、唯一量產型號<strong>抹除體 EM-05</strong>、<strong>時細胞</strong>文庫與大黃昏遷徙紀錄。
+        </p>
+
+        <div class="boot-progress-wrap"><div class="boot-progress-bar" id="boot-bar"></div></div>
+        <div class="boot-log" id="boot-log">[00/04] 核驗四維總部授權……</div>
+
+        <!-- FACTION CLEARANCE LOGIN GATE -->
+        <div class="faction-gate" id="faction-gate">
+          <div class="faction-seal-box" id="faction-seal-box" aria-live="polite">
+            <div class="god-seal-frame">
+              <div class="god-reticle-ring" aria-hidden="true"></div>
+              <div class="god-seal-glow" aria-hidden="true"></div>
+              <span class="icon-mask god-seal-icon" style="width:54px;height:54px;--mask:url('../assets/img/alpha/dept_god.png');"></span>
+              <img class="sf-seal-img" src="assets/img/dev03_official_logo_dark.png" alt="DEV-03 Special Visitor Emblem">
+            </div>
+            <div class="god-seal-tag" id="god-seal-tag" data-i18n="authSealIdle">SIGIL STANDBY</div>
+          </div>
+
+          <form class="faction-form" id="faction-form" autocomplete="off" novalidate>
+            <div class="faction-form-head">
+              <label for="faction-input" data-i18n="authLabel">派別身份核驗 // FACTION CLEARANCE</label>
+              <span class="faction-badge-req" data-i18n="authReqBadge">REQUIRED</span>
+            </div>
+            <div class="faction-input-row">
+              <input id="faction-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="請輸入所屬派別……" aria-required="true">
+              <button type="submit" class="btn-primary faction-submit-btn" id="faction-verify-btn">
+                <span data-i18n="authSubmit">核驗登入</span>
+              </button>
+            </div>
+            <div class="faction-status" id="faction-status" role="status" aria-live="polite" data-i18n="authPrompt">
+              請輸入已授權之所屬派別以解鎖系統訪問權限。
+            </div>
+            <div class="faction-pass-actions" id="faction-pass-actions" hidden>
+              <button type="button" class="btn-primary" id="boot-enter-btn">
+                <span class="icon-mask" style="width:16px;height:16px;--mask:url('../assets/img/alpha/dept_god.png');"></span>
+                <span data-i18n="bootEnter">立即進入系統並啟動原聲</span>
+              </button>
+              <button type="button" class="btn-bone-outline" id="boot-mute-btn" data-i18n="bootMute">靜音進入終端</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       FIXED TOP AEROSPACE HUD (SINGLE LINE · TRILINGUAL · NO VOLUME SLIDER)
+       ====================================================================== -->
+  <header class="top-hud">
+    <div class="hud-brand" data-goto="0" role="button" tabindex="0" aria-label="返回總覽頻道">
+      <img src="assets/img/dev03_official_logo_dark.png" alt="DEV-03 Official Logo" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;">
+      <div class="hud-brand-text">
+        <strong data-i18n="brandMain">檔案文明 · 開發部</strong>
+        <span data-i18n="brandSub">4D HQ // EARTH 3D-01 HONG KONG</span>
+      </div>
+    </div>
+
+    <nav class="hud-nav" id="std-hud-nav" aria-label="七頻道動態導覽">
+      <button type="button" class="nav-ch active" data-ch="0"><span class="nav-idx">01</span><span class="nav-lbl">總覽</span></button>
+      <button type="button" class="nav-ch" data-ch="1"><span class="nav-idx">02</span><span class="nav-lbl">三色合黑</span></button>
+      <button type="button" class="nav-ch" data-ch="2"><span class="nav-idx">03</span><span class="nav-lbl">抹除體</span><span class="badge-01">01</span></button>
+      <button type="button" class="nav-ch" data-ch="3"><span class="nav-idx">04</span><span class="nav-lbl">時細胞文庫</span></button>
+      <button type="button" class="nav-ch" data-ch="4"><span class="nav-idx">05</span><span class="nav-lbl">大黃昏遷徙紀</span></button>
+      <button type="button" class="nav-ch" data-ch="5"><span class="nav-idx">06</span><span class="nav-lbl">分部簡報</span></button>
+      <button type="button" class="nav-ch" data-ch="6"><span class="nav-idx">07</span><span class="nav-lbl">四維與17分部</span></button>
+    </nav>
+
+    <nav class="hud-nav sf-hud-nav" id="sf-hud-nav" aria-label="特殊訪客定向導覽" hidden>
+      <button type="button" class="sf-nav-ch active" data-sfch="0"><span class="nav-idx">01</span><span class="nav-lbl">專席致辭</span></button>
+      <button type="button" class="sf-nav-ch" data-sfch="1"><span class="nav-idx">02</span><span class="nav-lbl">文明代差</span></button>
+      <button type="button" class="sf-nav-ch" data-sfch="2"><span class="nav-idx">03</span><span class="nav-lbl">權限裁剪</span></button>
+      <button type="button" class="sf-nav-ch sf-nav-offer" data-sfch="3"><span class="nav-idx">04</span><span class="nav-lbl">歸零之邀</span></button>
+    </nav>
+
+    <div class="hud-right">
+      <span class="sf-visitor-pill" id="sf-visitor-pill" hidden>SPECIAL VISITOR // SF-0</span>
+      <div class="hud-clock">HKT <b id="hkt-clock">00:00:00</b></div>
+      <div class="lang-switch" role="group" aria-label="Language Switcher">
+        <button type="button" class="lang-btn active" data-lang="zh-Hant">繁</button>
+        <button type="button" class="lang-btn" data-lang="zh-Hans">简</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button type="button" class="hud-btn" id="hud-audio-btn" aria-label="切換分部原聲播放">
+        <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="lbl" data-i18n="audioStart">啟動原聲</span>
+      </button>
+      <button type="button" class="hud-sfx-btn on" id="hud-sfx-btn" aria-label="切換介面音效">音效 ON</button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       DYNAMIC FULL-VIEWPORT 7-CHANNEL STAGE
+       ====================================================================== -->
+  <div id="stage-viewport">
+
+    <!-- ====================================================================
+         CHANNEL 01: 總覽 COMMAND STAGE
+         ==================================================================== -->
+    <section class="view-panel view-dark active" id="view-0" data-ch="0" aria-label="頻道一：總覽">
+      <div class="hero-view-inner">
+        <div class="hero-poster-art" aria-hidden="true"></div>
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-grid">
+          <div class="hero-copy-card k-in" style="--d:0;">
+            <div class="tri-stripe-v" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="hero-copy-body">
+              <div class="hero-eyebrow">
+                <span class="tag-pill red" data-i18n="hTag1">DEV-03 // 四維總部統籌</span>
+                <span class="tag-pill yellow" data-i18n="hTag2">地球唯一三維分部 · 中國香港部 (3D-01)</span>
+                <span class="tag-pill green" data-i18n="hTag3">三維共 17 星球分部</span>
+              </div>
+
+              <h1 class="hero-title" id="hero-title" data-scramble data-i18n-html="hTitle">檔案文明<br>開發部</h1>
+              <div class="hero-slogan-bar" data-i18n="devSlogan">共赴澄澈地平線，攜手共築新紀元</div>
+              <p class="hero-sub-en">4D HEADQUARTERS · 17 PLANETARY 3D BRANCHES · SOLE EARTH NODE: HONG KONG</p>
+
+              <p class="hero-lead" data-i18n-html="hLead">
+                開發部總部矗立於<strong>四維空間</strong>，於三維宇宙不同行星佈設 <strong>17 座區域分部</strong>；而在地球上僅設有唯一一座前線分部——<strong>中國香港部（3D-01）</strong>。紅（<code>GROUP</code>）・綠（<code>REVIEW</code>）・黃（<code>TRADE</code>）<strong>三色合為黑（<code>RETURN</code>）</strong>，以對檔案文明的終極忠誠與唯一公開型號<strong>抹除體 EM-05</strong>，點亮第五維新紀元。
+              </p>
+
+              <div class="hero-actions">
+                <button type="button" class="btn-primary" data-goto="2" data-subtab="sim">
+                  <span class="icon-mask" style="width:17px;height:17px;--mask:url('../assets/img/alpha/rhine_tactile_key.png');"></span>
+                  <span data-i18n="hBtn1">啟動 EM-05 五維傳導試驗台</span>
+                </button>
+                <button type="button" class="btn-outline" data-goto="1">
+                  <span class="icon-mask" style="width:17px;height:17px;--mask:url('../assets/img/alpha/icon_tricolor_seal.png');"></span>
+                  <span data-i18n="hBtn2">檢閱三色合黑 · RETURN 原則</span>
+                </button>
+                <button type="button" class="btn-outline" data-goto="6" data-subtab="branches" data-i18n="hBtn3">四維總部與 17 分部星圖</button>
+              </div>
+
+              <div class="hero-mode-bar" role="group" aria-label="星軌繪圖引擎模式切換">
+                <span>VECTOR //</span>
+                <button type="button" class="mode-btn active" data-mode="0">00 三色合黑</button>
+                <button type="button" class="mode-btn" data-mode="1">01 紅 GROUP</button>
+                <button type="button" class="mode-btn" data-mode="2">02 綠 REVIEW</button>
+                <button type="button" class="mode-btn" data-mode="3">03 黃 TRADE</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-monolith k-in" style="--d:2;" aria-label="四維總部與香港部即時遙測板">
+            <div class="tri-stripe-h" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="hero-monolith-inner">
+              <div class="hero-emblem-wrap">
+                <div class="hero-emblem-meta">
+                  <h2 data-i18n="hMonoTitle">DEV-03 · 香港部 (3D-01)</h2>
+                  <p data-i18n="hMonoSub">4D HQ DIRECTIVE // SOLE EARTH BRANCH</p>
+                </div>
+                <img src="assets/img/dev03_official_logo_light.png" alt="DEV-03 Official Standard Logo" style="width:68px;height:68px;object-fit:contain;flex-shrink:0;">
+              </div>
+
+              <div class="telemetry-grid" id="hero-tele-grid">
+                <div class="tele-cell"><small>HEADQUARTERS LOCATION</small><strong class="c-red">四維空間總部（無三維座標）</strong></div>
+                <div class="tele-cell"><small>3D PLANETARY NETWORK</small><strong class="c-green">三維共 17 分部 · 地球僅香港部</strong></div>
+                <div class="tele-cell"><small>CHROMATIC SYNTHESIS</small><strong>紅·綠·黃 → 黑 RETURN（忠誠）</strong></div>
+                <div class="tele-cell"><small>PUBLIC PRODUCT LINE</small><strong class="c-green">01 唯一型號：EM-05 抹除體</strong></div>
+                <div class="tele-cell"><small>5D PROTOCOL PARTNER</small><strong class="c-yellow">G.O.D. // AR-Σ-000?</strong></div>
+                <div class="tele-cell"><small>R&amp;D CATALOGUE</small><strong>其餘槽位封存研發中</strong></div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1.5px solid var(--line-bone);font-family:var(--font-mono);font-size:10.5px;font-weight:700;gap:8px;flex-wrap:wrap;">
+                <span>4D HQ → 17×3D (HK 3D-01)</span>
+                <span style="color:var(--green-deep);" data-i18n="hMonoFoot">● 點擊畫布激發雷達波紋</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Direct Dynamic Portal Strip -->
+        <div class="hero-portal-strip k-in" style="--d:3;" id="hero-portal-strip">
+          <button type="button" class="portal-chip p-r" data-goto="1"><small>CH 02 // DOCTRINE</small><strong>三色合黑 · RETURN</strong></button>
+          <button type="button" class="portal-chip p-g" data-goto="2" data-subtab="pv"><small>CH 03 // MODEL 01</small><strong>抹除體 EM-05 影像</strong></button>
+          <button type="button" class="portal-chip p-y" data-goto="2" data-subtab="sim"><small>CH 03 // LIVE LAB</small><strong>五維傳導試驗台</strong></button>
+          <button type="button" class="portal-chip p-g" data-goto="3"><small>CH 04 // SCIENCE</small><strong>時細胞動態白皮書</strong></button>
+          <button type="button" class="portal-chip p-r" data-goto="4"><small>CH 05 // HISTORY</small><strong>大黃昏六紀元史</strong></button>
+          <button type="button" class="portal-chip p-y" data-goto="6"><small>CH 07 // 4D + 17 3D</small><strong>四維總部與香港部</strong></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHANNEL 02: 三色原則 → 三色合為黑 RETURN（忠誠・歸返） + 互動沙盒
+         ==================================================================== -->
+    <section class="view-panel view-bone" id="view-1" data-ch="1" aria-label="頻道二：三色合黑原則">
+      <div class="v-wrap">
+        <div class="view-header k-in" style="--d:0;">
+          <div>
+            <div class="view-kicker">
+              <span class="tag-pill dark-solid">CH 02 // CHROMATIC SYNTHESIS</span>
+              <span class="tag-pill red">RED · GROUP</span>
+              <span class="tag-pill green">GREEN · REVIEW</span>
+              <span class="tag-pill yellow">YELLOW · TRADE</span>
+              <span class="tag-pill dark-solid">→ BLACK · RETURN</span>
+            </div>
+            <h2 class="view-title" data-scramble data-i18n="dTitle">三色原則 · 三色合為黑 RETURN</h2>
+          </div>
+          <p class="view-lead" data-i18n-html="dLead"></p>
+        </div>
+
+        <!-- 3-Panel Collectible ARC Raiders Poster Wall -->
+        <div class="doctrine-poster-wall k-in" style="--d:1;">
+          <article class="doctrine-poster p-red selected" data-sb-pick="group">
+            <div>
+              <div class="poster-color-banner">
+                <div>
+                  <span class="poster-code">01 // 紅 · 熱、切割、推進</span>
+                  <h3 class="poster-game-name">GROUP</h3>
+                </div>
+                <span class="icon-mask" style="width:56px;height:56px;color:#fff;--mask:url('../assets/img/alpha/icon_mod_group.png');"></span>
+              </div>
+              <div class="poster-body">
+                <h4 class="poster-doctrine-title">編組實作 · 絕不空談</h4>
+                <div class="poster-creed">「無路則鑿出實體通路；一次成局，不留退路。」</div>
+                <p class="poster-desc"></p>
+              </div>
+            </div>
+            <div class="poster-foot">
+              <span class="poster-foot-cta">點擊啟動 GROUP 校準演練</span>
+              <span style="color:var(--red-deep);">GATE 28409163</span>
+            </div>
+          </article>
+
+          <article class="doctrine-poster p-green" data-sb-pick="review">
+            <div>
+              <div class="poster-color-banner">
+                <div>
+                  <span class="poster-code">02 // 綠 · 生長、接續、修補</span>
+                  <h3 class="poster-game-name">REVIEW</h3>
+                </div>
+                <span class="icon-mask" style="width:56px;height:56px;color:#05160d;--mask:url('../assets/img/alpha/icon_mod_review.png');"></span>
+              </div>
+              <div class="poster-body">
+                <h4 class="poster-doctrine-title">實證複核 · 凡歧必止</h4>
+                <div class="poster-creed">「未經雙重交叉核驗，絕不下斷語；寧封存，不偽證。」</div>
+                <p class="poster-desc"></p>
+              </div>
+            </div>
+            <div class="poster-foot">
+              <span class="poster-foot-cta">點擊啟動 REVIEW 投影演練</span>
+              <span style="color:var(--green-deep);">2D ⇄ 3D AUDIT</span>
+            </div>
+          </article>
+
+          <article class="doctrine-poster p-yellow" data-sb-pick="trade">
+            <div>
+              <div class="poster-color-banner">
+                <div>
+                  <span class="poster-code">03 // 黃 · 照明、見證、投影通路</span>
+                  <h3 class="poster-game-name">TRADE</h3>
+                </div>
+                <span class="icon-mask" style="width:56px;height:56px;color:var(--ink-dark);--mask:url('../assets/img/alpha/icon_mod_trade.png');"></span>
+              </div>
+              <div class="poster-body">
+                <h4 class="poster-doctrine-title">對價守恆 · 不可逆清算</h4>
+                <div class="poster-creed">「所有跨越必有代價；雙邊記帳、絕不虛貸。」</div>
+                <p class="poster-desc"></p>
+              </div>
+            </div>
+            <div class="poster-foot">
+              <span class="poster-foot-cta">點擊啟動 TRADE 清算演練</span>
+              <span style="color:var(--yellow-deep);">30-QUOTA CAP</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- FOURTH COLOR CAPSTONE: BLACK · RETURN -->
+        <article class="return-capstone k-in" id="return-capstone" style="--d:2;">
+          <div class="tri-stripe-h" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="return-cap-inner">
+            <div>
+              <div class="return-cap-formula">
+                <span class="rc-r">RED · GROUP</span>
+                <span>⊗</span>
+                <span class="rc-g">GREEN · REVIEW</span>
+                <span>⊗</span>
+                <span class="rc-y">YELLOW · TRADE</span>
+                <span>══▶</span>
+                <span class="rc-k" data-i18n="retFormula">BLACK · RETURN（第四色終極收束）</span>
+              </div>
+              <h3 class="return-cap-title" data-i18n="retTitle">三色合為黑 · RETURN：忠誠於檔案文明</h3>
+              <p style="font-size:14px;color:#d8d2c6;margin:0;" data-i18n-html="retDesc"></p>
+              <div class="return-cap-pillars" id="return-pillars">
+                <div class="return-pillar"><strong></strong><span></span></div>
+                <div class="return-pillar"><strong></strong><span></span></div>
+                <div class="return-pillar"><strong></strong><span></span></div>
+              </div>
+            </div>
+
+            <div class="return-emblem-panel">
+              <div class="return-converge-ring">
+                <img src="assets/img/dev03_official_logo_dark.png" alt="DEV-03 Tri-Color to Black Official Logo" style="width:62px;height:62px;object-fit:contain;">
+              </div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--yellow);font-weight:700;">
+                PROTOCOL KEY // #TRUTH-3927840 → RETURN
+              </div>
+              <button type="button" class="btn-primary" id="return-synth-btn">
+                <span data-i18n="retBtn">執行三色合黑共振 · SYNTHESIZE RETURN</span>
+              </button>
+              <div id="return-synth-msg" style="font-family:var(--font-mono);font-size:11px;color:var(--green);min-height:18px;" data-i18n="retWait">
+                等待三色信標校準……
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Interactive Protocol Verification Bench -->
+        <div class="doctrine-sandbox k-in" style="--d:3;">
+          <div class="sandbox-head">
+            <div>
+              <strong data-i18n="sbTitle">先導工程規程互動演練台</strong>
+              <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--yellow);margin-left:10px;">LIVE PROTOCOL VERIFICATION</span>
+            </div>
+            <div class="sandbox-tabs" id="sandbox-tabs">
+              <button type="button" class="sb-tab active" data-sb="group">🔴 GROUP 色彩鎖</button>
+              <button type="button" class="sb-tab" data-sb="review">🟢 REVIEW 2D⇄3D 投影</button>
+              <button type="button" class="sb-tab" data-sb="trade">🟡 TRADE 對價清算</button>
+            </div>
+          </div>
+          <div class="sandbox-body">
+            <!-- GROUP Demo -->
+            <div class="sb-pane active" id="sb-group">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--red);font-weight:700;">GROUP // FOUR-COLOR SEQUENCE + GATE 28409163</div>
+                <p style="font-size:13px;color:var(--ink-light-dim);margin:6px 0 8px;" data-i18n-html="sbGroupHint"></p>
+                <div class="group-seq-row" id="group-slots">
+                  <div class="group-slot">01</div><div class="group-slot">02</div><div class="group-slot">03</div><div class="group-slot">04</div>
+                </div>
+                <div class="group-pickers">
+                  <button type="button" class="g-color-btn" data-gc="r" style="background:var(--red);color:#fff;">紅 R</button>
+                  <button type="button" class="g-color-btn" data-gc="y" style="background:var(--yellow);color:var(--ink-dark);">黃 Y</button>
+                  <button type="button" class="g-color-btn" data-gc="g" style="background:var(--green);color:#05160d;">綠 G</button>
+                  <button type="button" class="g-color-btn" data-gc="k" style="background:#1c2028;color:var(--bone);">黑 K</button>
+                  <button type="button" class="btn-outline" id="group-reset-btn" style="padding:5px 12px;font-size:11.5px;">重置</button>
+                </div>
+              </div>
+              <div class="sandbox-readout" id="group-readout"></div>
+            </div>
+
+            <!-- REVIEW Demo -->
+            <div class="sb-pane" id="sb-review">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--green);font-weight:700;">REVIEW // 2D FLOORPLAN ⇄ 3D ISOMETRIC PROJECTION</div>
+                <p style="font-size:13px;color:var(--ink-light-dim);margin:6px 0 12px;" data-i18n-html="sbRevDesc"></p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" id="review-flip-btn" style="background:var(--green);border-color:var(--green);color:#05160d;" data-i18n="sbRevBtn1">切換 2D / 3D 投影視角</button>
+                  <button type="button" class="btn-outline" id="review-audit-btn" data-i18n="sbRevBtn2">執行案卷矛盾複核</button>
+                </div>
+                <div class="sandbox-readout" id="review-readout" style="margin-top:12px;min-height:64px;"></div>
+              </div>
+              <div class="review-stage-box">
+                <div class="review-grid-plane" id="review-plane">
+                  <div class="rev-pillar">A1</div><div class="rev-pillar">B2</div><div class="rev-pillar">C3</div><div class="rev-pillar">D4</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRADE Demo -->
+            <div class="sb-pane" id="sb-trade">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:11px;color:var(--yellow);font-weight:700;">TRADE // BILATERAL EQUIVALENCE &amp; 30-UNIT RESERVE</div>
+                <p style="font-size:13px;color:var(--ink-light-dim);margin:6px 0 12px;" data-i18n-html="sbTradeDesc"></p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" id="trade-clash-btn" style="background:var(--yellow);border-color:var(--yellow);color:var(--ink-dark);" data-i18n="sbTradeBtn1">執行對價核驗 · SETTLE</button>
+                  <button type="button" class="btn-outline" id="trade-draw-btn" data-i18n="sbTradeBtn2">調撥檔案館配額 (-5)</button>
+                </div>
+                <div class="sandbox-readout" id="trade-readout" style="margin-top:12px;min-height:64px;"></div>
+              </div>
+              <div class="trade-table">
+                <div class="t-card" id="t-card-ally">
+                  <small data-i18n="tradeCardA">EXECUTOR WEIGHT</small>
+                  <strong>SIGMA-A</strong>
+                  <b id="t-ally-val">MAX+1</b>
+                </div>
+                <span style="font-family:var(--font-mono);font-weight:900;color:var(--yellow);">⇄</span>
+                <div class="t-card enemy" id="t-card-enemy">
+                  <small data-i18n="tradeCardB">COUNTER WEIGHT</small>
+                  <strong>SIGMA-B</strong>
+                  <b id="t-enemy-val">MAX+1</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Institutional Handover Chain -->
+        <div class="handover-grid k-in" style="--d:4;" id="handover-grid">
+          <div class="dept-card retired">
+            <div class="dept-card-head">
+              <div><div class="dept-code">ARC-01 // FIRST ERA</div><h3>歸檔所</h3></div>
+              <span class="icon-mask" style="width:40px;height:40px;color:var(--ink-dark);--mask:url('../assets/img/alpha/dept_filing.png');"></span>
+            </div>
+            <p></p>
+          </div>
+          <div class="dept-card retired">
+            <div class="dept-card-head">
+              <div><div class="dept-code">REV-02 // SECOND ERA</div><h3>複核室</h3></div>
+              <span class="icon-mask" style="width:40px;height:40px;color:var(--ink-dark);--mask:url('../assets/img/alpha/dept_review.png');"></span>
+            </div>
+            <p></p>
+          </div>
+          <div class="dept-card active-op">
+            <div class="dept-card-head">
+              <div><div class="dept-code">DEV-03 // CURRENT LEAD</div><h3>開發部（四維總部 × 香港部）</h3></div>
+              <img src="assets/img/dev03_official_logo_dark.png" alt="DEV-03 Official Logo" style="width:48px;height:48px;object-fit:contain;flex-shrink:0;">
+            </div>
+            <p></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHANNEL 03: 產品目錄 · 抹除體 EM-05 (3 SUB-TABS: PV / SIM / VAULT)
+         ==================================================================== -->
+    <section class="view-panel view-dark" id="view-2" data-ch="2" aria-label="頻道三：產品目錄 抹除體 EM-05">
+      <div class="v-wrap">
+        <div class="view-header k-in" style="--d:0;">
+          <div>
+            <div class="view-kicker">
+              <span class="tag-pill red">CH 03 // PRODUCT CATALOGUE</span>
+              <span class="tag-pill yellow">MODEL 01 OF 01 · ONLY PUBLIC MODEL</span>
+            </div>
+            <h2 class="view-title" data-scramble data-i18n="pTitle">產品目錄 · 抹除體 EM-05</h2>
+          </div>
+          <p class="view-lead" data-i18n-html="pLead"></p>
+        </div>
+
+        <div class="subtab-bar k-in" style="--d:1;" data-tabgroup="products" id="products-subtabs">
+          <button type="button" class="subtab-btn active" data-sub="pv">01 官方發佈影像與規格檔案</button>
+          <button type="button" class="subtab-btn" data-sub="sim">02 EM-05 × 時細胞五維傳導試驗台</button>
+          <button type="button" class="subtab-btn" data-sub="vault">03 封存研發序列（SLOT 02–04）</button>
+        </div>
+
+        <!-- SUB-TAB A: PV & Dossier -->
+        <div class="subpane active" id="pane-products-pv">
+          <div class="product-hero-grid">
+            <div class="pv-monitor">
+              <div class="pv-monitor-bar">
+                <span><i class="rec-dot"></i><span data-i18n="pMonitorBar">OFFICIAL BROADCAST // 抹除體 EM-05 正式發佈影像</span></span>
+                <span>2560 × 1440 · 30FPS · 01:18</span>
+              </div>
+              <video id="em05-pv" controls preload="metadata" poster="assets/media/em05_poster.jpg" playsinline>
+                <source src="assets/media/em05_pv.mp4" type="video/mp4">
+              </video>
+              <div class="pv-monitor-foot">
+                <span>ARCHIVE CIVILISATION × G.O.D. JOINT TECHNICAL ANNOUNCEMENT</span>
+                <span data-i18n="pMonitorFoot">播放影片時自動暫停背景原聲，結束後自動恢復循環</span>
+              </div>
+            </div>
+
+            <aside class="product-dossier">
+              <div>
+                <div class="product-title-lockup">
+                  <span class="icon-prism" style="width:56px;height:56px;--mask:url('../assets/img/alpha/rhine_new_era_monolith.png');">
+                    <span class="icon-mask" style="width:56px;height:56px;color:var(--bone);--mask:url('../assets/img/alpha/rhine_new_era_monolith.png');"></span>
+                  </span>
+                  <div>
+                    <h3 data-i18n="pName">抹除體</h3>
+                    <span>ERASURE MEDIUM // MODEL EM-05</span>
+                  </div>
+                </div>
+                <dl class="spec-table" id="product-spec-table"></dl>
+              </div>
+              <div class="boundary-alert">
+                <strong data-i18n="pBoundTitle">STRICT PRODUCT BOUNDARY // 硬邊界聲明</strong>
+                <span data-i18n-html="pBoundBody"></span>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: Mathematically Collision-Proof EM-05 Simulator -->
+        <div class="subpane" id="pane-products-sim">
+          <div class="sim-bench">
+            <div class="tri-stripe-h" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="sim-head">
+              <div>
+                <h3 data-i18n="simTitle">EM-05 × 時細胞五維傳導實時試驗台</h3>
+                <p>ZERO-OVERLAP 5-LANE CHOREOGRAPHY // SELECT SCENARIO &amp; EXECUTE SIDE-A INPUT</p>
+              </div>
+              <div class="sim-scenarios" id="sim-scenarios" role="group" aria-label="模擬工況切換">
+                <button type="button" class="scen-btn active" data-scenario="valid">01 合法越界歸併</button>
+                <button type="button" class="scen-btn" data-scenario="replay">02 重播／歧義攔截</button>
+                <button type="button" class="scen-btn" data-scenario="unmarked">03 未標記邊界拒收</button>
+                <button type="button" class="scen-btn" data-scenario="sub_threshold">04 亞閾值映射衰減</button>
+              </div>
+            </div>
+
+            <div class="sim-canvas-stage">
+              <canvas id="em05-sim-canvas"></canvas>
+            </div>
+
+            <div class="sim-bottom-deck">
+              <button type="button" class="tactile-keycap-btn" id="sim-trigger-btn">
+                <span style="display:inline-flex;align-items:center;gap:10px;">
+                  <span class="icon-mask" style="width:22px;height:22px;--mask:url('../assets/img/alpha/rhine_tactile_key.png');"></span>
+                  <span data-i18n="simExec">執行人類輸入</span>
+                </span>
+                <small data-i18n="simExecSub">TRIGGER SIDE-A PROXY // CLICK TO DISPATCH</small>
+              </button>
+
+              <div class="sim-ledgers">
+                <div class="ledger-box archive">
+                  <small data-i18n="simArcLbl">ARCHIVE LEDGER · 檔案文明</small>
+                  <strong id="ledger-archive-val">待命 · 00 次死亡</strong>
+                </div>
+                <div class="ledger-box god">
+                  <small data-i18n="simGodLbl">G.O.D. LEDGER · 虔誠結算</small>
+                  <strong id="ledger-god-val">待命 · 00 次祈禱</strong>
+                </div>
+              </div>
+
+              <div class="sim-log" id="sim-log" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB C: Classified Empty Slots -->
+        <div class="subpane" id="pane-products-vault">
+          <div class="classified-banner">
+            <div style="display:flex;align-items:center;gap:16px;">
+              <span class="icon-mask" style="width:44px;height:44px;color:var(--yellow);--mask:url('../assets/img/alpha/icon_classified_vault.png');"></span>
+              <div>
+                <h4 data-i18n="vaultBannerH">其餘產品序列 · 內部研發封存槽位（SLOT 02 — SLOT 04）</h4>
+                <p data-i18n="vaultQuote">正在不斷的研發，你們的支持與反對是開發部不斷創新和突破的動力。</p>
+              </div>
+            </div>
+            <span class="tag-pill yellow">DEV-03 R&amp;D // CLASSIFIED</span>
+          </div>
+
+          <div class="rd-slots-grid" id="rd-slots-grid">
+            <article class="rd-slot">
+              <div class="rd-slot-head">
+                <span class="slot-code">SLOT 02 // PROJ-<span class="redact">██████</span></span>
+                <span class="icon-mask" style="width:32px;height:32px;color:var(--red);--mask:url('../assets/img/alpha/rhine_radar_sweep.png');"></span>
+              </div>
+              <h5></h5><p></p>
+            </article>
+            <article class="rd-slot">
+              <div class="rd-slot-head">
+                <span class="slot-code">SLOT 03 // PROJ-<span class="redact">██████</span></span>
+                <span class="icon-mask" style="width:32px;height:32px;color:var(--green);--mask:url('../assets/img/alpha/rhine_prism_gate.png');"></span>
+              </div>
+              <h5></h5><p></p>
+            </article>
+            <article class="rd-slot">
+              <div class="rd-slot-head">
+                <span class="slot-code">SLOT 04 // PROJ-<span class="redact">██████</span></span>
+                <span class="icon-mask" style="width:32px;height:32px;color:var(--yellow);--mask:url('../assets/img/alpha/rhine_ascension_orbit.png');"></span>
+              </div>
+              <h5></h5><p></p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHANNEL 04: 時細胞動態技術文庫
+         ==================================================================== -->
+    <section class="view-panel view-bone" id="view-3" data-ch="3" aria-label="頻道四：時細胞技術文庫">
+      <div class="v-wrap">
+        <div class="view-header k-in" style="--d:0;">
+          <div>
+            <div class="view-kicker">
+              <span class="tag-pill dark-solid">CH 04 // CHRONOCELL MONOGRAPH</span>
+              <span class="tag-pill red">MMP PROTOCOL</span>
+              <span class="tag-pill green">W · A · O</span>
+            </div>
+            <h2 class="view-title" data-scramble data-i18n="cTitle">時細胞與抹除體運行原理文庫</h2>
+          </div>
+          <p class="view-lead" data-i18n-html="cLead"></p>
+        </div>
+
+        <div class="chrono-console k-in" style="--d:1;">
+          <div class="chrono-index" id="chrono-index" role="tablist" aria-label="時細胞技術論文索引">
+            <button type="button" class="chrono-tab c-red active" data-paper="0"><small></small><strong></strong></button>
+            <button type="button" class="chrono-tab c-yellow" data-paper="1"><small></small><strong></strong></button>
+            <button type="button" class="chrono-tab c-green" data-paper="2"><small></small><strong></strong></button>
+            <button type="button" class="chrono-tab c-red" data-paper="3"><small></small><strong></strong></button>
+            <button type="button" class="chrono-tab c-yellow" data-paper="4"><small></small><strong></strong></button>
+            <button type="button" class="chrono-tab c-green" data-paper="5"><small></small><strong></strong></button>
+            <button type="button" class="chrono-tab c-red" data-paper="6"><small></small><strong></strong></button>
+          </div>
+
+          <div class="chrono-stage-col">
+            <div class="chrono-viz-box">
+              <div class="chrono-viz-bar">
+                <span id="chrono-viz-label">LIVE TOPOLOGY // PAPER 01 — MAPPING MARK PROTOCOL (MMP)</span>
+                <span>CHRONOCELL SIX-TUPLE: ⟨ σ, α, ≺, W, M_open, ∂Ω ⟩</span>
+              </div>
+              <canvas id="chrono-canvas"></canvas>
+            </div>
+
+            <article class="chrono-reader" id="chrono-reader" aria-live="polite"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHANNEL 05: 大黃昏六紀元遷徙紀
+         ==================================================================== -->
+    <section class="view-panel view-dark" id="view-4" data-ch="4" aria-label="頻道五：大黃昏遷徙紀">
+      <div class="exodus-view-shell">
+        <div class="exodus-art-layer" aria-hidden="true"></div>
+        <canvas id="exodus-canvas" aria-hidden="true"></canvas>
+
+        <div class="v-wrap">
+          <div class="view-header k-in" style="--d:0;">
+            <div>
+              <div class="view-kicker">
+                <span class="tag-pill red">CH 05 // CIVILISATIONAL EXODUS</span>
+                <span class="tag-pill yellow">EPOCH I — VI</span>
+              </div>
+              <h2 class="view-title" data-scramble data-i18n="eTitle">遷徙紀 · 躲避大黃昏的漫長黑夜</h2>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button type="button" class="btn-outline" id="exodus-autoplay-btn" data-i18n="eAutoStart">▶ 自動演播六紀元</button>
+            </div>
+          </div>
+
+          <div class="attrition-strip k-in" style="--d:1;" id="attrition-strip">
+            <div class="attr-metric">
+              <small class="attr-lbl">ACTIVE ANCHORS // 存續錨點</small>
+              <div class="attr-val" id="attr-anchors">10,482</div>
+              <div class="attr-sub" id="attr-anchors-sub"></div>
+            </div>
+            <div class="attr-metric">
+              <small class="attr-lbl">OPERATIONAL STAFF // 專業員額</small>
+              <div class="attr-val" id="attr-staff">100.0%</div>
+              <div class="attr-sub" id="attr-staff-sub"></div>
+            </div>
+            <div class="attr-metric">
+              <small class="attr-lbl">POSTAL PROTOCOL // 郵路狀態</small>
+              <div class="attr-val" id="attr-proto" style="font-size:19px;"></div>
+              <div class="attr-sub" id="attr-proto-sub"></div>
+            </div>
+            <div class="attr-metric">
+              <small class="attr-lbl">CIVILISATIONAL DECAY // 衰減度</small>
+              <div class="attr-val" id="attr-decay"></div>
+              <div class="attr-sub" id="attr-decay-sub"></div>
+            </div>
+          </div>
+
+          <div class="epoch-scrubber k-in" style="--d:2;" id="epoch-scrubber" role="tablist" aria-label="六紀元時間軸">
+            <button type="button" class="epoch-tab active" role="tab"><small>EPOCH I</small><strong></strong></button>
+            <button type="button" class="epoch-tab" role="tab"><small>EPOCH II</small><strong></strong></button>
+            <button type="button" class="epoch-tab" role="tab"><small>EPOCH III</small><strong></strong></button>
+            <button type="button" class="epoch-tab" role="tab"><small>EPOCH IV</small><strong></strong></button>
+            <button type="button" class="epoch-tab" role="tab"><small>EPOCH V</small><strong></strong></button>
+            <button type="button" class="epoch-tab" role="tab"><small>EPOCH VI</small><strong></strong></button>
+          </div>
+
+          <article class="epoch-stage-panel k-in" style="--d:3;" id="epoch-stage-panel" aria-live="polite">
+            <div>
+              <div class="epoch-eyebrow" id="ep-code">EPOCH I</div>
+              <h3 id="ep-title"></h3>
+              <p class="epoch-lead" id="ep-lead"></p>
+              <p class="epoch-prose" id="ep-prose"></p>
+            </div>
+            <div class="epoch-memorial-note">
+              <strong id="ep-mem-title"></strong>
+              <span id="ep-mem-text"></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHANNEL 06: 分部簡報與三階段部署路線
+         ==================================================================== -->
+    <section class="view-panel view-bone" id="view-5" data-ch="5" aria-label="頻道六：分部簡報">
+      <div class="v-wrap">
+        <div class="view-header k-in" style="--d:0;">
+          <div>
+            <div class="view-kicker">
+              <span class="tag-pill dark-solid">CH 06 // OFFICIAL BULLETINS</span>
+              <span class="tag-pill red">4D HQ × HK 3D-01</span>
+            </div>
+            <h2 class="view-title" data-scramble data-i18n="nTitle">開發部公報與三階段部署路線</h2>
+          </div>
+          <p class="view-lead" data-i18n="nLead"></p>
+        </div>
+
+        <div class="news-grid k-in" style="--d:1;" id="news-grid">
+          <article class="news-card"><div><div class="news-meta"><span></span><span></span></div><h3></h3><p></p></div><div class="news-sign" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--green-deep);"></div></article>
+          <article class="news-card"><div><div class="news-meta"><span></span><span></span></div><h3></h3><p></p></div><div class="news-sign" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--red-deep);"></div></article>
+          <article class="news-card"><div><div class="news-meta"><span></span><span></span></div><h3></h3><p></p></div><div class="news-sign" style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--ink-dark);"></div></article>
+        </div>
+
+        <div class="deploy-pipeline k-in" style="--d:2;" id="deploy-pipeline">
+          <div class="deploy-step"><div class="step-head"><span></span><span></span></div><h4 style="font-family:var(--font-serif);font-size:19px;margin:0 0 8px;"></h4><p style="font-size:13px;color:var(--ink-light-dim);margin:0;"></p><div class="deploy-bar"><i style="width:100%;background:var(--red);"></i></div></div>
+          <div class="deploy-step"><div class="step-head"><span></span><span></span></div><h4 style="font-family:var(--font-serif);font-size:19px;margin:0 0 8px;"></h4><p style="font-size:13px;color:var(--ink-light-dim);margin:0;"></p><div class="deploy-bar"><i style="width:84%;background:var(--green);"></i></div></div>
+          <div class="deploy-step"><div class="step-head"><span></span><span></span></div><h4 style="font-family:var(--font-serif);font-size:19px;margin:0 0 8px;"></h4><p style="font-size:13px;color:var(--ink-light-dim);margin:0;"></p><div class="deploy-bar"><i style="width:42%;background:var(--yellow);"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CHANNEL 07: 四維總部 × 三維 17 星球分部 × 地球唯一：中國香港部 (3D-01)
+         ==================================================================== -->
+    <section class="view-panel view-dark" id="view-6" data-ch="6" aria-label="頻道七：四維總部與十七分部">
+      <div class="v-wrap">
+        <div class="view-header k-in" style="--d:0;">
+          <div>
+            <div class="view-kicker">
+              <span class="tag-pill yellow">CH 07 // 4D HEADQUARTERS</span>
+              <span class="tag-pill green">17 PLANETARY 3D BRANCHES</span>
+              <span class="tag-pill red">SOLE EARTH BRANCH: HONG KONG (3D-01)</span>
+            </div>
+            <h2 class="view-title" data-scramble data-i18n="hqTitle">四維總部 · 三維十七分部 · 地球香港部</h2>
+          </div>
+          <p class="view-lead" data-i18n-html="hqLead"></p>
+        </div>
+
+        <div class="subtab-bar k-in" style="--d:1;" data-tabgroup="hq" id="hq-subtabs">
+          <button type="button" class="subtab-btn active" data-sub="citadel">01 四維總部與地球唯一分部（香港部）</button>
+          <button type="button" class="subtab-btn" data-sub="branches">02 三維空間 17 星球分部星圖名錄</button>
+          <button type="button" class="subtab-btn" data-sub="careers">03 香港部緊缺招聘與離線意見匯出</button>
+        </div>
+
+        <!-- SUB-TAB 1: 4D Headquarters + Earth's Sole Branch (Hong Kong 3D-01) -->
+        <div class="subpane active" id="pane-hq-citadel">
+          <div class="hq-4d-banner">
+            <div>
+              <span class="tag-pill yellow">SUPREME COMMAND // NON-3D ANCHOR</span>
+              <h3 data-i18n="hq4dTitle">四維空間總部 · 4D HEADQUARTERS</h3>
+              <p data-i18n-html="hq4dDesc"></p>
+            </div>
+            <div>
+              <div class="hq-4d-stats">
+                <div class="hq-4d-stat"><small>HQ DIMENSION</small><strong>4D SPACE (NON-3D)</strong></div>
+                <div class="hq-4d-stat"><small>3D NETWORK TOTAL</small><strong>17 PLANETARY BRANCHES</strong></div>
+                <div class="hq-4d-stat"><small>EARTH ALLOCATION</small><strong style="color:var(--green);">1 SOLE BRANCH (3D-01 HK)</strong></div>
+                <div class="hq-4d-stat"><small>SUPREME DOCTRINE</small><strong style="color:var(--yellow);">BLACK · RETURN</strong></div>
+              </div>
+              <div class="ytb-avatar-badge">
+                <img src="assets/img/ytb_dev03_hk_avatar.png" alt="DEV-03 Hong Kong Branch Official Standard Emblem">
+                <div>
+                  <small>OFFICIAL STANDARD EMBLEM // DEV-03 3D-01</small>
+                  <strong data-i18n="hqEmblemTitle">開發部官方標準標誌 · 香港部官號頭像</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hk-showcase">
+            <figure class="hk-visual-frame" style="margin:0;">
+              <img src="assets/img/hk_headquarters_hero.jpg" alt="檔案文明開發部地球唯一分部中國香港部外觀">
+              <figcaption class="hk-visual-overlay">
+                <small>SOLE EARTH BRANCH // 3D-01 HONG KONG · 22°16'58"N 114°09'32"E</small>
+                <h3 data-i18n="hqImgCap">地球唯一分部 · 中國香港部（3D-01）</h3>
+              </figcaption>
+            </figure>
+
+            <div class="hk-info-panel">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                  <span class="tag-pill yellow" data-i18n="hqTriTag">HK BRANCH 3D-01 // 香港部三組編制</span>
+                  <span class="icon-mask" style="width:36px;height:36px;color:var(--bone);--mask:url('../assets/img/alpha/icon_hk_branch.png');"></span>
+                </div>
+                <p style="font-size:13.5px;color:var(--ink-light-dim);margin:0 0 16px;" data-i18n="hqTriDesc"></p>
+                <div class="teams-grid" id="hq-teams-grid">
+                  <div class="team-card u-red"><small></small><h4></h4><p></p></div>
+                  <div class="team-card u-green"><small></small><h4></h4><p></p></div>
+                  <div class="team-card u-yellow"><small></small><h4></h4><p></p></div>
+                </div>
+              </div>
+              <div style="padding-top:14px;border-top:1px solid var(--line-dark);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:var(--font-mono);font-size:10.5px;color:var(--yellow);">
+                <span>NODE: 3D-01 HK (EARTH SOLE)</span>
+                <span data-i18n="hqQuote">「總部在四維守望全局；香港部在地球守住這盞燈。」</span>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- OFFICIAL CONTACT US: YOUTUBE CHANNEL -->
+          <div class="contact-us-strip">
+            <div class="contact-us-left">
+              <span class="contact-us-label" data-i18n="contactUsLbl">聯絡我們 CONTACT US:</span>
+              <a class="ytb-icon-btn" href="https://www.youtube.com/@DEV-03-ARCHIVE" target="_blank" rel="noopener noreferrer" aria-label="YouTube @DEV-03-ARCHIVE">
+                <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect class="ytb-bg" x="0" y="0" width="28" height="20" rx="5" fill="#e52822"/><polygon class="ytb-tri" points="11.2,5.6 11.2,14.4 19.2,10" fill="#ffffff"/></svg>
+                <span>YouTube · @DEV-03-ARCHIVE</span>
+              </a>
+            </div>
+            <span class="contact-us-handle" data-i18n="contactUsSub">檔案文明開發部官方影音發佈頻道 // OFFICIAL BROADCAST</span>
+          </div>
+
+          <div class="emblem-strip-5" id="emblem-strip-5">
+            <div class="emblem-mini"><span class="icon-mask" style="width:30px;height:30px;color:var(--bone);--mask:url('../assets/img/alpha/dept_archive.png');"></span><div><strong></strong><small></small></div></div>
+            <div class="emblem-mini"><span class="icon-mask" style="width:30px;height:30px;color:var(--ink-light-dim);--mask:url('../assets/img/alpha/dept_filing.png');"></span><div><strong></strong><small></small></div></div>
+            <div class="emblem-mini"><span class="icon-mask" style="width:30px;height:30px;color:var(--ink-light-dim);--mask:url('../assets/img/alpha/dept_review.png');"></span><div><strong></strong><small></small></div></div>
+            <div class="emblem-mini" style="border-color:var(--yellow);"><img src="assets/img/dev03_official_logo_dark.png" alt="DEV-03 Official Logo" style="width:34px;height:34px;object-fit:contain;flex-shrink:0;"><div><strong style="color:var(--yellow);"></strong><small></small></div></div>
+            <div class="emblem-mini"><span class="icon-mask" style="width:30px;height:30px;color:var(--red);--mask:url('../assets/img/alpha/dept_god.png');"></span><div><strong></strong><small></small></div></div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: 17 PLANETARY 3D BRANCHES INTERACTIVE DIRECTORY -->
+        <div class="subpane" id="pane-hq-branches">
+          <div class="branch-summary-bar" id="branch-summary-bar" data-i18n="brBanner"></div>
+          <div class="branch-filters" id="branch-filters" role="group" aria-label="17 分部狀態篩選"></div>
+          <div class="branches-grid" id="branches-grid"></div>
+        </div>
+
+        <!-- SUB-TAB 3: HK Recruitment & Local Offline Errata Exporter -->
+        <div class="subpane" id="pane-hq-careers">
+          <div class="careers-contact-grid">
+            <div class="careers-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div>
+                  <span class="tag-pill red">RECRUITMENT // HK 3D-01</span>
+                  <h3 style="font-family:var(--font-serif);font-size:22px;margin:8px 0 0;" data-i18n="recTitle">香港部（3D-01）· 緊缺工程職位</h3>
+                </div>
+                <span class="icon-mask" style="width:38px;height:38px;color:var(--yellow);--mask:url('../assets/img/alpha/icon_tri_division.png');"></span>
+              </div>
+              <div id="rec-roles-list"></div>
+            </div>
+
+            <div class="feedback-box">
+              <span class="tag-pill yellow">LOCAL ERRATA // OFFLINE .TXT</span>
+              <h3 style="font-family:var(--font-serif);font-size:22px;margin:8px 0 6px;" data-i18n="fbTitle">匯出本機技術意見草稿</h3>
+              <p style="font-size:13px;color:var(--ink-light-dim);margin:0;" data-i18n-html="fbDesc"></p>
+              <label for="fb-category" data-i18n="fbCatLbl">回報類別</label>
+              <select id="fb-category"></select>
+              <label for="fb-node" data-i18n="fbNodeLbl">關聯分部／試驗編號</label>
+              <input id="fb-node" type="text" placeholder="例如：3D-01 HK / EM-05 / RETURN">
+              <label for="fb-note" data-i18n="fbNoteLbl">具體觀察或意見</label>
+              <textarea id="fb-note" rows="3" placeholder="請輸入您的支持、反對或技術勘誤……"></textarea>
+              <div class="feedback-actions">
+                <button type="button" class="btn-primary" id="feedback-export-btn" data-i18n="fbBtn">匯出本機意見檔 (.TXT)</button>
+                <span id="feedback-status" role="status" aria-live="polite"></span>
+              </div>
+              <div class="contact-us-strip" style="margin-top:16px;padding:12px 14px;">
+                <div class="contact-us-left">
+                  <span class="contact-us-label" data-i18n="contactUsLbl">聯絡我們 CONTACT US:</span>
+                  <a class="ytb-icon-btn compact" href="https://www.youtube.com/@DEV-03-ARCHIVE" target="_blank" rel="noopener noreferrer" aria-label="YouTube @DEV-03-ARCHIVE">
+                    <svg viewBox="0 0 28 20" aria-hidden="true" focusable="false"><rect class="ytb-bg" x="0" y="0" width="28" height="20" rx="5" fill="#e52822"/><polygon class="ytb-tri" points="11.2,5.6 11.2,14.4 19.2,10" fill="#ffffff"/></svg>
+                    <span>@DEV-03-ARCHIVE</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ======================================================================
+       SPECIAL VISITOR (SILVERFISH_0) 4-CHANNEL RESTRICTED AUDIENCE STAGE
+       ====================================================================== -->
+  <div id="sf-stage-viewport" hidden></div>
+
+  <!-- ======================================================================
+       PERMANENT BOTTOM AEROSPACE DOCK BAR (ZERO CONTENT OVERLAP · NO SLIDER)
+       ====================================================================== -->
+  <footer class="bottom-dock" role="contentinfo">
+    <div class="dock-nav-group">
+      <button type="button" class="dock-arrow" id="dock-prev" aria-label="上一頻道">◀</button>
+      <div class="dock-pips" id="dock-pips" aria-label="頻道指示點">
+        <button type="button" class="dock-pip active" data-ch="0" title="01"></button>
+        <button type="button" class="dock-pip" data-ch="1" title="02"></button>
+        <button type="button" class="dock-pip" data-ch="2" title="03"></button>
+        <button type="button" class="dock-pip" data-ch="3" title="04"></button>
+        <button type="button" class="dock-pip" data-ch="4" title="05"></button>
+        <button type="button" class="dock-pip" data-ch="5" title="06"></button>
+        <button type="button" class="dock-pip" data-ch="6" title="07"></button>
+      </div>
+      <button type="button" class="dock-arrow" id="dock-next" aria-label="下一頻道">▶</button>
+      <span id="dock-ch-label" style="color:var(--bone);font-weight:700;margin-left:4px;">CH 01 / 07</span>
+    </div>
+
+    <div class="dock-telemetry">
+      <div class="dock-doctrine">
+        <span class="dd-r">RED·GROUP</span>
+        <span>⊗</span>
+        <span class="dd-g">GREEN·REVIEW</span>
+        <span>⊗</span>
+        <span class="dd-y">YELLOW·TRADE</span>
+        <span>→</span>
+        <span class="dd-k">BLACK·RETURN</span>
+      </div>
+      <div class="dock-coord" id="dock-coord">X:0000 Y:0000 // 4D-HQ</div>
+    </div>
+
+    <div class="dock-status">
+      <span data-i18n="dockKeys">KEYS [1-7 / ← →]</span> · <b id="dock-audio-state">SYMPHONY PAUSED</b>
+      <button type="button" class="hud-switch-btn dock-switch-btn" id="hud-switch-auth-btn" data-i18n="switchIdentity" title="重新核驗身份">切換身份</button>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/sf-mode.js"></script>
+  <script src="js/canvas-stage.js"></script>
+  <script src="js/em05-sim.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="e6c393d2-f13f-4894-9583-42decf6f9498" data-app-host="app.netlify.com" data-account-tier="free"></script>

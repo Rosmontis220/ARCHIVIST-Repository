@@ -21,3 +21,5 @@
 - `trade-web/` —— TRADE 网页版（44.1MB）
 - `dev-03-archive/` —— 档案文明 · 开发部官方站镜像（原版，三语交互静态站，入口 `index.offline.html`；字体已本地化）
 - `dev-03-archive-optimized/` —— DEV-03 优化版镜像（统一 rAF、隐藏频道停绘、DPR 1.5；字体已本地化）
+- `dev-03-archive-v2/` —— 档案文明 · 开发部 v2 原版镜像（新增 `silverfish_0` 特殊访客四频道视图；字体已本地化）
+- `dev-03-archive-v2-optimized/` —— DEV-03 v2 优化版镜像（在 v1 优化基础上加 `hidden` 祖先门控；字体已本地化）

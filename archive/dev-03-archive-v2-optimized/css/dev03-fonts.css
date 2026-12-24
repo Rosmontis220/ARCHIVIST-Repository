@@ -1,0 +1,64 @@
+/* DEV-03 archive mirror: local variable-font subsets replacing Google Fonts.
+   Character coverage comes from the v2 site HTML / CSS / JS plus v1 extras (2,833 codepoints). */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/dev03/jetbrains-mono-var.woff2') format('woff2');
+  font-weight: 100 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans TC';
+  src: url('../assets/fonts/dev03/noto-sans-tc-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Sans SC';
+  src: url('../assets/fonts/dev03/noto-sans-sc-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Serif TC';
+  src: url('../assets/fonts/dev03/noto-serif-tc-var.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('../assets/fonts/dev03/noto-serif-sc-var.woff2') format('woff2');
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* viewer.html injects .archive-return over the page; lift it above DEV-03's
+   own bottom dock (42px high) so the dock controls stay reachable. */
+html[data-archive-enhanced="1"] .archive-return {
+  bottom: 58px !important;
+  color: var(--yellow);
+  border-color: var(--yellow);
+}
+
+@media (max-width: 600px) {
+  html[data-archive-enhanced="1"] .archive-return {
+    right: 10px !important;
+    padding: 8px 10px !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+  }
+
+  html[data-archive-enhanced="1"] .archive-return::before {
+    content: "← 返回存档";
+    font-size: 12px;
+    letter-spacing: .06em;
+  }
+}
